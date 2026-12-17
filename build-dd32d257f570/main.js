@@ -1052,6 +1052,7 @@ async function loadSkins() {
 // ------------------------------------------------------------ boot
 (async function boot() {
   // start from a coarse pointer (a phone shows touch wording before its first tap); the engine corrects it
+  if (coarse.matches && typeof game._setTouch === 'function') game._setTouch(true);   // a phone is a phone before its first tap, so that tap already jumps in
   setTouch((engineTouch() && game.touch) || coarse.matches);
   ui.loading(true, 'loading');
   await Promise.all([loadLevels(), loadSkins(), fontReady()]);
