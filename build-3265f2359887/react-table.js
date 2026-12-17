@@ -88,11 +88,12 @@ export const WORLD = {
 
 // stage -> world
 export const STAGE_WORLD = {
-  'neon-reef': 'reef', 'riptide-bloom': 'reef',
+  'neon-reef': 'reef', 'riptide-bloom': 'reef', 'sunlit-shallows': 'reef',
   'frost-watchers': 'ice', 'rimeglass-rift': 'ice',
+  'geode-heart': 'ice',                 // crystal answers like ice does: light in the cracks and glassy notes
   'deep-mine': 'mine', 'blast-shift': 'mine',
   'midnight-cathedral': 'cathedral', 'sunken-clockwork-cathedral': 'cathedral',
-  'balloon-sky': 'sky', 'storm-front': 'storm',
+  'balloon-sky': 'sky', 'storm-front': 'storm', 'lantern-dusk': 'sky',
   'chroma-vortex': 'rainbow', 'unravelling-loom': 'rainbow',
 };
 // a stage nobody named here: by the kind of air it has (game.air.air)
@@ -102,9 +103,26 @@ const DRAKE = { name: 'dragon notices', trigger: 'falling near a drake', strengt
 // per stage overrides of WORLD (merged one level deep into gl)
 export const STAGE = {
   'riptide-bloom': { gl: { c1: '#62e6c8', c2: '#6fc4ff', land: '#9ff4ee' } },
+  // daylight: a ring of pale aqua and peach instead of cyan and magenta, and a cannonball splash of droplets that fall back
+  'sunlit-shallows': { landing: { ...WORLD.reef.landing, name: 'cannonball', colours: ['#dffcff', '#ffd9c4'], note: 'a crown of white and aqua drops jumps up and falls back, a pale ring of light runs out over the sand and the hall fish jump away' }, gl: { c1: '#c8fbff', c2: '#ffd0b8', land: '#dffcff', landBurst: { colour: '#e8fdff', fall: 6, size: 0.09, spread: 4 } } },
   // only stages with drakes get the drake reaction (Deep Mine has none)
   'blast-shift': { reactions: [...WORLD.mine.reactions, DRAKE], landing: { ...WORLD.mine.landing, name: 'molten ring', colours: ['#ff3c08'], note: 'molten orange races out through the cracks of the floor and the crater rims flare, a low boom' }, gl: { land: '#ff3c08', c1: '#ff8a3a', burst: { colour: '#9a8c84', fall: 4.5, size: 0.06, glint: 0 } } },
+  // the sky at lamplight: the same soft wind, but what answers is light. The lamps flare one after another as the ring passes
+  'lantern-dusk': {
+    reactions: [...WORLD.sky.reactions, { name: 'lamps brighten', trigger: 'falling past a lit balloon, lantern or lamp', strength: 0.6, colours: ['own'], note: 'the glow round each light swells as you come down to it and settles again once you are past' }],
+    landing: { ...WORLD.sky.landing, name: 'lamplight ring', colours: ['own', '#ffd9b4'], note: 'a ring of wind runs out over the dark fields, the lamps round the pond swell one after another, seeds drift up, an airy chord' },
+    gl: { ring: [8, 2.2, 1.6, 1.3], c1: '#ffd2b0', c2: '#c9b4ff', land: '#ffd9b4', burst: { colour: '#e6d4ff', fall: 0.5, size: 0.05, glint: 0.3 }, landBurst: { colour: '#ffd9b4', fall: -0.6, size: 0.07, spread: 3.5 } },
+  },
   'sunken-clockwork-cathedral': { gl: { c1: '#7fe0ff', c2: '#9fb8ff' } },
+  'geode-heart': {
+    reactions: [
+      { name: 'facet ring', trigger: 'passing a wall', strength: 0.8, colours: ['#ffb4e6', '#c9a2ff'], note: 'a ring of rose and violet light runs from facet to facet just ahead of you, as if the stone were showing the way down' },
+      { ...WORLD.ice.reactions.find((r) => r.name === 'crystal glint'), colours: ['#ffe6f6'] },
+      WORLD.mine.reactions.find((r) => r.name === 'bats scatter'),
+    ],
+    landing: { ...WORLD.ice.landing, name: 'geode wakes', colours: ['#ffd9ee'], note: 'pale rose light races out through the bands of the agate floor and the crystals round it flare one after another, a cascade of glassy notes' },
+    gl: { c1: '#ffb4e6', c2: '#c9a2ff', land: '#ffd9ee', burst: { colour: '#ffe6f6', fall: -0.4, size: 0.05, glint: 1 }, frost: 0 },
+  },
   'rimeglass-rift': { reactions: [...WORLD.ice.reactions, { ...DRAKE, note: 'the frost drake turns its head to follow you and calls once, low and rough' }], gl: { c1: '#a8dcff' } },
 };
 

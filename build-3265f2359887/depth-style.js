@@ -12,6 +12,7 @@ const STYLES = {
   'balloon-sky': { kind: 'cloud', wall: 1.6, round: 0.3, rough: 0.1, gloss: 0.0, flow: 'drift', glow: '#ffffff', rate: 0.6, floor: 0.16, air: 'wisp' },
   'deep-mine': { kind: 'rock', wall: 1.4, round: 0.14, rough: 0.14, gloss: 0.15, flow: 'ember', glow: '#ff8a2a', rate: 0.7, floor: 0.2, air: 'dust' },
   'frost-watchers': { kind: 'ice', wall: 1.6, round: 0.2, rough: 0.1, gloss: 0.8, flow: 'glint', glow: '#8ff4ff', rate: 0.8, floor: 0.22, air: 'snow' },
+  'geode-heart': { kind: 'crystal', wall: 0.8, round: 0.16, rough: 0.04, gloss: 0.3, flow: 'glint', glow: '#ffc8ec', rate: 0.8, floor: 0.2, air: 'glitter' },
   'neon-reef': { kind: 'coral', wall: 1.4, round: 0.26, rough: 0.12, gloss: 0.35, flow: 'pulse', glow: '#19f3ff', rate: 0.9, floor: 0.2, air: 'plankton' },
   'sunken-clockwork-cathedral': { kind: 'brass', wall: 1.2, round: 0.08, rough: 0.03, gloss: 0.6, flow: 'oil', glow: '#7fe0ff', rate: 0.5, floor: 0.16, air: 'bubbles' },
 };

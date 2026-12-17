@@ -79,6 +79,14 @@ export const STAGE = {
     ['firefly', 'shaft', 4, 12, 0.3, 1.8, 0.5, FROST_MOTE, '#f4fcff', 1],
     ['firefly', 'low', 2, 16, 0.28, 2.0, 0.35, FROST_MOTE, '#f4fcff', 1],
   ],
+  // geode heart: cave bats gone pale and rose from living inside the stone, and lure lights: motes that hang where the
+  // glitter is, more of them and warmer the deeper you go, so they seem to lead you on (levels/feel)
+  'geode-heart': [
+    ['bat', 'top', 2, 8, 0.85, 1.6, 4.4, ['#e6d4ec', '#d8c2e4'], '#ffb8dc', 0.3],
+    ['firefly', 'shaft', 5, 12, 0.3, 1.7, 0.6, ['#c9a2ff', '#ff9ede'], '#fff4fb', 1],
+    ['bat', 'hall', 1, 7, 0.85, 1.6, 4.0, ['#e6d4ec', '#d8c2e4'], '#ffb8dc', 0.3],
+    ['firefly', 'low', 3, 18, 0.3, 2.2, 0.4, ['#ffb0e0', '#ffd9cc'], '#fffaf2', 1],
+  ],
   'rimeglass-rift': [
     ['drake', 'shaft', 1, 1, 6.2, 0, 3.6, ['#5d7591'], '#1f5d9c', 0.3, 'frost'],
     ['drake', 'hall', 1, 1, 6.6, 0, 3.2, ['#5d7591'], '#1f5d9c', 0.3, 'frost'],
@@ -87,10 +95,25 @@ export const STAGE = {
     ['bird', 'hall', 2, 8, 0.8, 1.7, 4.6, FROST_BIRDS, '#ffffff', 0.1],
     ['firefly', 'low', 2, 16, 0.28, 2.0, 0.35, FROST_MOTE, '#f4fcff', 1],
   ],
+  // sunlit shallows: small reef fish in daylight and one sandy ray over the lagoon floor; no jellies or eels (those are the deep)
+  'sunlit-shallows': [
+    ['fish', 'shaft', 4, 24, 0.66, 1.4, 3.0, ['#1f7fe0', '#ff7fa6', '#ffffff', '#2fbfa8'], '#ffffff', 0.15],
+    ['manta', 'hall', 1, 1, 2.2, 0.3, 2.0, ['#7a9fae'], '#ffffff', 0.05],
+    ['fish', 'hall', 2, 26, 0.56, 1.4, 2.4, ['#1f7fe0', '#ff7fa6', '#ffffff'], '#ffffff', 0.15],
+  ],
   'storm-front': [
     ['bird', 'shaft', 5, 9, 0.82, 1.7, 5.8, ['#c9cbe6', '#aab0d8'], '#ffffff', 0.12],
     ['bird', 'hall', 2, 9, 0.82, 1.8, 5.0, ['#c9cbe6', '#aab0d8'], '#ffffff', 0.12],
     ['firefly', 'low', 3, 18, 0.28, 2.2, 0.35, ['#d2f77a', '#e8f88a'], '#fbffe4', 1],
+  ],
+  // lantern dusk: the last birds going home to roost at the top, then only fireflies, thickest low over the fields. The
+  // small blue-white ones near the top read as the first stars.
+  'lantern-dusk': [
+    ['firefly', 'top', 4, 14, 0.16, 2.6, 0.12, ['#dfe6ff', '#c9d4ff'], '#ffffff', 1],
+    ['bird', 'top', 1, 5, 0.8, 1.6, 4.2, ['#4b4a7c', '#5a5488'], '#e6b6c6', 0.05],
+    ['firefly', 'shaft', 9, 16, 0.3, 2.4, 0.45, ['#c8f25a', '#e0f07a'], '#f2ff9c', 1],
+    ['firefly', 'hall', 3, 18, 0.28, 2.4, 0.35, ['#c8f25a', '#e0f07a'], '#f2ff9c', 1],
+    ['firefly', 'low', 5, 20, 0.28, 2.2, 0.3, ['#bcf04e', '#d6f268'], '#eeff90', 1],
   ],
   'midnight-cathedral': [
     ['fish', 'shaft', 3, 22, 0.74, 1.5, 2.6, ['#2c405a', '#26404a'], '#9fb2c2', 0.08],

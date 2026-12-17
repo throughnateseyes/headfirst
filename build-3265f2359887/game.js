@@ -60,6 +60,11 @@ export const PHYS = {
 };
 
 const FLOAT_Y = 0.75;         // player centre height when floating (eye ~1.45, water surface 0.88)
+// A phone held upright would see a 37 degree slit of the shaft: there the view is opened until it spans at least SIDE_FOV
+// across (docs/DEPTH.md section 40). Wide screens keep 72 degrees.
+const SIDE_FOV = 54, WIDE_FOV = 72, TALL_MAX = 106;
+const fovFor = (aspect) => clamp(2 * Math.atan(Math.tan(SIDE_FOV * Math.PI / 360) / Math.max(0.3, aspect)) * 180 / Math.PI, WIDE_FOV, TALL_MAX - 8);
+const NEAR_GAP = 0.9, NEAR_WAIT = 0.35;   // a close call (section 40): a block passes within this many blocks of you; seconds between two
 const FALL_PITCH = -1.42;     // the view tips down to this when you drop; the mouse stays free
 
 // face order: +x -x +y -y +z -z
@@ -170,6 +175,7 @@ class Sfx {
     this.noise(0.8, 0.45, 1800); this.noise(0.4, 0.25, 500, 'lowpass', 0.05);
     [523, 659, 784, 1046].forEach((f, i) => this.tone(f, 0.18, 'triangle', 0.12, null, 0.1 + i * 0.08));
   }
+  near(n = 1) { this.noise(0.16, 0.2, 1500 + Math.min(n, 8) * 130, 'bandpass'); this.tone(520 * Math.pow(1.0595, Math.min(n, 12)), 0.09, 'triangle', 0.05); }   // a close call: air rushing past, a little higher each time
   blip() { this.tone(880, 0.08, 'triangle', 0.1); }
   jump() { this.tone(300, 0.09, 'triangle', 0.06, 420); }
   hatch() { this.noise(0.5, 0.2, 400); this.tone(180, 0.4, 'sawtooth', 0.08, 90); }
@@ -196,13 +202,15 @@ class Sfx {
   }
   exit() { [392, 523, 659, 784, 1046].forEach((f, i) => this.tone(f, 0.22, 'sine', 0.1, f * 1.5, i * 0.06)); }
   // Generated per-level music loop (assets/levels/<id>/music.mp3). Missing file = silence.
-  music(url) {
-    if (this._musicUrl === url && this._music) { this._music.play().catch(() => {}); return; }
+  // rate, vol (theme.musicRate, theme.musicVolume): a remix can slow a borrowed track down, pitch and all, or let it sit further away
+  music(url, rate = 1, vol = 1) {
+    const tune = (a) => { a.preservesPitch = a.webkitPreservesPitch = false; a.playbackRate = a.defaultPlaybackRate = clamp(+rate || 1, 0.5, 1.5); a.volume = 0.32 * clamp(Number.isFinite(+vol) ? +vol : 1, 0, 1.5); };
+    if (this._musicUrl === url && this._music) { tune(this._music); this._music.play().catch(() => {}); return; }
     this.stopMusic();
     if (!url) return;
     try {
       const a = new Audio(url);
-      a.loop = true; a.volume = 0.32;
+      a.loop = true; tune(a);
       a.addEventListener('error', () => { if (this._music === a) this._music = null; });
       this._music = a; this._musicUrl = url;
       a.play().catch(() => {});
@@ -456,6 +464,7 @@ export class Game extends Emitter {
     const h = this.container.clientHeight || window.innerHeight;
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
+    this.baseFov = fovFor(w / h);
     this.camera.updateProjectionMatrix();
   }
 
@@ -785,9 +794,31 @@ export class Game extends Emitter {
     this._tiltT = 0;
     this._userLooked = false;
     this._stepCam = 0;
+    this._hop = false;
+    // alone, every fall is its own run: the clock starts again with it. In a race it never stops.
+    if (!this.gated && !this._finished) { this.timeMs = 0; this.timing = false; this._timerStarted = false; }
     this.trailRec.cancel();
     this._resetMech();
   }
+  // ---- section 40: less waiting between falls
+  /** On the deck: walk to the hole and hop in (a tap on a phone). Any steering of your own takes over. */
+  hopIn() {
+    if (!this.level || this.mode !== 'deck' || !this.hatchOpen || this.paused || this._hop) return false;
+    this._hop = true;
+    return true;
+  }
+  /** From the deck straight into the fall, over the middle of the hole: after a splat, and when one stage runs into the next. */
+  dropIn() {
+    if (!this.level || this.mode !== 'deck' || !this.hatchOpen) return false;
+    this.pos.set(this.hatch.cx, this.level.H + PHYS.hy - 0.31, this.hatch.cz);
+    this.vel.set(0, 0, 0);
+    this.pitch = this.camPitch = FALL_PITCH;
+    this._beginFall();
+    this._updateZone();
+    return true;
+  }
+  /** Skip what is left of the death cam (a tap, or R). */
+  skipDeath() { if (this._deathCam && this._deathCam.t > 0.2) this._endDeathCam(); }
 
   startRound(startAt = Date.now() + 3000, opts = {}) {
     if (!this.level) return;
@@ -803,7 +834,7 @@ export class Game extends Emitter {
     this._clock = 0;
     this._toDeck(true);
     const th = this.level.theme || {};
-    this.sfx.music(th.music || (th.textures && th.textures.music) || `assets/levels/${this.level.id}/music.mp3`);
+    this.sfx.music(th.music || (th.textures && th.textures.music) || `assets/levels/${this.level.id}/music.mp3`, th.musicRate, th.musicVolume);
     if (this.gated) this._checkGate();
     this._updateZone();
   }
@@ -876,6 +907,8 @@ export class Game extends Emitter {
   }
   _beginFall() {
     this.mode = 'playing';
+    this._hop = false; this.falls = (this.falls || 0) + 1;
+    this.nearN = 0; this._nearWas = true; this._nearT = 0; this._nearY = this.pos.y;
     this._tiltT = 0.6;            // tip the view down once; the heading is kept, never snapped
     this._camBlend = 0;
     this.grounded = false;
@@ -893,6 +926,7 @@ export class Game extends Emitter {
     this.deaths++;
     this.deadUntil = performance.now() + 350;
     this.shake = manual ? 0.15 : 0.5;
+    if (!this.gated) this.timing = false;       // alone the clock stops with the fall
     this.sfx.death();
     // DEPTH.md section 18: a real death plays a short third-person ragdoll shot first; manual restarts stay instant
     const cam = !manual && this.deathCamMs > 0;
@@ -933,6 +967,8 @@ export class Game extends Emitter {
     this._toDeck(false);
     this._updateZone();
     this.emit('respawn');
+    // straight back in from the top; on the deck only when a followed trail has to be timed (retryOnDeck, set by main.js)
+    if (!this.retryOnDeck && !this.autopilot) this.dropIn();
   }
   // a few blocks up and back from the impact with a clear line of sight (pulled in, or another side, if blocked)
   _deathCamSpot(p) {
@@ -1457,7 +1493,25 @@ export class Game extends Emitter {
       if (what) return this._die(false, what);
     }
     if (p.y < -POOL_DEPTH - 6) return this._die();
+    this._nearT -= dt;
+    if (this._nearY - p.y >= 0.5) { this._nearY = p.y; this._nearCheck(); }
     this.trailRec.step(dt, p.x, p.y, p.z, this._mirror);
+  }
+
+  // section 40: a close call. Something solid turns up right beside you that was not there a moment ago: you have just
+  // slipped past its edge. The shaft's own walls do not count, nor the deck or the last blocks over the floor.
+  _nearCheck() {
+    const L = this.level, p = this.pos;
+    if (p.y > L.H - 20 || p.y < 10 || this.vel.y > -20) { this._nearWas = true; return; }
+    const R = PHYS.hx + NEAR_GAP, y = p.y - PHYS.hy;
+    let n = false;
+    for (let k = 0; k < 8 && !n; k++) {
+      const x = p.x + Math.cos(k * Math.PI / 4) * R, z = p.z + Math.sin(k * Math.PI / 4) * R;
+      n = x > 0 && x < L.W && z > 0 && z < L.D && this._solidPt(x, y, z);
+    }
+    if (!n && this.lfx) n = !!this.lfx.hit(this.levelTime(), p.x - R, y, p.z - R, p.x + R, p.y + PHYS.hy, p.z + R);
+    if (n && !this._nearWas && this._nearT <= 0) { this._nearT = NEAR_WAIT; this.nearN++; this.sfx.near(this.nearN); this.emit('near', { n: this.nearN }); }
+    this._nearWas = n;
   }
 
   // walk input in world space: {wx, wz} (|w| <= 1), jump
@@ -1478,6 +1532,16 @@ export class Game extends Emitter {
       return { wx: dx * sc, wz: dz * sc, jump: false };
     }
     const { f, s } = this._keyAxes();
+    if (this._hop && this.mode === 'deck') {
+      if (f || s) this._hop = false;
+      else {
+        const dx = this.hatch.cx - p.x, dz = this.hatch.cz - p.z, d = Math.hypot(dx, dz), e = Math.max(Math.abs(dx), Math.abs(dz)) - HATCH / 2;
+        this.yaw += angDiff(Math.atan2(-dx, -dz), this.yaw) * (d > 0.5 ? 1 - Math.exp(-PHYS.step * 10) : 0);
+        this.pitch += (-0.75 - this.pitch) * (1 - Math.exp(-PHYS.step * 6));
+        const sc = d < 0.1 ? 0 : Math.min(1, d / 0.8) / d;
+        return { wx: dx * sc, wz: dz * sc, jump: e < 0.9 };
+      }
+    }
     const sy = Math.sin(this.yaw), cy = Math.cos(this.yaw);
     let wx = -sy * f + cy * s, wz = -cy * f - sy * s;
     const len = Math.hypot(wx, wz);
@@ -1752,7 +1816,7 @@ export class Game extends Emitter {
         // one-off tip toward the shaft right after leaving the deck; mouse input still adds on top
         this._tiltT -= dt;
         this.pitch += (FALL_PITCH - this.pitch) * (1 - Math.exp(-dt * 9));
-      }
+      } else if (this.touch) this.pitch += (FALL_PITCH - this.pitch) * (1 - Math.exp(-dt * 9));   // a thumb steers, it never turns the view (section 40)
       ty = this.yaw; tp = this.pitch;
     } else {
       if (this.mode === 'landed' && !this._userLooked) {
@@ -1778,7 +1842,7 @@ export class Game extends Emitter {
 
     const speed = this.mode === 'playing' ? -this.vel.y : 0;
     const kick = clamp((speed - 20) / 40, 0, 1);
-    const targetFov = this.baseFov + kick * 24;
+    const targetFov = this.baseFov + kick * (this.baseFov > WIDE_FOV + 1 ? Math.min(24, TALL_MAX - this.baseFov) : 24);
     if (Math.abs(cam.fov - targetFov) > 0.05) {
       cam.fov += (targetFov - cam.fov) * (1 - Math.exp(-dt * 4));
       cam.updateProjectionMatrix();

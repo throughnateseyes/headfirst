@@ -67,6 +67,32 @@
         }
       },
       "note": "Music loops of their own for the two remix stages that borrowed a track whose mood contradicted them (tools/feel.mjs check), generated through the Runway connector on 2026-12-16, 4 credits each (8 in all), approved by the owner. storm-front 100 bpm, blast-shift 128 bpm; each trimmed to whole bars without re-encoding (whole MP3 frames kept): storm-front 28.8 s, blast-shift 30.0 s. The prompt is the one in each level recipe (theme.prompts.music)."
+    },
+    {
+      "levels": [
+        "geode-heart"
+      ],
+      "slots": {
+        "wall": {
+          "provider": "local",
+          "via": "tools/paint-geode.mjs",
+          "model": "painted by code",
+          "credits": 0
+        },
+        "blocks": {
+          "provider": "local",
+          "via": "tools/paint-geode.mjs",
+          "model": "painted by code",
+          "credits": 0
+        },
+        "floor": {
+          "provider": "local",
+          "via": "tools/paint-geode.mjs",
+          "model": "painted by code",
+          "credits": 0
+        }
+      },
+      "note": "Painted by tools/paint-geode.mjs on 2026-12-17: the same picture every run, no image model, no paid service, 0 credits. The music is borrowed from deep-mine (remix.art)."
     }
   ]
 }

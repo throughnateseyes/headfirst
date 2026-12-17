@@ -1,0 +1,253 @@
+{
+  "id": "lantern-dusk",
+  "name": "Lantern Dusk",
+  "blurb": "A long, quiet fall over the festival as the lanterns are lit and the stars come out.",
+  "difficulty": 2,
+  "size": [28, 480, 28],
+  "clear": 2.3,
+  "palette": [
+    "#c8415c",
+    "#ffa94e",
+    "#3f5cc4",
+    "#3a8a7a",
+    "#8a5cc8",
+    "#f08a3c",
+    "#d8c2d0",
+    "#9c90b4",
+    "#6a4636",
+    "#3f7a48",
+    "#5f3c38",
+    "#4c4878",
+    "#2c5a48",
+    "#c4955a",
+    "#2c2848",
+    "#ffcf8a"
+  ],
+  "materials": [
+    {"emissive": 0.55},
+    {"emissive": 1, "tex": "none"},
+    {"emissive": 0.4},
+    {"emissive": 0.4},
+    {"emissive": 0.4},
+    {"emissive": 0.9, "tex": "none"},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {"emissive": 1, "tex": "none"}
+  ],
+  "floorMat": 10,
+  "floor": {"mats": [10, 4, 13], "rim": "basin", "props": ["windmill"], "propCount": 2, "propMats": {"windmill": [7, 8, 1, 9]}},
+  "theme": {
+    "sky": "#65508f",
+    "fog": "#352c60",
+    "fogNear": 45,
+    "fogFar": 230,
+    "ambient": "#4d4690",
+    "sun": "#b4667c",
+    "wallTint": "#8c4a6a",
+    "waterColor": "#4fb8ff",
+    "texScale": 10,
+    "textures": {"wall": "assets/levels/balloon-sky/wall.jpg", "blocks": "assets/levels/balloon-sky/blocks.jpg", "floor": "assets/levels/balloon-sky/floor.jpg"},
+    "music": "assets/levels/balloon-sky/music.mp3",
+    "wallAnim": {"mode": "drift", "speed": [0.2, 0], "strength": 0.5},
+    "depth": {"air": "wisp", "glow": "#000000"},
+    "ground": {"lift": 1, "shade": "#2c2a5c", "dark": [0, 0.12, 0.3], "tint": "#848dca"},
+    "musicRate": 0.8,
+    "musicVolume": 0.75
+  },
+  "acts": [
+    {"id": "stars", "name": "First Stars", "y": [0.77, 0.94]},
+    {"id": "strings", "name": "Lantern Strings", "y": [0.48, 0.77]},
+    {"id": "isles", "name": "Firefly Isles", "y": [0.28, 0.48]},
+    {"id": "fields", "name": "Fields at Lamplight", "y": [0.04, 0.28]}
+  ],
+  "layers": [
+    {"gen": "relief", "act": "stars", "mats": [7, 8], "style": "cloud", "depth": [1, 3], "coverage": 0.2},
+    {"gen": "props", "act": "stars", "mats": [1, 3, 9, 2], "kinds": ["kite", "birds"], "count": 4, "scale": [0.95, 1.15], "kindMats": {"birds": [8, 15, 6]}},
+    {"gen": "blobs", "act": "stars", "mats": [7, 8], "count": 2, "radius": [2.5, 3.5], "squash": 0.45, "style": "cloud"},
+    {"gen": "relief", "act": "strings", "mats": [7, 8], "style": "cloud", "depth": [1, 2], "coverage": 0.2},
+    {"gen": "beams", "act": "strings", "mats": [9, 2, 16, 6], "count": 24, "string": 6},
+    {"gen": "props", "act": "strings", "mats": [1, 2, 9, 9, 16, 3, 5, 6], "kinds": ["balloon"], "count": 10, "scale": [0.85, 1.15]},
+    {"gen": "movers", "act": "strings", "kinds": ["bob"], "style": "balloon", "count": 4, "mats": [1, 9], "model": "balloon_small"},
+    {"gen": "relief", "act": "isles", "mats": [7, 8], "style": "cloud", "depth": [1, 3], "coverage": 0.2},
+    {"gen": "props", "act": "isles", "mats": [10, 11, 12, 9, 13], "kinds": ["island"], "count": 4, "scale": [0.9, 1.2]},
+    {"gen": "props", "act": "isles", "mats": [1, 2, 9, 9, 16, 3, 5, 6], "kinds": ["balloon"], "count": 2, "scale": [0.9, 1]},
+    {"gen": "relief", "act": "fields", "mats": [7, 8], "style": "cloud", "depth": [1, 3], "coverage": 0.18},
+    {
+      "gen": "props",
+      "act": "fields",
+      "mats": [7, 8, 1, 9],
+      "kinds": ["windmill", "balloon"],
+      "count": 4,
+      "scale": [0.9, 1.1],
+      "anchor": "wall",
+      "kindMats": {"balloon": [5, 2, 9, 9, 16], "windmill": [7, 8, 11, 9]}
+    },
+    {"gen": "movers", "act": "fields", "kinds": ["sails"], "style": "windmill", "count": 1, "mats": [7, 9]},
+    {"gen": "veil", "act": "stars", "style": "cloud", "color": "#b98ac0", "density": 0.5, "count": 1, "thickness": [10, 14], "drift": [0.3, 0.1]},
+    {"gen": "veil", "act": "isles", "style": "mist", "color": "#8a78b8", "density": 0.4, "count": 1, "thickness": [8, 12], "drift": [0.2, 0.2]},
+    {"gen": "dressing", "act": "fields", "models": ["lantern_hang", "vines", "lantern_hang"], "count": 12, "colors": {"glass": "#ffb861", "leaf": "#3a6a4c"}},
+    {"gen": "dressing", "act": "isles", "models": ["vines", "nest"], "count": 6, "colors": {"leaf": "#3a6a4c"}},
+    {"gen": "debris", "act": "isles", "mats": [16, 2, 16, 6], "density": 0.0009, "cluster": [1, 2]},
+    {"gen": "debris", "act": "fields", "mats": [16, 2], "density": 0.0005, "cluster": [1, 1]}
+  ],
+  "scene": {
+    "pool": {"at": [0.5, 0.5]},
+    "exit": {"wall": "-x", "at": 0.57},
+    "maxHeight": 3,
+    "bottomRelief": false,
+    "clean": {"passes": 2, "minRegion": 3},
+    "classes": [
+      {
+        "name": "water",
+        "color": "#2f7fff",
+        "when": {"h": [185, 240], "s": [0.4, 1]},
+        "force": {"pool": [0, 2.6]},
+        "keep": true,
+        "minRegion": 1,
+        "height": 0,
+        "as": "water",
+        "walk": false,
+        "walkCost": 8,
+        "scatter": [
+          {"what": "model", "model": "reeds", "onEdge": true, "count": 6, "spacing": 2, "walkGap": 0, "colors": {"stem": "#4a6a44", "tip": "#4a3430"}},
+          {"what": "model", "model": "lilypad", "count": 4, "spacing": 3, "walkGap": 0, "onWalk": true, "minPool": 3.6, "colors": {"pad": "#2c6448", "flower": "#c888b0"}},
+          {"what": "glow", "count": 5, "spacing": 2.5, "minPool": 2.6, "walkGap": 0, "color": "#ffb46a", "glowSize": 3}
+        ]
+      },
+      {
+        "name": "pond trees",
+        "color": "#2f8a3a",
+        "when": {"h": [80, 150], "v": [0, 0.8]},
+        "where": {"pool": [3.4, 6.8]},
+        "height": 1,
+        "mat": 13,
+        "scatter": [
+          {"what": "model", "model": "bush", "count": 5, "spacing": 1.8, "minPool": 3.6, "walkGap": 0, "colors": {"leaf": "#2f8a50", "berry": "#8a3a50"}},
+          {"what": "model", "model": "tree_small", "count": 2, "spacing": 3, "minPool": 4.5, "walkGap": 0, "colors": {"leaf": "#2a5c46", "trunk": "#4a3430"}}
+        ]
+      },
+      {
+        "name": "wheat",
+        "color": "#ffe14a",
+        "when": {"h": [44, 68], "s": [0.72, 1], "v": [0.72, 1]},
+        "height": 2,
+        "edge": "fence",
+        "edgeModel": {"model": "fence", "max": 10, "colors": {"wood": "#5a4038"}},
+        "edgeAgainst": ["grass"],
+        "walk": false,
+        "mat": 14,
+        "scatter": [
+          {"what": "model", "models": ["wheat"], "count": 8, "spacing": 2, "interior": 1, "colors": {"stalk": "#86703c", "head": "#a08840"}},
+          {
+            "what": "model",
+            "model": "scarecrow",
+            "count": 1,
+            "spacing": 6,
+            "interior": 1,
+            "colors": {"shirt": "#8a4440", "pants": "#3c4a78", "hat": "#96783c", "face": "#b09870", "pole": "#4a3430"}
+          }
+        ]
+      },
+      {
+        "name": "barley",
+        "color": "#f0a030",
+        "when": {"h": [28, 44], "s": [0.55, 1], "v": [0.62, 1]},
+        "height": 3,
+        "edge": "hedge",
+        "edgeMat": 13,
+        "edgeAgainst": ["grass"],
+        "walk": false,
+        "mat": 6,
+        "scatter": [{"what": "model", "model": "haybale", "count": 4, "spacing": 3, "colors": {"hay": "#96703c", "band": "#5a3c2c"}}]
+      },
+      {
+        "name": "woods",
+        "color": "#1f6e2a",
+        "when": {"h": [88, 140], "v": [0, 0.66]},
+        "height": 1,
+        "mat": 13,
+        "scatter": [
+          {
+            "what": "model",
+            "model": "tree_round",
+            "count": 7,
+            "spacing": 3.5,
+            "maxStep": 1,
+            "where": {"pool": [6, 99]},
+            "colors": {"leaf": "#2c6048", "trunk": "#4a3430"}
+          },
+          {"what": "model", "models": ["tree_small", "tree_pine"], "count": 6, "spacing": 2.5, "maxStep": 1, "colors": {"leaf": "#2a5c46", "trunk": "#4a3430"}},
+          {"what": "model", "model": "bush", "count": 8, "spacing": 2, "minPool": 3.6, "walkGap": 0, "colors": {"leaf": "#2f8a50", "berry": "#8a3a50"}}
+        ]
+      },
+      {"name": "plough", "color": "#8a6a3a", "when": {"h": [25, 66], "s": [0.4, 1], "v": [0, 0.62]}, "height": 1, "edge": "lip", "mat": 11},
+      {
+        "name": "grass",
+        "color": "#8fe04a",
+        "height": 1,
+        "walk": true,
+        "walkHeight": 1,
+        "mat": 10,
+        "scatter": [
+          {
+            "what": "model",
+            "model": "lantern_post",
+            "count": 11,
+            "spacing": 3.5,
+            "walkGap": 0,
+            "colors": {"glass": "#ffc06a"},
+            "where": {"pool": [4.6, 14]},
+            "minPool": 4.6
+          },
+          {
+            "what": "model",
+            "model": "windmill_small",
+            "count": 1,
+            "rot": "face-pool",
+            "where": {"wall": [2, 7]},
+            "walkGap": 1,
+            "colors": {"wall": "#8c84a0", "roof": "#5c3834", "sail": "#a89cb4", "frame": "#4a3430", "door": "#3c2828"}
+          },
+          {"what": "model", "model": "well", "count": 1, "spacing": 5, "where": {"pool": [6, 12]}, "colors": {"stone": "#6a6884", "roof": "#80343c", "wood": "#5a4038"}},
+          {"what": "model", "model": "flowers", "count": 6, "spacing": 3, "walkGap": 0, "colors": {"petal": "#a04a70", "petal2": "#b89860", "stem": "#35603c"}},
+          {
+            "what": "model",
+            "model": "signpost",
+            "count": 1,
+            "walkGap": 0,
+            "rot": "face-pool",
+            "where": {"pool": [5, 9]},
+            "colors": {"wood": "#5a4038", "board": "#96785c"}
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "name": "farm buildings",
+        "when": [{"h": [345, 25], "s": [0.35, 1], "v": [0.2, 0.85]}],
+        "merge": 2,
+        "minPixels": 1,
+        "where": {"pool": [5, 99]},
+        "models": ["cabin", "barn", "farmhouse"],
+        "colors": {"roof": "#743038", "wall": "#80504e", "trim": "#8c7c98", "door": "#44282c", "glass": "#ffe09a", "stone": "#6a6884"},
+        "face": "walk",
+        "max": 7,
+        "pick": [{"when": {"h": [12, 45]}, "models": ["barn"]}, {"minPixels": 4, "models": ["farmhouse"]}, {"models": ["cabin"]}],
+        "fallback": ["haybale"]
+      }
+    ]
+  },
+  "reliefFrom": "balloon-sky",
+  "remix": {
+    "acts": ["balloon-sky:cirrus", "balloon-sky:festival", "balloon-sky:isles", "balloon-sky:fields"],
+    "art": {"wall": "balloon-sky/wall", "blocks": "balloon-sky/blocks", "floor": "balloon-sky/floor", "music": "balloon-sky/music"}
+  }
+}

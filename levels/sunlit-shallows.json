@@ -1,0 +1,168 @@
+{
+  "id": "sunlit-shallows",
+  "name": "Sunlit Shallows",
+  "blurb": "A quick cannonball past coral ledges into a warm, bright lagoon.",
+  "difficulty": 2,
+  "size": [28, 220, 28],
+  "palette": [
+    "#ee806b",
+    "#e26b58",
+    "#d8b982",
+    "#d2b077",
+    "#4fd8cf",
+    "#8fe8da",
+    "#e0c894",
+    "#e3d0a8",
+    "#3f9d63",
+    "#8fca6a",
+    "#f0a08c",
+    "#fbeedb",
+    "#cbb0f0",
+    "#a87a4e"
+  ],
+  "materials": [
+    {"emissive": 0.31},
+    {"emissive": 0.31},
+    {"emissive": 0.31},
+    {"emissive": 0.31},
+    {"emissive": 0.31},
+    {"emissive": 0.31},
+    {"emissive": 0.31},
+    {"emissive": 0.31},
+    {"emissive": 0.31},
+    {"emissive": 0.31},
+    {"emissive": 0.31},
+    {"emissive": 0.31},
+    {"emissive": 0.31},
+    {"emissive": 0.31}
+  ],
+  "floorMat": 8,
+  "floor": {"mats": [8, 3, 4]},
+  "acts": [
+    {"id": "sunbeams", "name": "Sunbeams", "y": [0.68, 0.93]},
+    {"id": "ledges", "name": "Coral Ledges", "y": [0.36, 0.68]},
+    {"id": "lagoon", "name": "White Sand Lagoon", "y": [0.04, 0.36]}
+  ],
+  "layers": [
+    {
+      "gen": "relief",
+      "act": "sunbeams",
+      "mats": [7, 3],
+      "style": "cloud",
+      "depth": [2, 4],
+      "coverage": 0.34,
+      "scale": 15,
+      "spikes": 0,
+      "art": false,
+      "bevel": 0
+    },
+    {"gen": "props", "act": "sunbeams", "mats": [1, 2, 11], "kinds": ["coraltree"], "count": 3, "scale": [0.9, 1.1]},
+    {"gen": "shelves", "act": "sunbeams", "mats": [1], "count": 6, "depth": [7, 10], "width": [8, 12], "thickness": 2, "brackets": false},
+    {
+      "gen": "relief",
+      "act": "ledges",
+      "mats": [7, 3],
+      "style": "cloud",
+      "depth": [2, 4],
+      "coverage": 0.36,
+      "scale": 15,
+      "spikes": 0,
+      "art": false,
+      "bevel": 0
+    },
+    {"gen": "props", "act": "ledges", "mats": [1, 2, 11], "kinds": ["coraltree"], "count": 4, "scale": [1, 1.2]},
+    {"gen": "shelves", "act": "ledges", "mats": [1], "count": 13, "depth": [7, 10], "width": [9, 15], "thickness": 2, "brackets": false},
+    {
+      "gen": "relief",
+      "act": "lagoon",
+      "mats": [7, 3],
+      "style": "cloud",
+      "depth": [2, 4],
+      "coverage": 0.4,
+      "scale": 15,
+      "spikes": 0,
+      "art": false,
+      "bevel": 0,
+      "y": [0.12, 0.36]
+    },
+    {
+      "gen": "relief",
+      "mats": [7, 3],
+      "style": "cloud",
+      "y": [0.055, 0.12],
+      "depth": [2, 3],
+      "coverage": 0.05,
+      "scale": 15,
+      "spikes": 0,
+      "art": false,
+      "bevel": 0
+    },
+    {"gen": "props", "act": "lagoon", "mats": [1, 2, 11], "kinds": ["coraltree"], "count": 2, "scale": [1, 1.2]},
+    {"gen": "shelves", "act": "lagoon", "mats": [1], "count": 10, "depth": [7, 10], "width": [9, 14], "thickness": 2, "brackets": false},
+    {
+      "gen": "movers",
+      "y": [0.2, 0.85],
+      "kinds": ["bob"],
+      "count": 9,
+      "mats": [11, 3],
+      "model": "clam",
+      "colors": {"shell": "#fbeedb", "inner": "#f6ab98", "pearl": "#ffffff"}
+    }
+  ],
+  "scene": {
+    "pool": {"at": [0.5, 0.5]},
+    "maxHeight": 3,
+    "clean": {"passes": 1, "minRegion": 2},
+    "classes": [
+      {"name": "lagoon", "color": "#4fd8cf", "height": 0, "as": "water", "walk": true, "walkHeight": 0, "scatter": [], "force": {"pool": [0, 7.5]}},
+      {
+        "name": "sand",
+        "color": "#f6e6c0",
+        "height": 1,
+        "jitter": 0,
+        "walk": true,
+        "walkHeight": 1,
+        "mat": 8,
+        "scatter": [
+          {
+            "what": "rock",
+            "count": 46,
+            "spacing": 3,
+            "minPool": 8.6,
+            "radius": [2.4, 2.9],
+            "height": [1, 1],
+            "mats": [8],
+            "skin": "mat",
+            "walkGap": 0
+          },
+          {"what": "model", "model": "starfish", "count": 5, "spacing": 3, "walkGap": 0, "colors": {"body": "#f2876f", "bump": "#ffe4da"}},
+          {"what": "model", "model": "shell", "count": 6, "spacing": 3, "walkGap": 0, "colors": {"shell": "#fff4ea", "lip": "#f6ab98"}},
+          {"what": "model", "count": 8, "spacing": 2, "walkGap": 0, "colors": {"coral": "#ff9a80", "tip": "#ffd9c8"}, "model": "coral_branch"}
+        ],
+        "skin": "mat"
+      }
+    ]
+  },
+  "theme": {
+    "sky": "#5fd3e0",
+    "fog": "#22a6bd",
+    "fogNear": 30,
+    "fogFar": 210,
+    "ambient": "#d4eef0",
+    "sun": "#ffcf86",
+    "wallTint": "#6ad6d2",
+    "waterColor": "#127c96",
+    "texScale": 10,
+    "textures": {"wall": "assets/levels/balloon-sky/wall.jpg", "floor": "assets/levels/frost-watchers/floor.jpg"},
+    "wallAnim": {"mode": "caustics", "speed": [0.3, 0.2], "strength": 0.3, "color": "#fff6d8"},
+    "depth": {"air": "bubbles", "gloss": 0, "flow": "pulse", "kind": "coral", "glow": "#bff2ea"},
+    "ground": {"ice": 0, "gloss": 0.1, "dark": [0, 0, 0], "shade": "#e6d0a4", "sparkle": 0.3, "water": [165, 232, 0.3, 1, 0.1, 0.75], "lift": 1.9},
+    "music": "assets/levels/balloon-sky/music.mp3",
+    "musicRate": 1.06
+  },
+  "reliefFrom": "frost-watchers",
+  "remix": {
+    "acts": ["balloon-sky:cirrus", "balloon-sky:isles", "balloon-sky:fields"],
+    "art": {"wall": "balloon-sky/wall", "floor": "frost-watchers/floor", "music": "balloon-sky/music"}
+  }
+}

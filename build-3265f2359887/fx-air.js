@@ -56,6 +56,12 @@ const AIR = {
     ['mote', 190, 0, 70, 0.03, 0.055, -0.4, 1.4, 0.65, 0.2, ['#ffffff', 'sun']],
     ['blow', 160, 0, 60, 0.025, 0.05, -0.2, 0.5, 0.7, 0.2, ['#ffffff']],
   ],
+  glitter: [
+    ['spark', 130, 12, 26, 0.016, 0.04, -0.25, 0.5, 0.9, 0.9, ['sun', '#ffe2b4', '#ffd0ee']],
+    ['mote', 320, 0, 60, 0.025, 0.055, -0.15, 0.7, 0.75, 0.85, ['sun', '#ffe9c8', '#dcb8ff']],
+    ['spark', 150, 0, 80, 0.05, 0.1, -0.3, 0.9, 0.8, 0.9, ['#ffd0ee', '#dcb8ff', '#ffe2b4']],
+    ['blow', 160, 0, 50, 0.02, 0.045, -0.2, 0.4, 0.6, 0.8, ['sun', '#ffffff']],
+  ],
   rain: [
     ['rain', 460, 13, 34, 0.008, 0.013, -19, 0.0, 0.6, 0.45, ['#c4cdf2', 'sun']],
     ['rain', 460, 0, 70, 0.014, 0.024, -22, 0.0, 0.5, 0.45, ['#aab4e0', 'sun']],
@@ -76,6 +82,7 @@ const LIGHT = {
   plankton: { n: 10, reach: 130, a: 0.36, waver: 0.6, col: ['glow', 'sun', 0.35], halo: 0.8, edge: ['#0a1038', 0.7], lift: 1.04 },
   bubbles: { n: 12, reach: 170, a: 0.36, waver: 0.55, col: ['sun', 'glow', 0.5], halo: 0.8, edge: ['#05303a', 0.68], lift: 1.04 },
   wisp: { n: 9, reach: 190, a: 0.3, waver: 0.05, col: ['sun', '#ffffff', 0.2], halo: 0.4, edge: ['#4a86d8', 0.3], lift: 1.02 },
+  glitter: { n: 10, reach: 110, a: 0.32, waver: 0.12, col: ['sun', '#ffe9c8', 0.4], halo: 0.8, edge: ['#2a0f4a', 0.66], lift: 1.04 },
   rain: { n: 7, reach: 90, a: 0.26, waver: 0.1, col: ['sun', '#cfd4ff', 0.6], halo: 0.6, edge: ['#1a1838', 0.75], lift: 1.0 },
   spark: { n: 10, reach: 110, a: 0.3, waver: 0.2, col: ['ambient', '#ffffff', 0.4], halo: 0.8, edge: ['#1e1050', 0.62], lift: 1.04 },
 };

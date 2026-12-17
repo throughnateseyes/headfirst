@@ -3,6 +3,7 @@
 // The big words (the name, 3 2 1, splat, landed) are blocks in the 3D view: src/brand3d.js, called through onCall.
 import { icon } from './icons.js';
 import { MAX_TIER } from './levelgen.js';
+import { MEDALS } from './medals.js';
 
 export const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -32,10 +33,11 @@ const CONTROLS = [
 ];
 // Touch mode (docs/DEPTH.md sections 23 and 26): the on-screen controls the engine draws.
 const TOUCH_CONTROLS = [
-  ['left thumb', 'walk, and steer as you fall'],
-  ['right thumb', 'look'],
-  ['brake', 'slow down. on the deck it jumps'],
-  ['dive', 'speed up'],
+  ['tap', 'jump into the hole'],
+  ['drag', 'steer as you fall, anywhere on the screen'],
+  ['brake', 'hold it to slow down'],
+  ['dive', 'hold it to speed up'],
+  ['on foot', 'left thumb walks, right thumb looks'],
 ];
 // Both lists are rendered; body.touch decides which one shows, so a switch needs no re-render.
 const keysList = () => [[CONTROLS, 'k-keys'], [TOUCH_CONTROLS, 'k-touch']]
@@ -43,7 +45,10 @@ const keysList = () => [[CONTROLS, 'k-keys'], [TOUCH_CONTROLS, 'k-touch']]
 
 // Shown once, the first time the player falls (main.js decides when, and which).
 export const FALL_HINT = 'hold space to brake, shift to dive';
-export const FALL_HINT_TOUCH = 'hold brake to slow, dive to speed up';
+export const FALL_HINT_TOUCH = 'drag anywhere to steer';
+
+// A medal (src/medals.js): one block in its metal, with the word when there is room for it.
+export const medal = (m, word = false) => (MEDALS.includes(m) ? `<span class="medal ${m}"><i class="sq" role="img" aria-label="${m}"></i>${word ? m : ''}</span>` : '');
 
 // Difficulty out of MAX_TIER (docs/DEPTH.md sections 16 and 33): one block per tier, lit up to this stage's.
 export const DIFF_MAX = Math.max(1, Math.round(+MAX_TIER) || 8);
@@ -288,8 +293,8 @@ export class UI {
     const how = this.touch ? 'tap' : 'space';
     const go = m.invite && !R ? `${how} to join room ${esc(m.invite.toLowerCase())}`
       : R && !R.isHost ? `waiting for ${esc(R.hostName || 'the host')}`
-        : `${this.touch ? 'tap anywhere' : 'space'} to drop`;
-    const b = put('.t-go', (m.canStart || (m.invite && !R) ? `<button type="button" class="btn primary start">${go}</button>` : `<p class="waiting">${go}</p>`) + '<p class="err" role="alert"></p>');
+        : `${this.touch ? 'tap' : 'space'} to start`;
+    const b = put('.t-go', (m.canStart || (m.invite && !R) ? `<button type="button" class="btn primary block start">${go}</button>` : `<p class="waiting">${go}</p>`) + '<p class="err" role="alert"></p>');
     if (b) { const s = b.querySelector('.start'); if (s) s.onclick = (e) => { e.stopPropagation(); this._go(); }; }
     this._renderSheet();
   }
@@ -323,8 +328,9 @@ export class UI {
       body = `${m.canPick ? '' : '<p class="note">the host picks the stage</p>'}
         <div class="cards">${m.stages.map((s) => `
           <button type="button" class="card ${s.id === m.selected ? 'sel' : ''}" data-id="${esc(s.id)}" aria-pressed="${s.id === m.selected}" ${m.canPick ? '' : 'disabled'}>
-            <span class="card-n">${two(s.n)}</span><span class="card-name">${esc(calm(s.name))}</span>${diffMeter(s.difficulty)}<span class="card-t">${s.bestMs != null ? fmtTime(s.bestMs) : ''}</span>
-          </button>`).join('') || '<p class="note">no stages found</p>'}</div>`;
+            <span class="card-n">${two(s.n)}</span><span class="card-name">${esc(calm(s.name))}</span>${diffMeter(s.difficulty)}<span class="card-t">${s.bestMs != null ? `${medal(s.medal)}${fmtTime(s.bestMs)}` : ''}</span>
+          </button>`).join('') || '<p class="note">no stages found</p>'}</div>
+        <p class="note">land for ${medal('bronze', true)}, do not brake for ${medal('silver', true)}, dive for ${medal('gold', true)}</p>`;
     } else if (id === 'diver') {
       body = `<label class="field"><span class="lbl">name</span><input class="inp name" maxlength="16" spellcheck="false" autocomplete="nickname" autocapitalize="off"></label>${this._skinPicker()}`;
     } else if (id === 'friends') {
@@ -412,7 +418,8 @@ export class UI {
       </div>
       <div class="scores"></div>
       <button type="button" class="hud-pause" aria-label="pause">pause</button>
-      <div class="crosshair"></div>`;
+      <div class="crosshair"></div>
+      <div class="hud-near" aria-hidden="true"></div>`;
     const $ = (q) => el.querySelector(q);
     this.hud = {
       stage: $('.hud-stage'), timer: $('.hud-timer'), deaths: $('.hud-deaths .n'), deathsBox: $('.hud-deaths'),
@@ -424,7 +431,7 @@ export class UI {
       brief: $('.hud-brief'), wind: $('.hud-wind'), windA: $('.wd-a'),
       ceil: $('.ceil'), ceilBox: $('.ceil-tag'), ceilV: $('.ceil-tag .v'),
       follow: $('.hud-follow'), followSq: $('.hud-follow .sq'), followN: $('.hud-follow span'),
-      trail: $('.hud-trail'), trailCue: $('.ht-cue'), trailKey: $('.ht-key'), trailKeyT: $('.ht-key span'),
+      trail: $('.hud-trail'), trailCue: $('.ht-cue'), trailKey: $('.ht-key'), trailKeyT: $('.ht-key span'), near: $('.hud-near'),
     };
   }
   _set(key, el, val, prop = 'textContent') {
@@ -481,6 +488,15 @@ export class UI {
     for (const [id, d] of H.markers) if (!seen.has(id)) { d.remove(); H.markers.delete(id); }
     const sHtml = scores.length < 2 ? '' : scores.map((s) => `<div class="srow ${s.self ? 'self' : ''}"><i class="sq" style="background:${esc(s.color)}"></i><span class="sname">${esc(s.name)}</span><span class="sval ${s.timeMs != null ? 'landed' : ''}">${s.timeMs != null ? fmtTime(s.timeMs) : String(Math.round((s.progress || 0) * 100)) + '%'}</span></div>`).join('');
     this._set('scores', H.scores, sHtml, 'innerHTML');
+  }
+
+  /** A close call (DEPTH.md 40): one small word by the middle, counted within the fall. */
+  near(n) {
+    const el = this.hud.near;
+    el.classList.remove('on');
+    if (!n) return;
+    el.textContent = n > 1 ? `close ${n}` : 'close';
+    void el.offsetWidth; el.classList.add('on');
   }
 
   _hudRound6(keys, flip, ceiling, speedMode) {
@@ -569,12 +585,12 @@ export class UI {
   // canAdvance: this player may move on (opens the intermission). canLobby: may send the room to the lobby.
   // nextLabel: 'next stage', or 'finish' on the last one.
   // followed (optional): the name of the trail this landing followed (DEPTH.md 39), said quietly beside the splats.
-  renderResults({ levelName, rows, myTime, myDeaths, canAdvance, canLobby = canAdvance, nextLabel = 'next stage', onNext, onLobby, onRetry, solo, best, followed = '' }) {
+  renderResults({ levelName, rows, myTime, myDeaths, canAdvance, canLobby = canAdvance, nextLabel = 'next stage', onNext, onLobby, onRetry, solo, best, followed = '', medalNow = '', medalNext = null, near = 0, next = null }) {
     const el = this.screens.results;
     const multi = !solo && rows.length > 1;
     // One primary: Next level when this player may advance, otherwise Retry (solo only).
     const primary = canAdvance ? 'next' : solo ? 'retry' : '';
-    const key = JSON.stringify([levelName, !!solo, !!canAdvance, !!canLobby, nextLabel, multi]);
+    const key = JSON.stringify([levelName, !!solo, !!canAdvance, !!canLobby, nextLabel, multi, next && next.name]);
     if (el.dataset.key !== key || !el.querySelector('.result')) {
       el.dataset.key = key;
       const quiet = [];
@@ -585,10 +601,12 @@ export class UI {
           <p class="res-lvl">${esc(levelName)}</p>
           <div class="res-time" role="status"></div>
           <p class="res-meta"><span class="res-deaths"></span><span class="res-best"></span><span class="res-follow"></span></p>
+          <p class="res-medal"></p>
           ${multi ? '<ol class="res-rank" aria-label="standings"></ol>' : ''}
           <div class="res-actions">
-            ${primary === 'next' ? `<button type="button" class="btn primary res-primary next" data-primary>${esc(calm(nextLabel))} <kbd>enter</kbd></button>` : ''}
-            ${primary === 'retry' ? '<button type="button" class="btn primary res-primary retry" data-primary>again <kbd>enter</kbd></button>' : ''}
+            ${primary === 'next' && next ? `<p class="res-next"><span>${two(next.n)} ${esc(calm(next.name))}</span>${diffMeter(next.difficulty)}</p>` : ''}
+            ${primary === 'next' ? `<button type="button" class="btn primary block res-primary next" data-primary>${esc(calm(nextLabel))} <kbd>enter</kbd></button>` : ''}
+            ${primary === 'retry' ? '<button type="button" class="btn primary block res-primary retry" data-primary>again <kbd>enter</kbd></button>' : ''}
             ${quiet.length ? `<div class="res-quiet">${quiet.join('')}</div>` : ''}
             ${primary ? '' : '<p class="waiting">waiting for the host</p>'}
           </div>
@@ -604,6 +622,8 @@ export class UI {
     b.textContent = bt;
     b.classList.toggle('new', !!(best && best.isNew));
     el.querySelector('.res-follow').textContent = followed ? calm(`following ${followed}`) : '';
+    const md = !medalNow ? '' : `${medal(medalNow, true)}${medalNext ? `<span class="low">${medalNext.medal} at ${(medalNext.ms / 1000).toFixed(1)} s</span>` : ''}${near > 0 ? `<span class="low">${plural(near, 'close call')}</span>` : ''}`;
+    const mel = el.querySelector('.res-medal'); if (mel.dataset.html !== md) { mel.dataset.html = md; mel.innerHTML = md; }
     const list = el.querySelector('.res-rank');
     if (list) {
       const body = rows.map((r, i) => {
@@ -645,7 +665,7 @@ export class UI {
         <span class="lad-n">${two(r.n)}</span>
         <span class="lad-name">${esc(r.name)}</span>
         ${diffMeter(r.difficulty)}
-        <span class="lad-t">${r.played ? (r.landed ? t(r.timeMs) : 'missed') : ''}</span>
+        <span class="lad-t">${r.played ? (r.landed ? `${medal(r.medal)}${t(r.timeMs)}` : 'missed') : ''}</span>
       </li>`).join('');
 
     let head, bodyA = '', bodyB = '', actions;
@@ -678,12 +698,12 @@ export class UI {
         <ol class="ladder" aria-label="stages">${ladderRows(m.ladder || [])}</ol>`;
       const quiet = [];
       if (m.solo) {
-        actions = '<button type="button" class="btn primary" data-primary data-act="continue">drop <kbd>enter</kbd></button>';
+        actions = '<button type="button" class="btn primary block" data-primary data-act="continue">drop <kbd>enter</kbd></button>';
         quiet.push('<button type="button" class="btn" data-act="retry">again</button>');
       } else {
         actions = m.ready
           ? '<p class="int-wait">you are ready</p>'
-          : '<button type="button" class="btn primary" data-primary data-act="ready">ready <kbd>enter</kbd></button>';
+          : '<button type="button" class="btn primary block" data-primary data-act="ready">ready <kbd>enter</kbd></button>';
         if (m.ready) quiet.push('<button type="button" class="btn" data-act="unready">not ready</button>');
         if (m.isHost) quiet.push('<button type="button" class="btn" data-act="startNow">drop now</button>');
       }
@@ -701,7 +721,7 @@ export class UI {
         <ol class="res-rank int-rank" aria-label="ranking by total time">${e.ranking.map((r, i) => `<li class="${r.self ? 'self' : ''}"><span class="r-n">${i + 1}</span><i class="sq" style="background:${esc(r.color)}"></i><span class="r-name">${esc(r.name)}${r.landed < e.played ? ` <span class="r-d">${r.landed} of ${e.played} landed</span>` : ''}</span><span class="r-t">${t(r.totalMs)}</span></li>`).join('')}</ol>` : '';
       bodyB = `${rank}<ol class="ladder end" aria-label="stages played">${ladderRows((m.ladder || []).filter((r) => r.played))}</ol>`;
       actions = canLead
-        ? '<button type="button" class="btn primary" data-primary data-act="playAgain">again <kbd>enter</kbd></button><div class="res-quiet"><button type="button" class="btn" data-act="lobby">title</button></div>'
+        ? '<button type="button" class="btn primary block" data-primary data-act="playAgain">again <kbd>enter</kbd></button><div class="res-quiet"><button type="button" class="btn" data-act="lobby">title</button></div>'
         : '<p class="waiting">waiting for the host</p>';
     }
 
@@ -735,7 +755,7 @@ export class UI {
         <div class="int-a">
           <h2 id="pause-title" class="sheet-title">${solo ? 'paused' : 'the others are still falling'}</h2>
           <div class="actions">
-            <button type="button" class="btn primary resume">${solo ? 'keep falling' : 'back in'}</button>
+            <button type="button" class="btn primary block resume">${solo ? 'keep falling' : 'back in'}</button>
             <button type="button" class="btn restart">back to the top</button>
             ${fsSupported() ? `<button type="button" class="btn fullscreen">${fsActive() ? 'leave full screen' : 'full screen'}</button>` : ''}
             <button type="button" class="btn leave">${solo ? 'title' : 'leave the room'}</button>

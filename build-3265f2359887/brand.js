@@ -4,6 +4,8 @@
 const STAGES = {
   'chroma-vortex': { top: '#f6f4ff', hi: '#ffd60a', sides: ['#ff3b3b', '#ff8c1a', '#ffd60a', '#6fdc2f', '#1ecbe1', '#3a6bff', '#8f4bff'] },
   'balloon-sky': { top: '#ffffff', hi: '#ffe45c', dark: '#123a5e', sides: ['#ff4d4d', '#ffd93b', '#3d8bff', '#3ccf6e', '#a66bff', '#ff9a3b', '#ff4d4d'] },
+  'sunlit-shallows': { top: '#fffaf0', hi: '#ffe9a8', dark: '#0d4f63', sides: ['#ff8573', '#2fbfd8', '#f0c46a'] },
+  'lantern-dusk': { top: '#ffe6cf', hi: '#ffc98a', sides: ['#c8415c', '#e0783e', '#8a5cc8', '#3f5cc4', '#c8415c', '#e0783e', '#8a5cc8'] },
   'deep-mine': { top: '#ffb054', hi: '#ffb054', sides: ['#8a5a3c'] },
   'frost-watchers': { top: '#f4fbff', hi: '#3ff0ff', sides: ['#2f7fd8'] },
   'neon-reef': { top: '#f4f0ff', hi: '#9dff1f', sides: ['#ff2bd6', '#19f3ff', '#9dff1f', '#7a2cff', '#ff2bd6', '#19f3ff', '#9dff1f'] },
@@ -12,6 +14,7 @@ const STAGES = {
   'blast-shift': { top: '#ffb070', hi: '#ff9a5c', sides: ['#d8380f'] },
   'midnight-cathedral': { top: '#cfe2ff', hi: '#8fb6ff', sides: ['#2047b0', '#8c2242'] },
   'riptide-bloom': { top: '#eaffc8', hi: '#d4ff3a', sides: ['#16a56c'] },
+  'geode-heart': { top: '#ffeaf8', hi: '#ffb3e4', sides: ['#7d4ed6', '#c44f9e'] },
   'rimeglass-rift': { top: '#f1edff', hi: '#8fd8ff', sides: ['#2359c6'] },
   'unravelling-loom': { top: '#ffe9f3', hi: '#ffb347', sides: ['#df262a', '#df5a13', '#df8907', '#618d22', '#1a82a1', '#3344b7', '#7d30b7'] },
 };

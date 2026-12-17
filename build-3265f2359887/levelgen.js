@@ -229,6 +229,7 @@ function genRings(L, c) {
 }
 
 function genBeams(L, c) {
+  if (L.string > 0) return genStrings(L, c);
   const { W, D, y0, y1, mats, rand, set } = c;
   const count = Math.max(1, Math.round(num(L.count, 12)));
   const thick = Math.max(1, Math.round(num(L.thickness, 2)));
@@ -250,6 +251,30 @@ function genBeams(L, c) {
     if (lantern && rand() < lanternChance) {
       const a = rand.int(3, len - 4);
       put(a, off, iy - thick, lantern);
+    }
+  }
+}
+
+// beams with `string`: a thin line from wall to wall (mats[0]) with lanterns hung under it, one every `string` blocks (the
+// other mats, in turn): 2 x 2 x 2 of light in a solid hanger and a solid base of the line's material. Cells the clouds or
+// an earlier layer already fill stay as they are, and no lantern hangs where the safe path would cut it.
+function genStrings(L, c) {
+  const { W, D, y0, y1, mats, rand, set, get, path, clear } = c;
+  const count = Math.max(1, Math.round(num(L.count, 12))), gap = Math.max(4, Math.round(L.string));
+  const lit = mats.length > 1 ? mats.slice(1) : mats;
+  for (let i = 0; i < count; i++) {
+    const iy = rand.int(y0 + 5, y1 - 1), alongX = rand() < 0.5, len = alongX ? W : D;
+    const off = rand.int(2, (alongX ? D : W) - 4), from = rand.int(2, gap), hue = rand.int(0, lit.length - 1);
+    const put = (a, b, y, m, sh) => { const x = alongX ? a : b, z = alongX ? b : a; if (!get(x, y, z)) set(x, y, z, m, sh); };
+    for (let a = 0; a < len; a++) put(a, off, iy, mats[0], alongX ? SHAPE.BAR_X : SHAPE.BAR_Z);
+    for (let a = from, k = hue; a < len - 2; a += gap, k++) {
+      const x = alongX ? a + 1 : off + 1, z = alongX ? off + 1 : a + 1;      // the middle of the lantern
+      let near = Infinity; for (let y = iy - 4; y <= iy; y++) near = Math.min(near, Math.hypot(x - path[y * 2], z - path[y * 2 + 1]));
+      if (near < clear + 1.5) continue;
+      for (let p = 0; p < 2; p++) {
+        put(a + p, off, iy - 1, mats[0], 0);
+        for (let q = 0; q < 2; q++) { for (const y of [iy - 2, iy - 3]) put(a + p, off + q, y, lit[k % lit.length], 0); put(a + p, off + q, iy - 4, mats[0], SHAPE.SLAB_HI); }
+      }
     }
   }
 }
@@ -1768,7 +1793,9 @@ export function buildLevel(recipe, seed, opts = {}) {
     }
   }
   // cleanup: prop fragments (< 12 voxels, floating or pure prop dust) and relief cut off from its wall
+  // (and bits of a lantern string the safe path cut off at both ends)
   let cleaned = 0;
+  const strings = (recipe.layers || []).some((L) => L && L.string > 0);
   solidComponents(vox, W, H, D, (comp) => {
     let hasProp = false, allProp = true, wall = false, hasRelief = false, ground3 = false;
     for (const i of comp) {
@@ -1780,7 +1807,8 @@ export function buildLevel(recipe, seed, opts = {}) {
     }
     const dust = hasProp && comp.length < MIN_PROP_FRAGMENT && (!wall || allProp) && !(ground3 && !allProp);
     const loose = hasRelief && !wall && !ground3;
-    if (!dust && !loose) return;
+    const snipped = strings && !wall && !ground3 && comp.length < 24 && comp.some((i) => shp[i] === SHAPE.BAR_X || shp[i] === SHAPE.BAR_Z);
+    if (!dust && !loose && !snipped) return;
     for (const i of comp) { clearIdx(i); cleaned++; }
   });
   // edge glow: exposed blocks at the tube's edge take an emissive material (dark levels: hard but fair)

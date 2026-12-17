@@ -8,6 +8,7 @@ import * as LG from './levelgen.js';
 import { loadSculpt } from './floor-sculpt.js';
 import * as TR from './trail.js';
 import { trailColor } from './fx-trail.js';
+import { medalOf, nextMedal } from './medals.js';
 const { loadManifest, loadRecipe, buildLevel } = LG;
 
 const params = new URLSearchParams(location.search);
@@ -180,6 +181,7 @@ async function loadLevels() {
   if (!S.selected && S.levels.length) S.selected = S.levels[0].id;
   try { S.camp = campaign(S.levels, LG.MAX_TIER); } catch (e) { console.warn('[dropgen] campaign failed', e); S.camp = []; }
 }
+const depthOf = (id) => { const l = S.levels.find((x) => x.id === id); return l && l.size ? +l.size[1] : 0; };   // blocks, for the medals
 const stageIndex = (id = S.current && S.current.levelId) => S.levels.findIndex((l) => l.id === id);
 const stageOf = (i) => S.camp[i] || (S.levels[i] ? { id: S.levels[i].id, name: S.levels[i].name || S.levels[i].id, difficulty: S.levels[i].difficulty || 1, index: i, introduces: [] } : null);
 async function getRecipe(id) {
@@ -236,10 +238,17 @@ async function startLevel(levelId, seed, startAt, runMode = 'new') {
   snapshotStage();
   if (runMode === 'new' || !S.run) S.run = { startIndex: Math.max(0, stageIndex(levelId)), stages: {} };
   S.inter = { ready: new Set(), deadline: null };
-  clearTimeout(S.autoTimer);
+  clearTimeout(S.autoTimer); clearTimeout(S.resTimer);
+  // Alone, one landing runs on into the next fall (DEPTH.md 40): no deck, unless the stage has a trial to read up on first.
+  const ahead = stageOf(stageIndex(levelId));
+  const straight = runMode === 'next' && !S.net && !game.autopilot && !!ahead && !(ahead.brief || []).some((b) => b.chip && b.id !== 'goal');
+  const tips = straight ? (ahead.brief || []).filter((b) => b.id !== 'goal').map((b) => b.tip) : [];
+  const cardAt = Date.now();
   const cached = S.recipes.get(levelId);
   const ldOpts = (r) => ({ title: (r && r.name) || levelId, art: r && r.theme && r.theme.textures && r.theme.textures.wall, seed });
-  ui.loading(true, 'building the shaft', ldOpts(cached));
+  const line = tips.length ? `new: ${tips.join('. ')}` : 'building the shaft';
+  S.nameUntil = 0;
+  ui.loading(true, line, ldOpts(cached));
   ui.setPause(false);
   setPrompt(null);
   S.zone = null; S.zoneSeen = false; S.deadUntil = 0;
@@ -249,7 +258,7 @@ async function startLevel(levelId, seed, startAt, runMode = 'new') {
   try {
     await nextFrame();
     const r = await getRecipe(levelId);
-    if (r !== cached) ui.loading(true, 'building the shaft', ldOpts(r));
+    if (r !== cached) ui.loading(true, line, ldOpts(r));
     const level = buildLevel(r, seed, { relief: await getRelief(levelId) });
     game.load(level);
     if (typeof game.setExitLabel === 'function') {
@@ -260,6 +269,8 @@ async function startLevel(levelId, seed, startAt, runMode = 'new') {
     const tex = game.texReady || game.texturesReady;
     if (tex && typeof tex.then === 'function') await Promise.race([tex.catch(() => {}), wait(4000)]);
     if (token !== S.loadToken) return;   // a newer start superseded this one
+    if (straight) await wait(Math.max(0, (tips.length ? 1700 : 1000) - (Date.now() - cardAt)));      // long enough to read the card
+    if (token !== S.loadToken) return;
     S.current = { levelId, seed, name: level.name || r.name || levelId };
     S.selected = levelId;
     S.layout = TR.layoutKey(level);
@@ -269,6 +280,7 @@ async function startLevel(levelId, seed, startAt, runMode = 'new') {
     setScreen('hud');
     const gated = !!S.net;      // multiplayer: host 3-2-1 keeps a barrier at the deck edge
     game.startRound(gated ? startAt : Date.now(), { gated });
+    if (straight && game.dropIn()) { S.nameUntil = Date.now() + 2600; S.briefDone = true; }
     if (typeof game.fadeIn === 'function') game.fadeIn(700);
     lockPointer();
   } catch (e) {
@@ -364,7 +376,7 @@ function renderInter() {
   const ladder = S.levels.map((l, k) => {
     const st = stageOf(k), r = mine(k);
     return { n: k + 1, name: st.name, difficulty: st.difficulty, state: k < i ? 'done' : k === i ? 'current' : 'todo',
-      played: !!r, landed: !!(r && r.landed), timeMs: r ? r.timeMs : null, deaths: r ? r.deaths : 0 };
+      played: !!r, landed: !!(r && r.landed), timeMs: r ? r.timeMs : null, deaths: r ? r.deaths : 0, medal: r && r.landed ? medalOf(r.timeMs, depthOf(l.id)) : '' };
   });
   const lead = !S.net || S.net.isHost;
   const on = {
@@ -472,7 +484,7 @@ function renderTitle() {
     name: S.name,
     canPick: host, canStart: host && S.levels.length > 0,
     selected: S.selected,
-    stages: S.levels.map((l, i) => { const st = stageOf(i); return { id: l.id, n: i + 1, name: st.name, difficulty: st.difficulty, bestMs: bestOf(l.id) }; }),
+    stages: S.levels.map((l, i) => { const st = stageOf(i); return { id: l.id, n: i + 1, name: st.name, difficulty: st.difficulty, bestMs: bestOf(l.id), medal: medalOf(bestOf(l.id), depthOf(l.id)) }; }),
     invite: S.net ? '' : inviteCode(),
     room: S.net ? { code: S.net.roomCode, link: `${location.origin}${location.pathname}?room=${S.net.roomCode}`, players: all, isHost: host, hostName: lead ? lead.name : '' } : null,
     on: {
@@ -500,13 +512,15 @@ function resultRows() {
 // Results are a non-blocking docked card over the live HUD: the pointer stays locked and the
 // player keeps walking around the floor.
 function showResults() {
+  if (S.touch && innerHeight > innerWidth && game._exitSign) game._exitSign.visible = false;   // upright phone: the sign would sit on the clock, and the button says the same
   if (!isLanded() || S.screen !== 'hud') return;
   setScreen('results');
   renderResults();
 }
 function renderResults() {
   if (S.screen !== 'results') return;
-  const me = sc(myId());
+  const me = sc(myId()), H = S.current ? depthOf(S.current.levelId) : 0;
+  const nextId = nextLevelId(), ni = nextId ? stageIndex(nextId) : -1, nx = nextId && !S.net ? stageOf(ni) : null;
   ui.renderResults({
     levelName: S.current ? S.current.name : '',
     rows: resultRows(),
@@ -516,11 +530,19 @@ function renderResults() {
     canAdvance: true,              // everyone may open the intermission; the host still leads the room
     canLobby: isHost(),
     nextLabel: nextLevelId() ? 'next stage' : 'finish',
-    onNext: () => openIntermission(),
+    onNext: () => moveOn(),
     onLobby: () => leaveToLobby(),
-    onRetry: () => retrySolo(),
+    onRetry: () => { game.restart(); if (!game.retryOnDeck) game.dropIn(); lockPointer(); },      // landed: the same shaft, straight back in
     followed: S.followed,
+    medalNow: medalOf(me.timeMs, H), medalNext: nextMedal(me.timeMs, H), near: S.near || 0,
+    next: nx ? { n: ni + 1, name: nx.name, difficulty: nx.difficulty } : null,
   });
+}
+// Landed and ready for more. Alone the next stage simply starts; a room meets between stages first, and the last stage
+// opens the ending.
+function moveOn() {
+  if (S.net || game.autopilot || !nextLevelId()) openIntermission();
+  else if (inGame() && S.screen !== 'inter') { snapshotStage(); goNext(); }
 }
 // Personal best per level id (any seed), kept in localStorage. Autopilot runs never set one.
 function recordBest(timeMs) {
@@ -575,7 +597,7 @@ game.on('countdown', (n) => ui.bigText(String(n)));
 game.on('go', () => ui.bigText('go', 'drop'));          // multiplayer gate opened
 // Left the deck: timer running. The very first fall (per browser) teaches brake and dive, once.
 game.on('drop', () => {
-  setPrompt(null);
+  setPrompt(null); ui.near(0);
   if (S.keysHint === 0 && keysNeed()) { S.keysHint = 1; S.keysHintUntil = Date.now() + 4500; }
   let seen = false;
   try { seen = localStorage.getItem('dropgen.fallHint') === '1'; } catch { /* */ }
@@ -583,6 +605,7 @@ game.on('drop', () => {
   S.fallHintUntil = Date.now() + 4500;
   if (!game.autopilot) { try { localStorage.setItem('dropgen.fallHint', '1'); } catch { /* */ } }
 });
+game.on('near', ({ n }) => { if (!game.autopilot) ui.near(n); });
 game.on('zone', (z) => { S.zoneSeen = true; S.zone = z || null; });
 
 // ---- round 6 mechanics (docs/DEPTH.md 28 to 32). Each one only shows when its event or field exists.
@@ -659,7 +682,9 @@ game.on('finish', ({ timeMs, deaths }) => {
   ui.flash('finish');
   ui.bigText('landed', 'finish');   // the time itself stays in the top-left block, shown once
   if (S.net) S.net.broadcast('finished', { timeMs, deaths });
-  setTimeout(showResults, 1300);   // after the splash settles; never unlocks the pointer
+  S.near = game.nearN | 0;
+  clearTimeout(S.resTimer);
+  S.resTimer = setTimeout(showResults, 900);   // after the splash settles; never unlocks the pointer
 });
 // Walked into the exit tunnel ('exit' in the newer engine, 'portal' in the older one): the
 // intermission (or, after the last stage, the ending) opens instead of loading the next stage.
@@ -667,7 +692,7 @@ function onExit() {
   const now = Date.now();
   if (now - S.exitAt < 1500) return;
   S.exitAt = now;
-  openIntermission();
+  moveOn();
 }
 game.on('exit', onExit);
 game.on('portal', onExit);
@@ -732,6 +757,7 @@ function trailList() {
 function setTrailOn(id) {
   const e = id && S.trails.get(id);
   S.trailOn = e ? id : null;
+  game.retryOnDeck = !!e;       // a followed line has to be timed from the deck (its go and wait)
   if (game.trailFx) game.trailFx.set(e ? e.trail : null, e ? e.color : null);
 }
 function stepTrail() {
@@ -800,8 +826,8 @@ function promptText() {
   if (game.mode === 'playing' && now < (S.fallHintUntil || 0)) return S.touch ? FALL_HINT_TOUCH : FALL_HINT;
   if (S.zoneSeen) {
     const z = S.zone;
-    if (z === 'deck') return 'walk into the hole to drop';
-    if (z === 'floor' || z === 'tunnel') return 'the tunnel leads to the next drop';
+    if (z === 'deck') return !S.touch ? 'walk into the hole to drop' : game.hatchOpen ? 'tap to jump in' : null;
+    if (z === 'floor' || z === 'tunnel') return S.touch && S.screen === 'results' ? null : 'the tunnel leads to the next drop';
     return null;
   }
   // older engine (no 'zone' events): derive from mode / phase
@@ -857,7 +883,7 @@ game.on('frame', (dt) => {
     stage: st ? { n: si + 1, N: S.levels.length, difficulty: st.difficulty } : null,
     levelName: S.current ? S.current.name : '',
     timeMs: game.timeMs, deaths: game.deaths, progress: game.progress(),
-    onDeck: game.mode === 'deck',
+    onDeck: game.mode === 'deck' || Date.now() < (S.nameUntil || 0),
     markers, scores, hint,
     keys: keysNow(), flip: flipNow(), wind: windNow(), brief: briefNow(), ceiling: ceilingNow(), speedMode: S.speedMode, trail: tn,
   });

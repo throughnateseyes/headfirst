@@ -10,15 +10,15 @@
     "panorama"
   ],
   "about": "DROPGEN asset library. One entry per asset, referenced in place. Written by `node tools/library.mjs scan`; see docs/LIBRARY.md. Hand-edit only entry.human (tags, rating, notes, retired) or add your own keys; everything else is rewritten on every scan.",
-  "scannedAt": "2026-12-16T21:03:58.759Z",
+  "scannedAt": "2026-12-17T19:47:55.469Z",
   "totals": {
-    "assets": 108,
+    "assets": 112,
     "byKind": {
       "model": 69,
       "music": 8,
-      "relief": 9,
+      "relief": 10,
       "sfx": 1,
-      "texture": 21
+      "texture": 24
     },
     "credits": {
       "spent": 128,
@@ -26,8 +26,8 @@
       "spentReported": 102,
       "unknownCost": 1,
       "loggedLowerBoundForUnknown": 8,
-      "savedByReuse": 194,
-      "reuses": 23
+      "savedByReuse": 264,
+      "reuses": 31
     },
     "codeMade": {
       "assets": 69,
@@ -39,7 +39,7 @@
     },
     "provenance": {
       "verified": 4,
-      "reported": 25,
+      "reported": 28,
       "unrecorded": 1
     }
   },
@@ -147,9 +147,20 @@
       "usage": {
         "levels": [
           "balloon-sky",
+          "lantern-dusk",
           "storm-front"
         ],
         "reusedBy": [
+          {
+            "level": "lantern-dusk",
+            "run": "recipe:levels/lantern-dusk.json#remix.art.blocks",
+            "date": null,
+            "score": null,
+            "creditsSaved": 8,
+            "policy": "remix",
+            "out": null,
+            "basis": "estimate: a fresh gen4_image image at today's price (tools/harness/runner.mjs estimateCredits)"
+          },
           {
             "level": "storm-front",
             "run": "recipe:levels/storm-front.json#remix.art.blocks",
@@ -295,9 +306,21 @@
       },
       "usage": {
         "levels": [
-          "balloon-sky"
+          "balloon-sky",
+          "lantern-dusk"
         ],
-        "reusedBy": []
+        "reusedBy": [
+          {
+            "level": "lantern-dusk",
+            "run": "recipe:levels/lantern-dusk.json#remix.art.floor",
+            "date": null,
+            "score": null,
+            "creditsSaved": 8,
+            "policy": "remix",
+            "out": null,
+            "basis": "estimate: a fresh gen4_image image at today's price (tools/harness/runner.mjs estimateCredits)"
+          }
+        ]
       },
       "human": {
         "tags": [],
@@ -392,9 +415,32 @@
       },
       "usage": {
         "levels": [
-          "balloon-sky"
+          "balloon-sky",
+          "lantern-dusk",
+          "sunlit-shallows"
         ],
-        "reusedBy": []
+        "reusedBy": [
+          {
+            "level": "lantern-dusk",
+            "run": "recipe:levels/lantern-dusk.json#remix.art.music",
+            "date": null,
+            "score": null,
+            "creditsSaved": 10,
+            "policy": "remix",
+            "out": null,
+            "basis": "estimate: a fresh 30 s music clip at today's price (tools/harness/runner.mjs estimateCredits)"
+          },
+          {
+            "level": "sunlit-shallows",
+            "run": "recipe:levels/sunlit-shallows.json#remix.art.music",
+            "date": null,
+            "score": null,
+            "creditsSaved": 10,
+            "policy": "remix",
+            "out": null,
+            "basis": "estimate: a fresh 30 s music clip at today's price (tools/harness/runner.mjs estimateCredits)"
+          }
+        ]
       },
       "human": {
         "tags": [],
@@ -479,7 +525,8 @@
       },
       "usage": {
         "levels": [
-          "balloon-sky"
+          "balloon-sky",
+          "lantern-dusk"
         ],
         "reusedBy": []
       },
@@ -618,12 +665,34 @@
       "usage": {
         "levels": [
           "balloon-sky",
-          "storm-front"
+          "lantern-dusk",
+          "storm-front",
+          "sunlit-shallows"
         ],
         "reusedBy": [
           {
+            "level": "lantern-dusk",
+            "run": "recipe:levels/lantern-dusk.json#remix.art.wall",
+            "date": null,
+            "score": null,
+            "creditsSaved": 8,
+            "policy": "remix",
+            "out": null,
+            "basis": "estimate: a fresh gen4_image image at today's price (tools/harness/runner.mjs estimateCredits)"
+          },
+          {
             "level": "storm-front",
             "run": "recipe:levels/storm-front.json#remix.art.wall",
+            "date": null,
+            "score": null,
+            "creditsSaved": 8,
+            "policy": "remix",
+            "out": null,
+            "basis": "estimate: a fresh gen4_image image at today's price (tools/harness/runner.mjs estimateCredits)"
+          },
+          {
+            "level": "sunlit-shallows",
+            "run": "recipe:levels/sunlit-shallows.json#remix.art.wall",
             "date": null,
             "score": null,
             "creditsSaved": 8,
@@ -1983,9 +2052,21 @@
       },
       "usage": {
         "levels": [
-          "deep-mine"
+          "deep-mine",
+          "geode-heart"
         ],
-        "reusedBy": []
+        "reusedBy": [
+          {
+            "level": "geode-heart",
+            "run": "recipe:levels/geode-heart.json#remix.art.music",
+            "date": null,
+            "score": null,
+            "creditsSaved": 10,
+            "policy": "remix",
+            "out": null,
+            "basis": "estimate: a fresh 30 s music clip at today's price (tools/harness/runner.mjs estimateCredits)"
+          }
+        ]
       },
       "human": {
         "tags": [],
@@ -2493,12 +2574,23 @@
       "usage": {
         "levels": [
           "frost-watchers",
-          "rimeglass-rift"
+          "rimeglass-rift",
+          "sunlit-shallows"
         ],
         "reusedBy": [
           {
             "level": "rimeglass-rift",
             "run": "recipe:levels/rimeglass-rift.json#remix.art.floor",
+            "date": null,
+            "score": null,
+            "creditsSaved": 8,
+            "policy": "remix",
+            "out": null,
+            "basis": "estimate: a fresh gen4_image image at today's price (tools/harness/runner.mjs estimateCredits)"
+          },
+          {
+            "level": "sunlit-shallows",
+            "run": "recipe:levels/sunlit-shallows.json#remix.art.floor",
             "date": null,
             "score": null,
             "creditsSaved": 8,
@@ -2702,7 +2794,8 @@
       "usage": {
         "levels": [
           "frost-watchers",
-          "rimeglass-rift"
+          "rimeglass-rift",
+          "sunlit-shallows"
         ],
         "reusedBy": []
       },
@@ -2863,6 +2956,466 @@
             "basis": "estimate: a fresh gen4_image image at today's price (tools/harness/runner.mjs estimateCredits)"
           }
         ]
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "geode-heart/blocks",
+      "kind": "texture",
+      "slot": "blocks",
+      "path": "assets/levels/geode-heart/blocks.jpg",
+      "bytes": 25354,
+      "sha256": "9d5f21d5a9b095687177e8536ee84cd362d346215f673587a5dc786948440866",
+      "format": "jpeg",
+      "level": "geode-heart",
+      "height": 1024,
+      "width": 1024,
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#e7e1ec",
+            "share": 1
+          }
+        ],
+        "meanLuma": 0.889,
+        "contrast": 0.06,
+        "chroma": 6.292,
+        "warmth": -2.635,
+        "seam": 0.027,
+        "seamSide": "top",
+        "tileable": true,
+        "lowFreq": 0.921,
+        "qa": {
+          "slot": "blocks",
+          "pass": true,
+          "fail": [],
+          "note": "tools/harness/qa.mjs scoreImage, palette check skipped (no bible)"
+        },
+        "relief": {
+          "exists": true,
+          "id": "geode-heart/relief",
+          "path": "assets/levels/geode-heart/relief.json"
+        }
+      },
+      "provenance": {
+        "provider": "local",
+        "via": "tools/paint-geode.mjs",
+        "model": "painted by code",
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "sources": {
+          "provider": "reported",
+          "via": "reported",
+          "model": "reported",
+          "credits": "reported",
+          "prompt": "unrecorded",
+          "date": "unrecorded",
+          "taskId": "unrecorded"
+        },
+        "verified": false,
+        "provenanceNote": "Painted by tools/paint-geode.mjs on 2026-12-17: the same picture every run, no image model, no paid service, 0 credits. The music is borrowed from deep-mine (remix.art)."
+      },
+      "meaning": {
+        "tags": [
+          "brass",
+          "crystal",
+          "high-key",
+          "neutral"
+        ],
+        "facets": {
+          "setting": [],
+          "material": [
+            "brass",
+            "crystal"
+          ],
+          "mood": [],
+          "light": [],
+          "tone": [
+            "high-key",
+            "neutral"
+          ]
+        },
+        "free": [
+          "plane"
+        ],
+        "from": [
+          "scene bible (blocks material)"
+        ],
+        "bible": "tools/harness/bibles/geode-heart.json"
+      },
+      "usage": {
+        "levels": [
+          "geode-heart"
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "geode-heart/floor",
+      "kind": "texture",
+      "slot": "floor",
+      "path": "assets/levels/geode-heart/floor.jpg",
+      "bytes": 189391,
+      "sha256": "37b805d10e0617804d22cf590cd143d38828cdef0d4ee771e58791d7a2b50d6c",
+      "format": "jpeg",
+      "level": "geode-heart",
+      "height": 1024,
+      "width": 1024,
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#643bb1",
+            "share": 0.2
+          },
+          {
+            "hex": "#1e0e31",
+            "share": 0.17
+          },
+          {
+            "hex": "#452c6f",
+            "share": 0.15
+          },
+          {
+            "hex": "#a478ee",
+            "share": 0.11
+          },
+          {
+            "hex": "#f09fd1",
+            "share": 0.06
+          }
+        ],
+        "meanLuma": 0.381,
+        "contrast": 0.248,
+        "chroma": 48.336,
+        "warmth": -22.703,
+        "seam": 0.054,
+        "seamSide": "bottom",
+        "tileable": true,
+        "lowFreq": 0.794,
+        "qa": {
+          "slot": "floor",
+          "pass": true,
+          "fail": [],
+          "note": "tools/harness/qa.mjs scoreImage, palette check skipped (no bible)"
+        },
+        "relief": {
+          "exists": true,
+          "id": "geode-heart/relief",
+          "path": "assets/levels/geode-heart/relief.json"
+        }
+      },
+      "provenance": {
+        "provider": "local",
+        "via": "tools/paint-geode.mjs",
+        "model": "painted by code",
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "sources": {
+          "provider": "reported",
+          "via": "reported",
+          "model": "reported",
+          "credits": "reported",
+          "prompt": "unrecorded",
+          "date": "unrecorded",
+          "taskId": "unrecorded"
+        },
+        "verified": false,
+        "provenanceNote": "Painted by tools/paint-geode.mjs on 2026-12-17: the same picture every run, no image model, no paid service, 0 credits. The music is borrowed from deep-mine (remix.art)."
+      },
+      "meaning": {
+        "tags": [
+          "brass",
+          "cave",
+          "cool-tone",
+          "crystal",
+          "mid-key",
+          "mine",
+          "night",
+          "saturated",
+          "water"
+        ],
+        "facets": {
+          "setting": [
+            "cave",
+            "mine"
+          ],
+          "material": [
+            "brass",
+            "crystal",
+            "water"
+          ],
+          "mood": [],
+          "light": [
+            "night"
+          ],
+          "tone": [
+            "mid-key",
+            "saturated",
+            "cool-tone"
+          ]
+        },
+        "free": [
+          "agate",
+          "banded",
+          "polished",
+          "ringed",
+          "seam"
+        ],
+        "from": [
+          "level name and blurb",
+          "scene bible (floor material, setting)"
+        ],
+        "bible": "tools/harness/bibles/geode-heart.json"
+      },
+      "usage": {
+        "levels": [
+          "geode-heart"
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "geode-heart/relief",
+      "kind": "relief",
+      "slot": "relief",
+      "path": "assets/levels/geode-heart/relief.json",
+      "bytes": 54791,
+      "sha256": "2db3c6bc5dc7e7720225ce3bd9adc96d7eb0ad3dc6e8756b616b2957641d3f9e",
+      "format": "unknown",
+      "level": "geode-heart",
+      "height": 64,
+      "width": 64,
+      "look": {
+        "version": 1,
+        "maps": [
+          "wall",
+          "blocks",
+          "floor"
+        ]
+      },
+      "provenance": {
+        "provider": "local",
+        "via": "tools/make-relief.mjs",
+        "model": "reliefMap (64x64 brightness, docs/DEPTH.md section 5)",
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "derivedFrom": [
+          "geode-heart/wall",
+          "geode-heart/blocks",
+          "geode-heart/floor"
+        ],
+        "sources": {
+          "provider": "derived",
+          "model": "derived",
+          "credits": "derived",
+          "prompt": "not applicable",
+          "date": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Computed locally from this level's textures by tools/make-relief.mjs; no generation, no cost."
+      },
+      "meaning": {
+        "tags": [
+          "cave",
+          "crystal",
+          "dark",
+          "mine",
+          "night",
+          "rock"
+        ],
+        "facets": {
+          "setting": [
+            "cave",
+            "mine"
+          ],
+          "material": [
+            "crystal",
+            "rock"
+          ],
+          "mood": [
+            "dark"
+          ],
+          "light": [
+            "night"
+          ],
+          "tone": []
+        },
+        "free": [],
+        "from": [
+          "level name and blurb",
+          "scene bible (relief material, setting)"
+        ],
+        "bible": "tools/harness/bibles/geode-heart.json"
+      },
+      "usage": {
+        "levels": [
+          "geode-heart"
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "geode-heart/wall",
+      "kind": "texture",
+      "slot": "wall",
+      "path": "assets/levels/geode-heart/wall.jpg",
+      "bytes": 60319,
+      "sha256": "d580df2d243f7704a62b93de3c30411a8853a9fcf0d767e619b050577cfea944",
+      "format": "jpeg",
+      "level": "geode-heart",
+      "height": 1024,
+      "width": 1024,
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#2e2e65",
+            "share": 0.61
+          },
+          {
+            "hex": "#161638",
+            "share": 0.38
+          }
+        ],
+        "meanLuma": 0.165,
+        "contrast": 0.057,
+        "chroma": 31.789,
+        "warmth": -21.176,
+        "seam": 0.016,
+        "seamSide": "bottom",
+        "tileable": true,
+        "lowFreq": 0.867,
+        "qa": {
+          "slot": "wall",
+          "pass": true,
+          "fail": [],
+          "note": "tools/harness/qa.mjs scoreImage, palette check skipped (no bible)"
+        },
+        "relief": {
+          "exists": true,
+          "id": "geode-heart/relief",
+          "path": "assets/levels/geode-heart/relief.json"
+        }
+      },
+      "provenance": {
+        "provider": "local",
+        "via": "tools/paint-geode.mjs",
+        "model": "painted by code",
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "sources": {
+          "provider": "reported",
+          "via": "reported",
+          "model": "reported",
+          "credits": "reported",
+          "prompt": "unrecorded",
+          "date": "unrecorded",
+          "taskId": "unrecorded"
+        },
+        "verified": false,
+        "provenanceNote": "Painted by tools/paint-geode.mjs on 2026-12-17: the same picture every run, no image model, no paid service, 0 credits. The music is borrowed from deep-mine (remix.art)."
+      },
+      "meaning": {
+        "tags": [
+          "brass",
+          "calm",
+          "cave",
+          "cool-tone",
+          "crystal",
+          "dark",
+          "low-key",
+          "mine",
+          "muted",
+          "mysterious",
+          "night",
+          "rock"
+        ],
+        "facets": {
+          "setting": [
+            "cave",
+            "mine"
+          ],
+          "material": [
+            "brass",
+            "crystal",
+            "rock"
+          ],
+          "mood": [
+            "calm",
+            "dark",
+            "mysterious"
+          ],
+          "light": [
+            "night"
+          ],
+          "tone": [
+            "low-key",
+            "muted",
+            "cool-tone"
+          ]
+        },
+        "free": [
+          "agate",
+          "backdrop",
+          "facet",
+          "indigo",
+          "kept",
+          "quiet",
+          "seam",
+          "thin"
+        ],
+        "from": [
+          "level name and blurb",
+          "scene bible (wall material, setting)"
+        ],
+        "bible": "tools/harness/bibles/geode-heart.json"
+      },
+      "usage": {
+        "levels": [
+          "geode-heart"
+        ],
+        "reusedBy": []
       },
       "human": {
         "tags": [],
@@ -3641,13 +4194,19 @@
       },
       "usage": {
         "levels": [
-          "balloon-sky"
+          "balloon-sky",
+          "lantern-dusk"
         ],
         "instances": {
-          "balloon-sky": 3
+          "balloon-sky": 3,
+          "lantern-dusk": 3
         },
         "instanceRange": {
           "balloon-sky": [
+            3,
+            3
+          ],
+          "lantern-dusk": [
             3,
             3
           ]
@@ -4381,11 +4940,13 @@
         "levels": [
           "blast-shift",
           "deep-mine",
+          "geode-heart",
           "midnight-cathedral"
         ],
         "instances": {
           "blast-shift": 14,
           "deep-mine": 3,
+          "geode-heart": 4,
           "midnight-cathedral": 2
         },
         "instanceRange": {
@@ -4396,6 +4957,10 @@
           "deep-mine": [
             3,
             3
+          ],
+          "geode-heart": [
+            4,
+            4
           ],
           "midnight-cathedral": [
             2,
@@ -4852,15 +5417,21 @@
       "usage": {
         "levels": [
           "balloon-sky",
+          "lantern-dusk",
           "storm-front"
         ],
         "instances": {
           "balloon-sky": 13,
+          "lantern-dusk": 13,
           "storm-front": 3
         },
         "instanceRange": {
           "balloon-sky": [
             10,
+            13
+          ],
+          "lantern-dusk": [
+            13,
             13
           ],
           "storm-front": [
@@ -5015,14 +5586,20 @@
       "usage": {
         "levels": [
           "balloon-sky",
+          "lantern-dusk",
           "storm-front"
         ],
         "instances": {
           "balloon-sky": 2,
+          "lantern-dusk": 2,
           "storm-front": 2
         },
         "instanceRange": {
           "balloon-sky": [
+            2,
+            2
+          ],
+          "lantern-dusk": [
             2,
             2
           ],
@@ -5648,11 +6225,13 @@
       "usage": {
         "levels": [
           "neon-reef",
-          "riptide-bloom"
+          "riptide-bloom",
+          "sunlit-shallows"
         ],
         "instances": {
           "neon-reef": 9,
-          "riptide-bloom": 6
+          "riptide-bloom": 6,
+          "sunlit-shallows": 7
         },
         "instanceRange": {
           "neon-reef": [
@@ -5661,6 +6240,10 @@
           ],
           "riptide-bloom": [
             6,
+            8
+          ],
+          "sunlit-shallows": [
+            7,
             8
           ]
         },
@@ -6570,14 +7153,20 @@
       "usage": {
         "levels": [
           "balloon-sky",
+          "lantern-dusk",
           "storm-front"
         ],
         "instances": {
           "balloon-sky": 1,
+          "lantern-dusk": 1,
           "storm-front": 2
         },
         "instanceRange": {
           "balloon-sky": [
+            1,
+            1
+          ],
+          "lantern-dusk": [
             1,
             1
           ],
@@ -6713,13 +7302,19 @@
       },
       "usage": {
         "levels": [
-          "balloon-sky"
+          "balloon-sky",
+          "lantern-dusk"
         ],
         "instances": {
-          "balloon-sky": 10
+          "balloon-sky": 10,
+          "lantern-dusk": 10
         },
         "instanceRange": {
           "balloon-sky": [
+            10,
+            10
+          ],
+          "lantern-dusk": [
             10,
             10
           ]
@@ -7304,14 +7899,20 @@
       "usage": {
         "levels": [
           "balloon-sky",
+          "lantern-dusk",
           "storm-front"
         ],
         "instances": {
           "balloon-sky": 3,
+          "lantern-dusk": 3,
           "storm-front": 7
         },
         "instanceRange": {
           "balloon-sky": [
+            3,
+            3
+          ],
+          "lantern-dusk": [
             3,
             3
           ],
@@ -7465,16 +8066,22 @@
       "usage": {
         "levels": [
           "frost-watchers",
+          "geode-heart",
           "rimeglass-rift"
         ],
         "instances": {
           "frost-watchers": 4,
+          "geode-heart": 8,
           "rimeglass-rift": 6
         },
         "instanceRange": {
           "frost-watchers": [
             4,
             4
+          ],
+          "geode-heart": [
+            8,
+            8
           ],
           "rimeglass-rift": [
             6,
@@ -8207,6 +8814,8 @@
           "blast-shift",
           "deep-mine",
           "frost-watchers",
+          "geode-heart",
+          "lantern-dusk",
           "midnight-cathedral",
           "rimeglass-rift",
           "sunken-clockwork-cathedral"
@@ -8215,6 +8824,8 @@
           "blast-shift": 12,
           "deep-mine": 13,
           "frost-watchers": 2,
+          "geode-heart": 2,
+          "lantern-dusk": 12,
           "midnight-cathedral": 2,
           "rimeglass-rift": 8,
           "sunken-clockwork-cathedral": 2
@@ -8231,6 +8842,14 @@
           "frost-watchers": [
             2,
             6
+          ],
+          "geode-heart": [
+            2,
+            5
+          ],
+          "lantern-dusk": [
+            9,
+            12
           ],
           "midnight-cathedral": [
             2,
@@ -8398,11 +9017,13 @@
       "usage": {
         "levels": [
           "blast-shift",
-          "deep-mine"
+          "deep-mine",
+          "lantern-dusk"
         ],
         "instances": {
           "blast-shift": 6,
-          "deep-mine": 4
+          "deep-mine": 4,
+          "lantern-dusk": 7
         },
         "instanceRange": {
           "blast-shift": [
@@ -8412,6 +9033,10 @@
           "deep-mine": [
             4,
             4
+          ],
+          "lantern-dusk": [
+            5,
+            7
           ]
         },
         "seeds": [
@@ -8549,14 +9174,20 @@
       "usage": {
         "levels": [
           "balloon-sky",
+          "lantern-dusk",
           "storm-front"
         ],
         "instances": {
           "balloon-sky": 4,
+          "lantern-dusk": 4,
           "storm-front": 2
         },
         "instanceRange": {
           "balloon-sky": [
+            4,
+            4
+          ],
+          "lantern-dusk": [
             4,
             4
           ],
@@ -8996,12 +9627,14 @@
         "levels": [
           "balloon-sky",
           "frost-watchers",
+          "lantern-dusk",
           "rimeglass-rift",
           "storm-front"
         ],
         "instances": {
           "balloon-sky": 9,
           "frost-watchers": 4,
+          "lantern-dusk": 5,
           "rimeglass-rift": 15,
           "storm-front": 9
         },
@@ -9013,6 +9646,10 @@
           "frost-watchers": [
             2,
             4
+          ],
+          "lantern-dusk": [
+            5,
+            5
           ],
           "rimeglass-rift": [
             5,
@@ -9322,11 +9959,13 @@
       "usage": {
         "levels": [
           "blast-shift",
-          "deep-mine"
+          "deep-mine",
+          "geode-heart"
         ],
         "instances": {
           "blast-shift": 4,
-          "deep-mine": 5
+          "deep-mine": 5,
+          "geode-heart": 22
         },
         "instanceRange": {
           "blast-shift": [
@@ -9336,6 +9975,10 @@
           "deep-mine": [
             5,
             5
+          ],
+          "geode-heart": [
+            22,
+            22
           ]
         },
         "seeds": [
@@ -10067,14 +10710,20 @@
       "usage": {
         "levels": [
           "balloon-sky",
+          "lantern-dusk",
           "storm-front"
         ],
         "instances": {
           "balloon-sky": 6,
+          "lantern-dusk": 6,
           "storm-front": 10
         },
         "instanceRange": {
           "balloon-sky": [
+            6,
+            6
+          ],
+          "lantern-dusk": [
             6,
             6
           ],
@@ -10508,14 +11157,20 @@
       "usage": {
         "levels": [
           "balloon-sky",
+          "lantern-dusk",
           "storm-front"
         ],
         "instances": {
           "balloon-sky": 1,
+          "lantern-dusk": 1,
           "storm-front": 2
         },
         "instanceRange": {
           "balloon-sky": [
+            1,
+            1
+          ],
+          "lantern-dusk": [
             1,
             1
           ],
@@ -10660,11 +11315,13 @@
       "usage": {
         "levels": [
           "neon-reef",
-          "riptide-bloom"
+          "riptide-bloom",
+          "sunlit-shallows"
         ],
         "instances": {
           "neon-reef": 5,
-          "riptide-bloom": 4
+          "riptide-bloom": 4,
+          "sunlit-shallows": 6
         },
         "instanceRange": {
           "neon-reef": [
@@ -10674,6 +11331,10 @@
           "riptide-bloom": [
             4,
             7
+          ],
+          "sunlit-shallows": [
+            6,
+            6
           ]
         },
         "seeds": [
@@ -10804,6 +11465,7 @@
           "blast-shift",
           "chroma-vortex",
           "deep-mine",
+          "geode-heart",
           "storm-front",
           "unravelling-loom"
         ],
@@ -10812,6 +11474,7 @@
           "blast-shift": 8,
           "chroma-vortex": 6,
           "deep-mine": 6,
+          "geode-heart": 6,
           "storm-front": 5,
           "unravelling-loom": 23
         },
@@ -10830,6 +11493,10 @@
           ],
           "deep-mine": [
             4,
+            6
+          ],
+          "geode-heart": [
+            3,
             6
           ],
           "storm-front": [
@@ -11555,11 +12222,13 @@
       "usage": {
         "levels": [
           "neon-reef",
-          "riptide-bloom"
+          "riptide-bloom",
+          "sunlit-shallows"
         ],
         "instances": {
           "neon-reef": 3,
-          "riptide-bloom": 9
+          "riptide-bloom": 9,
+          "sunlit-shallows": 5
         },
         "instanceRange": {
           "neon-reef": [
@@ -11569,6 +12238,10 @@
           "riptide-bloom": [
             6,
             9
+          ],
+          "sunlit-shallows": [
+            5,
+            5
           ]
         },
         "seeds": [
@@ -12167,15 +12840,21 @@
       },
       "usage": {
         "levels": [
-          "balloon-sky"
+          "balloon-sky",
+          "lantern-dusk"
         ],
         "instances": {
-          "balloon-sky": 1
+          "balloon-sky": 1,
+          "lantern-dusk": 1
         },
         "instanceRange": {
           "balloon-sky": [
             1,
             3
+          ],
+          "lantern-dusk": [
+            1,
+            2
           ]
         },
         "seeds": [
@@ -12318,15 +12997,21 @@
       "usage": {
         "levels": [
           "balloon-sky",
+          "lantern-dusk",
           "storm-front"
         ],
         "instances": {
           "balloon-sky": 7,
+          "lantern-dusk": 6,
           "storm-front": 9
         },
         "instanceRange": {
           "balloon-sky": [
             5,
+            7
+          ],
+          "lantern-dusk": [
+            6,
             7
           ],
           "storm-front": [
@@ -12474,16 +13159,22 @@
       "usage": {
         "levels": [
           "balloon-sky",
+          "lantern-dusk",
           "storm-front"
         ],
         "instances": {
           "balloon-sky": 4,
+          "lantern-dusk": 5,
           "storm-front": 6
         },
         "instanceRange": {
           "balloon-sky": [
             3,
             5
+          ],
+          "lantern-dusk": [
+            5,
+            6
           ],
           "storm-front": [
             6,
@@ -13085,6 +13776,7 @@
           "balloon-sky",
           "chroma-vortex",
           "deep-mine",
+          "lantern-dusk",
           "midnight-cathedral",
           "neon-reef",
           "riptide-bloom",
@@ -13096,6 +13788,7 @@
           "balloon-sky": 4,
           "chroma-vortex": 3,
           "deep-mine": 4,
+          "lantern-dusk": 7,
           "midnight-cathedral": 2,
           "neon-reef": 3,
           "riptide-bloom": 6,
@@ -13115,6 +13808,10 @@
           "deep-mine": [
             1,
             4
+          ],
+          "lantern-dusk": [
+            7,
+            10
           ],
           "midnight-cathedral": [
             2,
@@ -13599,14 +14296,20 @@
       "usage": {
         "levels": [
           "balloon-sky",
+          "lantern-dusk",
           "storm-front"
         ],
         "instances": {
           "balloon-sky": 8,
+          "lantern-dusk": 8,
           "storm-front": 8
         },
         "instanceRange": {
           "balloon-sky": [
+            8,
+            8
+          ],
+          "lantern-dusk": [
             8,
             8
           ],

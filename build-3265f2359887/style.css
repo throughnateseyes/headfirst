@@ -50,6 +50,10 @@ a { color: inherit; text-decoration: underline; text-decoration-thickness: var(-
 .btn { gap: calc(6 * var(--u)); }
 .btn.primary, .btn:hover, .nav-b:hover, .step:hover, .card:hover:not(:disabled), a:hover { color: var(--hi); }
 .btn.primary:hover { color: var(--text); }
+/* the one action, drawn as the hole is: a square ring in the highlight, the game showing through (docs/BRAND.md) */
+.btn.block { justify-content: center; min-height: calc(24 * var(--u)); padding: calc(5 * var(--u)) calc(12 * var(--u)); border: calc(2 * var(--u)) solid var(--hi);
+  box-shadow: 0 0 0 var(--u) var(--dark), inset 0 0 0 var(--u) var(--dark); background: color-mix(in srgb, var(--dark) 55%, transparent); }
+.btn.block:hover { border-color: var(--text); }
 .btn:active, .nav-b:active, .step:active { transform: translateY(var(--u)); }
 :focus { outline: none; }
 .btn:focus-visible, .nav-b:focus-visible, .step:focus-visible, .card:focus-visible, .skin-btn:focus-visible, a:focus-visible {
@@ -64,6 +68,11 @@ kbd { font: inherit; color: var(--low); }
 .inp { display: block; width: 100%; max-width: calc(130 * var(--u)); padding: calc(3 * var(--u)) 0; background: none; border: 0;
   border-bottom: calc(2 * var(--u)) solid var(--low); color: var(--text); caret-color: var(--hi); }
 .inp:focus { border-bottom-color: var(--hi); }
+/* medals: one block in its metal */
+.medal { display: inline-flex; align-items: center; gap: calc(4 * var(--u)); }
+.medal.gold .sq { background: #ffc928; } .medal.silver .sq { background: #dfe7ee; } .medal.bronze .sq { background: #d98246; }
+.card-t .medal, .lad-t .medal { margin-right: calc(4 * var(--u)); }
+.low { color: var(--low); }
 /* difficulty: one block per tier, lit up to this stage's */
 .diff { display: inline-flex; gap: var(--u); flex: none; }
 .diff i { width: calc(2 * var(--u)); height: calc(4 * var(--u)); background: var(--off); box-shadow: 0 0 0 var(--u) var(--dark); }
@@ -175,7 +184,9 @@ body.touch .keys.k-touch { display: grid; }
 .sname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 var(--u); }
 .sval { text-align: right; }
 .crosshair { position: absolute; left: calc(50% - var(--u)); top: calc(50% - var(--u)); width: calc(2 * var(--u)); height: calc(2 * var(--u)); background: var(--text); box-shadow: 0 0 0 var(--u) var(--dark); }
-body.dead .crosshair, .screen-hud.docked .scores, .screen-hud.docked .crosshair, .screen-hud.docked .hud-tl, .screen-hud.inter { display: none; }
+.hud-near { position: absolute; left: 0; right: 0; top: calc(50% + 12 * var(--u)); text-align: center; opacity: 0; }
+.hud-near.on { animation: hold 700ms linear forwards; }
+body.dead .hud-near, .screen-hud.docked .hud-near, body.dead .crosshair, .screen-hud.docked .scores, .screen-hud.docked .crosshair, .screen-hud.docked .hud-tl, .screen-hud.inter { display: none; }
 
 /* the friend trail (docs/DEPTH.md 39): who you follow under the clock; on the deck the key, and go or wait, over the prompt */
 .hud-follow { display: flex; align-items: center; gap: calc(4 * var(--u)); }
@@ -224,6 +235,10 @@ body.in-game .toasts { bottom: auto; top: calc(var(--mt) + 64 * var(--u)); }
 .res-rank li.self { color: var(--hi); }
 .r-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 var(--u); }
 .r-t.dim, .r-n { color: var(--low); }
+.res-medal { display: flex; flex-wrap: wrap; gap: 0 calc(10 * var(--u)); }
+.res-medal:empty { display: none; }
+.res-next { display: flex; flex-wrap: wrap; align-items: center; gap: calc(3 * var(--u)) calc(8 * var(--u)); margin-bottom: calc(5 * var(--u)); }
+.res-quiet { margin-top: calc(3 * var(--u)); }
 .res-actions { margin-top: calc(6 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; }
 .res-quiet { display: flex; flex-wrap: wrap; gap: 0 calc(14 * var(--u)); }
 
@@ -307,11 +322,10 @@ body.touch .toasts { bottom: auto; top: calc(var(--mt) + 120px); }
 body.touch.in-title .toasts { top: calc(var(--mt) + 80px); }
 body.touch .hud-flip { top: calc(var(--mt) + 30px); }
 body.touch .bigtext { top: 34%; }
-body.touch.brief-on .prompt { display: none; }
 body.touch .hud-brief { bottom: calc(var(--mb) + 96px); }
 
 @media (orientation: portrait) {
-  .t-go { left: var(--ml); right: var(--mr); bottom: 21%; text-align: center; }
+  .t-go { left: var(--ml); right: var(--mr); bottom: 19%; text-align: center; }
   .t-nav { left: var(--ml); justify-content: space-between; gap: 0; }
   .t-who.solo { display: none; }   /* your name is under "diver"; the stage needs the line */
   .t-stage { max-width: none; right: var(--mr); }
@@ -346,7 +360,7 @@ body.touch .hud-brief { bottom: calc(var(--mb) + 96px); }
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(16 * var(--u)); }
   .sheet-in { width: 100%; }
   .card { grid-template-columns: calc(14 * var(--u)) minmax(0, 1fr) auto; }
-  .card-t { display: none; }
+  .card-t { grid-column: 3; grid-row: 1; } .card .diff { grid-column: 2; grid-row: 2; }
   .ladder li { grid-template-columns: calc(14 * var(--u)) minmax(0, 1fr) auto; }
   .ladder .diff { display: none; }
   .ladder { line-height: calc(12 * var(--u)); }

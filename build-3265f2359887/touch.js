@@ -1,12 +1,16 @@
-// DROPGEN touch controls (docs/DEPTH.md section 23). Pointer Events with capture per finger, so the stick, the look
-// drag and one held button all work at once.
-//   left half  : floating analogue stick, shown only while a thumb is down (replaces WASD)
-//   right half : drag to look (a third of the screen width turns ~90 degrees)
-//   right edge : Brake (Space; Jump on the deck and the floor) and Dive (Shift), held buttons; above them, while a friend's
+// DROPGEN touch controls (docs/DEPTH.md sections 23 and 40). Pointer Events with capture per finger, so steering and one
+// held button work at once.
+//   on the deck : a tap hops into the hole. Left half: floating stick to walk. Right half: drag to look
+//   falling     : one thumb, anywhere on the screen, steers; the base follows a thumb that slides on. The view is not
+//                 yours to turn: a slip of the thumb used to spin it away from the shaft
+//   splat       : a tap skips to the next try
+//   on the floor: left half walks, right half looks
+//   right edge  : Brake (Space; Jump on the deck and the floor) and Dive (Shift), held buttons; above them, while a friend's
 //                trail can be chosen, a tap button that steps through the trails (game event 'trailStep', DEPTH.md 39)
 // Output goes to game.touchIn = { f, s, mag, brake, dive }, read by the same code paths as the keyboard.
 // Styles: src/touch.css.
 
+const TAP_MS = 280, TAP_PX = 12;   // a tap: short and still
 const STICK_R = 56;        // px, knob travel
 const DEAD = 0.08;         // stick dead zone (fraction of travel)
 
@@ -17,7 +21,7 @@ export class TouchControls {
     root.className = 'tc';
     root.setAttribute('aria-hidden', 'true');
     root.innerHTML =
-      '<div class="tc-probe"></div><div class="tc-stick"><div class="tc-knob"></div></div>' +
+      '<div class="tc-probe"></div><div class="tc-ghost"><i></i></div><div class="tc-stick"><div class="tc-knob"></div></div>' +
       '<div class="tc-btns"><div class="tc-btn tc-trail hidden" data-k="trail"><span>follow</span><b></b></div><div class="tc-btn tc-brake" data-k="brake">brake</div><div class="tc-btn tc-dive" data-k="dive">dive</div></div>';
     (game.container || document.body).appendChild(root);
     this.stickEl = root.querySelector('.tc-stick');
@@ -28,6 +32,9 @@ export class TouchControls {
     this.look = null;       // { id, x, y }
     this.held = { brake: null, dive: null };   // pointerId holding each button
     this.visible = false;
+    this.ghostEl = root.querySelector('.tc-ghost');   // shows the steering thumb until you have steered once
+    this._steer = 0; this._mode = ''; this._falls = 0; this._tapAt = null;
+    try { this._known = localStorage.getItem('dropgen.steered') === '1'; } catch { this._known = false; }
     this._label = 'brake';
     game.touchIn = { f: 0, s: 0, mag: 0, brake: false, dive: false };
 
@@ -56,25 +63,30 @@ export class TouchControls {
       this._sync();
       return;
     }
-    const w = window.innerWidth;
-    if (e.clientX < w / 2) {
+    const w = window.innerWidth, falling = this.game.mode === 'playing';
+    this._tapAt = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
+    if (falling || e.clientX < w / 2) {
       if (this.stick) return;
-      const c = this._clampBase(e.clientX, e.clientY);
-      this.stick = { id: e.pointerId, x0: c.x, y0: c.y };
-      this.stickEl.style.transform = `translate(${c.x - STICK_R}px, ${c.y - STICK_R}px)`;
-      this.stickEl.classList.add('on');
+      this._grab(e.pointerId, e.clientX, e.clientY, falling ? { x: e.clientX, y: e.clientY } : this._clampBase(e.clientX, e.clientY));
       this._cap(this.root, e.pointerId);
-      this._stickTo(e.clientX, e.clientY);
     } else {
       if (this.look) return;
       this.look = { id: e.pointerId, x: e.clientX, y: e.clientY };
       this._cap(this.root, e.pointerId);
     }
   }
+  _grab(id, x, y, base) {
+    this.stick = { id, x0: base.x, y0: base.y, x, y };
+    this.stickEl.classList.add('on');
+    this._base();
+    this._stickTo(x, y);
+  }
+  _base() { this.stickEl.style.transform = `translate(${this.stick.x0 - STICK_R}px, ${this.stick.y0 - STICK_R}px)`; }
   _move(e) {
     if (this.stick && e.pointerId === this.stick.id) { e.preventDefault(); this._stickTo(e.clientX, e.clientY); }
     else if (this.look && e.pointerId === this.look.id) {
       e.preventDefault();
+      if (this.game.mode === 'playing') return;
       const dx = e.clientX - this.look.x, dy = e.clientY - this.look.y;
       this.look.x = e.clientX; this.look.y = e.clientY;
       const k = this.game.touchLookSens * (Math.PI / 2) / Math.max(200, window.innerWidth / 3);   // rad per px
@@ -82,9 +94,19 @@ export class TouchControls {
     }
   }
   _up(e) {
+    const tap = this._tapAt;
+    if (tap && tap.id === e.pointerId) {
+      this._tapAt = null;
+      if (e.type === 'pointerup' && performance.now() - tap.t < TAP_MS && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < TAP_PX) this._tap();
+    }
     if (this.stick && e.pointerId === this.stick.id) { this.stick = null; this.stickEl.classList.remove('on'); this._setStick(0, 0); }
     if (this.look && e.pointerId === this.look.id) this.look = null;
     for (const k of ['brake', 'dive']) if (this.held[k] === e.pointerId) { this.held[k] = null; this._sync(); }
+  }
+  _tap() {
+    const g = this.game;
+    if (g._deathCam) g.skipDeath();
+    else if (g.mode === 'deck') g.hopIn();
   }
   _cap(el, id) { try { el.setPointerCapture(id); } catch { /* synthetic or already gone */ } }
 
@@ -103,9 +125,15 @@ export class TouchControls {
     };
   }
   _stickTo(x, y) {
-    let dx = (x - this.stick.x0) / STICK_R, dy = (y - this.stick.y0) / STICK_R;
+    const S = this.stick;
+    S.x = x; S.y = y;
+    let dx = (x - S.x0) / STICK_R, dy = (y - S.y0) / STICK_R;
     const m = Math.hypot(dx, dy);
-    if (m > 1) { dx /= m; dy /= m; }
+    if (m > 1) {
+      dx /= m; dy /= m;
+      // falling, the base trails the thumb, so turning back answers at once
+      if (this.game.mode === 'playing') { S.x0 = x - dx * STICK_R; S.y0 = y - dy * STICK_R; this._base(); }
+    }
     this.knobEl.style.transform = `translate(${dx * STICK_R}px, ${dy * STICK_R}px)`;
     // dead zone, then linear: a small push is a small correction
     const mm = Math.min(1, m);
@@ -148,6 +176,22 @@ export class TouchControls {
       if (!show) this.reset();
     }
     if (!show) return;
+    const g = this.game;
+    if (mode !== this._mode || g.falls !== this._falls) {
+      this._mode = mode; this._falls = g.falls;
+      if (mode === 'playing') {
+        // a thumb already down keeps steering, from where it rests now: a walk forward or the last try never carries over
+        const F = this.stick || this.look;
+        this.look = null;
+        if (F) { const { id, x, y } = F; this._grab(id, x, y, { x, y }); }
+      }
+    }
+    if (!this._known && mode === 'playing') {
+      if (this.game.touchIn.mag > 0.2) this._steer++;
+      if (this._steer > 40) { this._known = true; try { localStorage.setItem('dropgen.steered', '1'); } catch { /* */ } }
+    }
+    const ghost = !this._known && mode === 'playing' && !this.stick && !g._deathCam;
+    if (ghost !== this._ghost) { this._ghost = ghost; this.ghostEl.classList.toggle('on', ghost); }
     const label = mode === 'playing' ? 'brake' : 'jump';
     if (label !== this._label) { this._label = label; this.btn.brake.textContent = label; }
     this.btn.dive.classList.toggle('off', mode !== 'playing');

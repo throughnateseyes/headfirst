@@ -3,7 +3,7 @@
   "about": "Cache for `node tools/library.mjs scan`: model instances per level (see tools/library/models.mjs). Safe to delete.",
   "levels": {
     "balloon-sky": {
-      "key": "533f17f4d5a1a6e40869c86cb064fb22c1926fb6c3a6b409af8d636591318941",
+      "key": "6066e0882b22cacec7938c4a5503186872290510ea3e0fc662925748b2e583e8",
       "reliefFrom": null,
       "bySeed": {
         "1": {
@@ -71,7 +71,7 @@
       }
     },
     "blast-shift": {
-      "key": "8b657bf8c3dcac341bfae7fc8241440000e35cf3c1392b0c1732583a8c43bcd5",
+      "key": "48aff7aad286cab05f379d7c9c2707a7e475a708059c213a4f7b3596aea2d68b",
       "reliefFrom": null,
       "bySeed": {
         "1": {
@@ -116,7 +116,7 @@
       }
     },
     "chroma-vortex": {
-      "key": "81c797ece51144e39ffbc3bf4d09936cdf90e4f8336f901130334ed7a026390d",
+      "key": "ec1b2a579da07e507f4c4e4896cb29fbb59f2b4f245350ff5cc7fc0de06f8f5c",
       "reliefFrom": null,
       "bySeed": {
         "1": {
@@ -146,7 +146,7 @@
       }
     },
     "deep-mine": {
-      "key": "668c2dc597fc9c14e2e6d99b7e02ed1a39389062ae98fd2dfe82556adefc5f96",
+      "key": "cb5ad0bb28aff2fda1837bb87202f42dc7661a2346e3700a6c8555c717a5bf19",
       "reliefFrom": null,
       "bySeed": {
         "1": {
@@ -194,7 +194,7 @@
       }
     },
     "frost-watchers": {
-      "key": "560162caf1a483bb26d68027a1df0038eb6ca075622c966a072c72cac0a1332f",
+      "key": "59b458e4dbfd7e55a894d07902e2b68c2c97282e83f72b0e38e1db5ea892a923",
       "reliefFrom": null,
       "bySeed": {
         "1": {
@@ -233,7 +233,7 @@
       }
     },
     "midnight-cathedral": {
-      "key": "c17f147cdf0f2f3c63747c65e4736154da61f64a6b0ddb4e987fae5b1dcbcda2",
+      "key": "406d0324c1a45e00cede264c847530ca30ca17bdd5a7776a0798b80143538169",
       "reliefFrom": null,
       "bySeed": {
         "1": {
@@ -272,7 +272,7 @@
       }
     },
     "neon-reef": {
-      "key": "7f7adb1dcb6cf8745c38536aefa93be7cb65f7c9191c0875f399b1feef8fa600",
+      "key": "9c3644b1f59a9c3c0947eb302f36551f96345d1e637c095f25c5a3bb630fc97c",
       "reliefFrom": null,
       "bySeed": {
         "1": {
@@ -316,7 +316,7 @@
       }
     },
     "storm-front": {
-      "key": "1652d5118ffb2fa51c30f34e895b849254c5fc6bb44284de4c460e40daf028d3",
+      "key": "51fdfd5d85dafcde09d04fcf036e859b1d052ca5e94e80644402f302e1e2bbed",
       "reliefFrom": null,
       "bySeed": {
         "1": {
@@ -369,7 +369,7 @@
       }
     },
     "sunken-clockwork-cathedral": {
-      "key": "fce746bff29e6739ceb094eea739a057565662b1d0fa79a3a6512199f87c8ab6",
+      "key": "bc5add6d609acb66dd3a97a910cf870eddf93550d51369e6692ad4002288aec2",
       "reliefFrom": null,
       "bySeed": {
         "1": {
@@ -417,7 +417,7 @@
       }
     },
     "rimeglass-rift": {
-      "key": "cb00058ecb44b9d5c16c506bca158c1bcf0ff24b75c28d1a3c2fdfbfc5f2fdc4",
+      "key": "827b74cd7ae6197ab6cc1ef2195585bd346ca34c67a05b13dda6c61289e4e823",
       "reliefFrom": "frost-watchers",
       "bySeed": {
         "1": {
@@ -459,7 +459,7 @@
       }
     },
     "riptide-bloom": {
-      "key": "97cf3c82f76208cd9e583ac1f7e81137ef94f488666c379bb4d21690ce8c2092",
+      "key": "4fb6c397a24618b204d02cf3c29bfff9a741b9ce71c7411eab1f9aa21a553f84",
       "reliefFrom": "neon-reef",
       "bySeed": {
         "1": {
@@ -504,7 +504,7 @@
       }
     },
     "unravelling-loom": {
-      "key": "6c995f59c87233618eb64ef0e0efd091bb92c71e3b4f97f40a50eff7e115df6a",
+      "key": "3d490f6737987910d8b11453a8dda7cfb4a78cf22b940119fc32db44f6d5b8bd",
       "reliefFrom": "chroma-vortex",
       "bySeed": {
         "1": {
@@ -533,6 +533,117 @@
           "sign_arrow": 26,
           "spire": 6,
           "vines": 6
+        }
+      }
+    },
+    "lantern-dusk": {
+      "key": "971a529252b9b8f226e6a994f08891de021a501ef4282ffce225c135f2502b1f",
+      "reliefFrom": "balloon-sky",
+      "bySeed": {
+        "1": {
+          "barn": 3,
+          "bush": 13,
+          "cabin": 2,
+          "farmhouse": 1,
+          "fence": 10,
+          "haybale": 3,
+          "lantern_hang": 12,
+          "lantern_post": 7,
+          "lilypad": 4,
+          "nest": 5,
+          "reeds": 6,
+          "scarecrow": 1,
+          "tree_pine": 1,
+          "tree_round": 6,
+          "tree_small": 5,
+          "vines": 7,
+          "wheat": 8
+        },
+        "1337": {
+          "barn": 3,
+          "bush": 13,
+          "cabin": 2,
+          "farmhouse": 1,
+          "fence": 10,
+          "haybale": 3,
+          "lantern_hang": 12,
+          "lantern_post": 5,
+          "lilypad": 4,
+          "nest": 5,
+          "reeds": 6,
+          "scarecrow": 1,
+          "tree_pine": 1,
+          "tree_round": 7,
+          "tree_small": 6,
+          "vines": 7,
+          "wheat": 8
+        },
+        "987654321": {
+          "barn": 3,
+          "bush": 13,
+          "cabin": 2,
+          "farmhouse": 1,
+          "fence": 10,
+          "haybale": 3,
+          "lantern_hang": 9,
+          "lantern_post": 5,
+          "lilypad": 4,
+          "nest": 5,
+          "reeds": 6,
+          "scarecrow": 1,
+          "tree_pine": 2,
+          "tree_round": 7,
+          "tree_small": 5,
+          "vines": 10,
+          "wheat": 8
+        }
+      }
+    },
+    "sunlit-shallows": {
+      "key": "7ab349b12d4caea3627ee487aeb7c30485e31d06f3af1a5fde995632f5811103",
+      "reliefFrom": "frost-watchers",
+      "bySeed": {
+        "1": {
+          "coral_branch": 7,
+          "shell": 6,
+          "starfish": 5
+        },
+        "1337": {
+          "coral_branch": 8,
+          "shell": 6,
+          "starfish": 5
+        },
+        "987654321": {
+          "coral_branch": 8,
+          "shell": 6,
+          "starfish": 5
+        }
+      }
+    },
+    "geode-heart": {
+      "key": "9baf146dc061d4a5ad4cb4e89113306da2da802678ebc28438bb64dc97adfecb",
+      "reliefFrom": null,
+      "bySeed": {
+        "1": {
+          "boulder": 4,
+          "ice_cluster": 8,
+          "lantern_hang": 2,
+          "ore_cluster": 22,
+          "sign_arrow": 6
+        },
+        "1337": {
+          "boulder": 4,
+          "ice_cluster": 8,
+          "lantern_hang": 5,
+          "ore_cluster": 22,
+          "sign_arrow": 3
+        },
+        "987654321": {
+          "boulder": 4,
+          "ice_cluster": 8,
+          "lantern_hang": 3,
+          "ore_cluster": 22,
+          "sign_arrow": 5
         }
       }
     }

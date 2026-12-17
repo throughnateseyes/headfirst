@@ -8,11 +8,11 @@ import { RU, REACT_HEAD, REACT_FLOOR } from './fx-react.js';
 
 // colour with the relief painted in, alpha = things that glow. Kept as a square root in a plain texture: cheaper to read than sRGB
 export const LEAN_A = /* glsl */`
-  uniform sampler2D src, nm, mt, tile; uniform vec2 size; uniform float lift, micro, ice; uniform vec3 shade, dark, vein, air;
+  uniform sampler2D src, nm, mt, tile; uniform vec2 size; uniform float lift, micro, ice; uniform vec3 shade, dark, vein, air, tint;
   float vn(vec2 p) { vec2 i = floor(p), f = fract(p); return textureLod(tile, (i + f * f * (3. - 2. * f) + .5) / 1024., 0.).a; }
   void main() {
     vec4 a = textureLod(src, vUv, 0.0), n = textureLod(nm, vUv, 0.0), m = textureLod(mt, vUv, 0.0); vec2 p = vec2(vUv.x, 1.0 - vUv.y) * size;
-    vec3 c = a.rgb * mix(lift, 1.0, smoothstep(0.08, 0.5, dot(a.rgb, vec3(0.333))));
+    vec3 c = a.rgb * tint * mix(lift, 1.0, smoothstep(0.08, 0.5, dot(a.rgb, vec3(0.333))));
     float cav = n.a - 0.5, groove = clamp(-cav * 3.0, 0.0, 1.0), crest = clamp(cav * 3.0, 0.0, 1.0), dry = (1.0 - m.r) * (1.0 - m.g);
     vec4 d1 = textureLod(tile, p * 0.43, 2.5), d2 = textureLod(tile, p.yx * 0.17 + 0.37, 1.5);
     c *= 1.0 + ((d1.r - 0.5) * 1.4 + (d2.g - 0.5) * 0.7) * min(micro, 1.2) * dry;

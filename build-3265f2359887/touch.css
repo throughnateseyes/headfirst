@@ -15,6 +15,14 @@
 .tc-stick.on { opacity: 1; }
 .tc-knob { position: absolute; left: 34px; top: 34px; width: 36px; height: 36px; background: var(--hi); box-shadow: 0 0 0 2px var(--dark); }
 
+/* the first falls on a phone: a faint thumb sliding from side to side, until you have steered (docs/DEPTH.md section 40) */
+.tc-ghost { position: absolute; left: 50%; bottom: calc(var(--tc-sb) + 190px); width: 132px; height: 40px; margin-left: -66px; opacity: 0; pointer-events: none;
+  border-bottom: 4px solid #fff; box-shadow: 0 2px 0 var(--dark); }
+.tc-ghost.on { opacity: .9; }
+.tc-ghost i { position: absolute; left: 48px; top: -4px; width: 36px; height: 36px; background: var(--hi); box-shadow: 0 0 0 2px var(--dark); }
+.tc-ghost.on i { animation: ghost 1.5s ease-in-out infinite; }
+@keyframes ghost { 0%, 100% { transform: translateX(-48px); } 50% { transform: translateX(48px); } }
+
 /* held buttons: right edge, below the depth blocks, above the thumb's rest spot */
 .tc-btns { position: absolute; right: calc(var(--tc-sr) + 20px); bottom: calc(var(--tc-sb) + 24px);
   display: flex; flex-direction: column; gap: 12px; }
@@ -29,6 +37,7 @@
   padding: 4px 2px; line-height: 1.05; border-color: var(--tc-col, #fff); }
 .tc-trail b { font-weight: inherit; max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+@media (orientation: landscape) { .tc-ghost { left: 28%; bottom: calc(var(--tc-sb) + 60px); } }
 @media (orientation: portrait) {
   .tc-btns { bottom: calc(var(--tc-sb) + 72px); }
   .tc-btn { height: 80px; }

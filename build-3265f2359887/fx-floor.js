@@ -22,6 +22,7 @@ const LOOKS = {
   //  amp: height of the painted relief, blocks   ref: the painted height that lies on the walking surface
   //  micro: grain close up   swell: slow waves of the land   ledge: how broken steep faces are   metal: highlight takes the paint's colour
   //  lift: brightness of the paint
+  //  tint: a colour the whole painting is multiplied by (left out: as painted), for a borrowed painting at another hour
   //  dark: [glow in the grooves, light on the crests, how far the light of the pool carries], for scenes whose paint is nearly black
   //  crisp: 0 = steps melt into slopes, 1 = they keep their edge (laid stone)
   //  water: which paint is water inside the floor mask (its average colour when left out; the rest of the mask turns wet)
@@ -32,6 +33,7 @@ const LOOKS = {
   'storm-front': { px: 5, lift: 2.8, dark: [0, 0.6, 3], water: [180, 236, 0.15, 1, 0.15, 1], cliff: [0.25, 1], amp: 0.28, ref: 0.5, gloss: 0.25, shine: NONE, soft: [40, 160, 0.25, 1, 0.15, 1], glow: [20, 60, 0.7, 1, 0.85, 1], micro: 0.9, swell: 0.09, ledge: 0.22, ice: 0, sparkle: 0, metal: 0, shade: '#2a3050', mark: 0.5 },
   'deep-mine': { lift: 1.5, cliff: [0.7, 0.8], amp: 0.32, ref: 0.45, gloss: 0.2, shine: [35, 55, 0.45, 1, 0.5, 1], soft: NONE, glow: [20, 50, 0.6, 1, 0.8, 1], micro: 1.5, swell: 0.07, ledge: 0.22, ice: 0, sparkle: 0, metal: 0.7, shade: '#2a1c14', mark: 0.4 },
   'blast-shift': { lift: 1.5, water: NONE, crisp: 0.5, cliff: [0.7, 0.8], amp: 0.32, ref: 0.45, gloss: 0.18, shine: [200, 260, 0, 0.3, 0.3, 0.7], soft: NONE, glow: [12, 52, 0.7, 1, 0.75, 1], micro: 1.5, swell: 0.07, ledge: 0.22, ice: 0, sparkle: 0, metal: 0.4, shade: '#2a1410', mark: 0.4 },
+  'geode-heart': { px: 4, crisp: 0.6, lift: 1.25, water: NONE, cliff: [1, 0], amp: 0.2, ref: 0.5, gloss: 0.55, shine: ANY, soft: NONE, glow: [20, 46, 0.2, 1, 0.75, 1], micro: 0.4, swell: 0.02, ledge: 0.1, ice: 0.35, sparkle: 0.6, metal: 0.1, shade: '#2a1650', mark: 0 },
   'neon-reef': { px: 3, lift: 2.4, dark: [0.9, 0.5, 1.2], cliff: [0.5, 0.9], amp: 0.34, ref: 0.5, gloss: 0.3, shine: NONE, soft: [200, 250, 0, 1, 0, 0.45], glow: [160, 330, 0.4, 1, 0.7, 1], micro: 0.8, swell: 0.12, ledge: 0.22, ice: 0, sparkle: 0, metal: 0, shade: '#1a3a7a', mark: 0.8 },
   'sunken-clockwork-cathedral': { crisp: 1, cliff: [0.8, 0.3], amp: 0.2, ref: 0.55, gloss: 0.3, shine: [25, 62, 0.36, 1, 0.3, 1], soft: NONE, glow: NONE, micro: 0.7, swell: 0.02, ledge: 0.08, ice: 0, sparkle: 0, metal: 0.85, shade: '#3a5560', mark: 0 },
   'midnight-cathedral': { crisp: 1, lift: 1.8, dark: [0, 0.4, 1.2], cliff: [0.8, 0.3], amp: 0.06, ref: 0.55, gloss: 0.75, shine: ANY, soft: NONE, glow: [265, 325, 0.5, 1, 0.5, 1], micro: 0.35, swell: 0.01, ledge: 0.06, ice: 0.25, sparkle: 0, metal: 0.1, shade: '#20305a', mark: 0 },
@@ -244,7 +246,7 @@ export class GroundBake {
     U.gA.value = A.texture; U.gN.value = N.texture; U.gM.value = Mm.texture;
     if (this.lean) {      // fold it all into two maps (fx-floor-lean.js)
       const A2 = rt(S, false, wrap, 1), N2 = rt(1024, false, wrap, 1), L = U.gDark.value, B = U.gBeam.value, g = U.gVein.value;
-      pass(this.r, A2, LEAN_A, { src: A.texture, nm: N.texture, mt: Mm.texture, tile: U.gT.value, size: new THREE.Vector2(W, level.D), lift: look.lift || 1, micro: look.micro, ice: look.ice, shade: U.gShade.value, dark: L, air: U.gAir.value,
+      pass(this.r, A2, LEAN_A, { src: A.texture, nm: N.texture, mt: Mm.texture, tile: U.gT.value, size: new THREE.Vector2(W, level.D), lift: look.lift || 1, tint: U.gTint.value, micro: look.micro, ice: look.ice, shade: U.gShade.value, dark: L, air: U.gAir.value,
         vein: new THREE.Vector3(g.r * 0.55 + B.x * 0.45, g.g * 0.55 + B.y * 0.45, g.b * 0.55 + B.z * 0.45) });
       pass(this.r, N2, LEAN_N, { nm: N.texture, mt: Mm.texture });
       for (const t of this.rts) t.dispose();
@@ -309,7 +311,7 @@ export function groundUniforms(level, look, tier) {
     gLook: V(new THREE.Vector4(look.gloss, look.metal, look.ice, look.micro)),
     gLook2: V(new THREE.Vector4(look.sparkle, look.mark, th.wallAnim && th.wallAnim.mode === 'caustics' ? (th.wallAnim.strength || 0.4) : 0, th.texScale > 0 ? th.texScale : 14)),
     gCliff: V(new THREE.Vector2(...(look.cliff || [0.6, 0.7]))), gShade: V(new THREE.Vector3(shade.r, shade.g, shade.b)), gAir: V(new THREE.Color(th.ambient || '#8899bb')),
-    gLift: V(look.lift || 1), gDark: V(new THREE.Vector3(...(look.dark || [0, 0, 0]))), gVein: V(look.style.glow), gPool: V(new THREE.Vector4(0, 0, 1, 1)), gBeam: V(new THREE.Vector3(0.2, 0.7, 1)), gSplash: V(new THREE.Vector3(0, 0, 99)),
+    gLift: V(look.lift || 1), gTint: V(new THREE.Color(look.tint || '#ffffff')), gDark: V(new THREE.Vector3(...(look.dark || [0, 0, 0]))), gVein: V(look.style.glow), gPool: V(new THREE.Vector4(0, 0, 1, 1)), gBeam: V(new THREE.Vector3(0.2, 0.7, 1)), gSplash: V(new THREE.Vector3(0, 0, 99)),
   };
 }
 
@@ -323,7 +325,7 @@ const GROUND_V = /* glsl */`
   vG = aG; vP = transformed; vN = normal;`;
 const GROUND_F_HEAD = HASH_TEX + '\n' + WATER_GLSL + DEPTH_GLSL + REACT_HEAD + REACT_FLOOR + /* glsl */`
   varying vec4 vG; varying vec3 vP; varying vec3 vN;
-  uniform sampler2D gA, gN, gM, gB, gBD, gMark; uniform vec2 gInv; uniform float gT0, gTier, gLift; uniform vec3 gDark, gVein, gAmp, gShade, gBeam, gSplash, gAir; uniform vec4 gLook, gLook2, gPool; uniform vec2 gCliff;
+  uniform sampler2D gA, gN, gM, gB, gBD, gMark; uniform vec2 gInv; uniform float gT0, gTier, gLift; uniform vec3 gTint, gDark, gVein, gAmp, gShade, gBeam, gSplash, gAir; uniform vec4 gLook, gLook2, gPool; uniform vec2 gCliff;
   vec3 gNw, gEmit, gMulA; float gGloss, gRing;
   vec2 gUV(vec2 p) { return vec2(p.x * gInv.x, 1.0 - p.y * gInv.y); }
   vec3 marks(vec2 p) { float e = 1.0 / ${MARKS}.0; vec2 u = p * gInv;
@@ -359,7 +361,7 @@ const GROUND_F_MAP = /* glsl */`
   float crawl = 0.0;
   if (M.g > 0.01) { crawl = vn(vP.xz * 0.9 + vec2(T * 0.11, -T * 0.07)) * 0.6 + vn(vP.xz * 2.6 - vec2(T * 0.06, T * 0.15)) * 0.4; uv += (crawl - 0.5) * M.g * 0.12 * gInv; }
   vec4 A = textureGrad(gA, uv, ux, uy);
-  vec3 paint = A.rgb * mix(gLift, 1.0, smoothstep(0.08, 0.5, dot(A.rgb, vec3(0.333)))); float cav = Nn.a - 0.5, groove = clamp(-cav * 3.0, 0.0, 1.0), crest = clamp(cav * 3.0, 0.0, 1.0);
+  vec3 paint = A.rgb * gTint * mix(gLift, 1.0, smoothstep(0.08, 0.5, dot(A.rgb, vec3(0.333)))); float cav = Nn.a - 0.5, groove = clamp(-cav * 3.0, 0.0, 1.0), crest = clamp(cav * 3.0, 0.0, 1.0);
   vec2 tn = (Nn.rg * 2.0 - 1.0) * mix(0.75, 1.0, gNear) * (gAmp.x > 0.0 ? 1.0 : vG.x), tg = tn;
   vec4 d1 = texture2D(gT, vP.xz * 0.43);
   vec4 d2 = texture2D(gT, vP.zx * 1.71 + 0.37);

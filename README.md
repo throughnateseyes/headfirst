@@ -1,6 +1,6 @@
 # Headfirst
 
-Fall down a shaft full of blocks and touch none of them. Twelve stages, alone or with three friends.
+Fall down a shaft full of blocks and touch none of them. Fifteen stages, alone or with three friends.
 
 **Play: https://throughnateseyes.github.io/headfirst/**
 
