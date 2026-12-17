@@ -1,0 +1,775 @@
+// DROPGEN DOM overlay: title, loading, HUD, results, intermission, pause, prompt, toasts.
+// Visual and copy rules: docs/BRAND.md. One face, lowercase, words straight on the game: no panels, no boxes.
+// The big words (the name, 3 2 1, splat, landed) are blocks in the 3D view: src/brand3d.js, called through onCall.
+import { icon } from './icons.js';
+import { MAX_TIER } from './levelgen.js';
+
+export const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export function fmtTime(ms) {
+  if (ms == null || !Number.isFinite(ms)) return '-:--.--';
+  ms = Math.max(0, ms);
+  const m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60, c = Math.floor(ms / 10) % 100;
+  return `${m}:${String(s).padStart(2, '0')}.${String(c).padStart(2, '0')}`;
+}
+
+const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+
+// Voice guard: callers may pass shouty or emoji copy; render it in the house voice (lowercase).
+const calm = (s) => {
+  s = String(s == null ? '' : s).replace(/\p{Extended_Pictographic}️?/gu, '').replace(/\s{2,}/g, ' ').trim();
+  return s.replace(/!+/g, '').toLowerCase();
+};
+
+const CONTROLS = [
+  ['w a s d', 'walk, and steer as you fall'],
+  ['mouse', 'look'],
+  ['space', 'jump. hold it falling to brake'],
+  ['shift', 'hold it falling to dive'],
+  ['r', 'back to the top'],
+  ['enter', 'next stage, once you land'],
+  ['esc', 'pause'],
+];
+// Touch mode (docs/DEPTH.md sections 23 and 26): the on-screen controls the engine draws.
+const TOUCH_CONTROLS = [
+  ['left thumb', 'walk, and steer as you fall'],
+  ['right thumb', 'look'],
+  ['brake', 'slow down. on the deck it jumps'],
+  ['dive', 'speed up'],
+];
+// Both lists are rendered; body.touch decides which one shows, so a switch needs no re-render.
+const keysList = () => [[CONTROLS, 'k-keys'], [TOUCH_CONTROLS, 'k-touch']]
+  .map(([list, cls]) => `<dl class="keys ${cls}">${list.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`).join('');
+
+// Shown once, the first time the player falls (main.js decides when, and which).
+export const FALL_HINT = 'hold space to brake, shift to dive';
+export const FALL_HINT_TOUCH = 'hold brake to slow, dive to speed up';
+
+// Difficulty out of MAX_TIER (docs/DEPTH.md sections 16 and 33): one block per tier, lit up to this stage's.
+export const DIFF_MAX = Math.max(1, Math.round(+MAX_TIER) || 8);
+export const diffMeter = (d, max = DIFF_MAX) => {
+  d = Math.max(1, Math.min(max, Math.round(+d) || 1));
+  let sq = '';
+  for (let k = 1; k <= max; k++) sq += `<i class="${k <= d ? 'on' : ''}"></i>`;
+  return `<span class="diff" role="img" aria-label="Difficulty ${d} of ${max}">${sq}</span>`;
+};
+const two = (n) => String(n).padStart(2, '0');
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+// A stage briefing (progression.js briefOf): a picture and a few words per thing to know.
+const briefList = (steps) => `<ol class="brief">${steps.map((s) => `<li>${icon(s.id, esc(s.chip))}<span>${esc(s.tip)}</span>${s.isNew ? '<em>new</em>' : ''}</li>`).join('')}</ol>`;
+
+export class UI {
+  constructor(root) {
+    this.root = root;
+    root.innerHTML = '';
+    this.screens = {};
+    for (const name of ['title', 'hud', 'results', 'inter']) {
+      const el = h(`<div class="screen screen-${name} hidden"></div>`);
+      root.appendChild(el); this.screens[name] = el;
+    }
+    this.pauseEl = h('<div class="pause hidden"></div>'); root.appendChild(this.pauseEl);
+    this.loadingEl = h(`
+      <div class="loading hidden" role="status" aria-live="polite">
+        <div class="ld-art"></div>
+        <div class="ld-main">
+          <div class="ld-title loading-text"></div>
+          <div class="ld-status"></div>
+          <div class="ld-rule" aria-hidden="true">${'<i></i>'.repeat(10)}</div>
+        </div>
+        <div class="ld-credit"></div>
+      </div>`);
+    root.appendChild(this.loadingEl);
+    this.bigEl = h('<div class="bigtext" aria-hidden="true"></div>'); root.appendChild(this.bigEl);
+    this.flashEl = h('<div class="flash"></div>'); root.appendChild(this.flashEl);
+    this.promptEl = h('<div class="prompt" aria-live="polite"></div>'); root.appendChild(this.promptEl);
+    this.toastEl = h('<div class="toasts" aria-live="polite"></div>'); root.appendChild(this.toastEl);
+    this.onCall = null;         // (word, kind, hold) => true when the 3D lettering took it
+    this.touch = false; this.sheet = ''; this._title = null;
+    this._prompt = null; this._hint = '';
+    this._ldTimer = 0;
+    this._buildHud();
+    this.current = null;
+    // skins (docs/DEPTH.md section 17): filled in by setSkinKit once src/characters.js loads
+    this.skinKit = null; this.skin = ''; this.onSkin = null;
+    // The title: space or enter drops, left and right change the stage, esc closes a sheet.
+    window.addEventListener('keydown', (e) => {
+      if (this.current !== 'title' || e.repeat || !this.loadingEl.classList.contains('hidden')) return;
+      if (e.key === 'Escape' && this.sheet) { this.openSheet(''); return; }
+      const a = document.activeElement;
+      if (this.sheet || (a && /^(BUTTON|INPUT|A)$/.test(a.tagName) && a !== document.body)) return;
+      if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); this._go(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); this.stepStage(e.key === 'ArrowLeft' ? -1 : 1); }
+    });
+    // Enter takes the primary action of results and the intermission (Space is jump on the floor,
+    // R is already retry). A focused button handles its own Enter, so only act when focus is elsewhere.
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || e.repeat || this.pauseVisible) return;
+      if (this.current !== 'results' && this.current !== 'inter') return;
+      const a = document.activeElement;
+      if (a && /^(BUTTON|INPUT|TEXTAREA|SELECT|A)$/.test(a.tagName)) return;
+      const p = this.screens[this.current].querySelector('[data-primary]');
+      if (p) { e.preventDefault(); p.click(); }
+    });
+  }
+
+  // ------------------------------------------------------------ skins
+  // kit: { skins: [{id, name}], draw: drawSkin2D } or null (module missing: pickers stay hidden)
+  setSkinKit(kit, selected, onSkin) {
+    this.skinKit = kit && Array.isArray(kit.skins) && kit.skins.length && typeof kit.draw === 'function' ? kit : null;
+    if (selected) this.skin = selected;
+    if (onSkin) this.onSkin = onSkin;
+  }
+  _skinName(id) { const s = this.skinKit && this.skinKit.skins.find((k) => k.id === id); return s ? s.name || s.id : ''; }
+  _skinPicker() {
+    if (!this.skinKit) return '';
+    return `
+      <p class="lbl">diver <span class="skin-name"></span></p>
+      <div class="skin-row" role="group" aria-label="diver">
+        ${this.skinKit.skins.map((s) => `<button type="button" class="skin-btn" data-skin="${esc(s.id)}" aria-label="${esc(s.name || s.id)}"><canvas class="skin-cv" data-skin="${esc(s.id)}" width="48" height="72"></canvas></button>`).join('')}
+      </div>`;
+  }
+  // Draw every skin canvas under root and wire the picker buttons.
+  _hydrateSkins(root) {
+    const kit = this.skinKit;
+    if (!kit) return;
+    root.querySelectorAll('canvas[data-skin]').forEach((cv) => {
+      try { cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); kit.draw(cv, cv.dataset.skin); } catch (e) { console.warn('[dropgen] drawSkin2D failed', e); }
+    });
+    const mark = () => {
+      for (const o of root.querySelectorAll('.skin-btn')) { const on = o.dataset.skin === this.skin; o.classList.toggle('sel', on); o.setAttribute('aria-pressed', String(on)); }
+      const n = root.querySelector('.skin-name'); if (n) n.textContent = this._skinName(this.skin);
+    };
+    mark();
+    root.querySelectorAll('.skin-btn').forEach((b) => {
+      b.onclick = () => {
+        this.skin = b.dataset.skin;
+        mark();
+        if (this.onSkin) this.onSkin(this.skin);
+      };
+    });
+  }
+  _skinChip(skinId) {
+    return this.skinKit && skinId ? `<canvas class="skin-chip" data-skin="${esc(skinId)}" width="48" height="72" aria-hidden="true"></canvas>` : '';
+  }
+
+  show(name) {
+    this.current = name;
+    for (const [k, el] of Object.entries(this.screens)) el.classList.toggle('hidden', k !== name);
+    // Results and the intermission sit over the live HUD and view.
+    const docked = name === 'results' || name === 'inter';
+    if (docked) this.screens.hud.classList.remove('hidden');
+    this.screens.hud.classList.toggle('docked', docked);
+    this.screens.hud.classList.toggle('inter', name === 'inter');
+    document.body.classList.toggle('in-title', name === 'title');
+    document.body.classList.toggle('in-game', name === 'hud');
+    document.body.classList.toggle('in-results', docked);
+    document.body.classList.toggle('in-inter', name === 'inter');
+    if (name !== 'hud' && !docked) this._prompt = null;
+    this._renderPrompt();
+  }
+
+  // The stage lends its colours to the text: outline and highlight (src/brand.js).
+  setColors({ dark, hi, top }) {
+    const st = document.documentElement.style;
+    st.setProperty('--dark', dark); st.setProperty('--hi', hi); st.setProperty('--top', top);
+  }
+
+  // loading(on, text, {art, seed, credit, title, progress})
+  // text: status line. title (optional): large line; when absent the text is the large line.
+  loading(on, text = 'loading', opts = {}) {
+    const el = this.loadingEl;
+    clearTimeout(this._ldTimer);
+    if (!on) {
+      if (el.classList.contains('hidden')) return;
+      el.classList.add('done');
+      this._ldTimer = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('done', 'on'); }, 220);
+      return;
+    }
+    opts = opts || {};
+    const wasHidden = el.classList.contains('hidden');
+    el.classList.remove('hidden', 'done');
+    const title = opts.title || text;
+    const status = opts.title ? text : '';
+    el.querySelector('.ld-title').textContent = calm(title).replace(/(…|\.\.\.)$/, '');
+    el.querySelector('.ld-status').textContent = calm(status);
+    const art = el.querySelector('.ld-art');
+    const url = opts.art || '';
+    if (art.dataset.url !== url) {
+      art.dataset.url = url;
+      art.innerHTML = url ? `<img src="${esc(url)}" alt="" onerror="this.remove()">` : '';
+    }
+    const credit = opts.credit != null ? opts.credit : (url ? 'art and music made with runway' : '');
+    el.querySelector('.ld-credit').textContent = calm(credit);
+    const rule = el.querySelectorAll('.ld-rule i'), known = typeof opts.progress === 'number';
+    el.classList.toggle('determinate', known);
+    if (known) rule.forEach((b, i) => b.classList.toggle('on', (i + 0.5) / rule.length < opts.progress));
+    else if (wasHidden) { el.classList.remove('on'); void el.offsetWidth; }
+    el.classList.add('on');
+  }
+
+  toast(text, kind = '') {
+    const el = h(`<div class="toast ${esc(kind)}">${esc(calm(text))}</div>`);
+    this.toastEl.appendChild(el);
+    while (this.toastEl.children.length > 4) this.toastEl.firstElementChild.remove();
+    setTimeout(() => el.classList.add('out'), 3200);
+    setTimeout(() => el.remove(), 3700);
+  }
+
+  flash(kind = 'death') {
+    const el = this.flashEl;
+    el.className = 'flash';
+    void el.offsetWidth;
+    el.className = `flash on ${kind}`;
+  }
+
+  // One word over the view. sub (optional): one plain line under it, e.g. the cause of a death; it holds the word longer.
+  // The word is blocks in the 3D view when the lettering is there; the flat version is the fallback.
+  bigText(text, kind = '', sub = '') {
+    const el = this.bigEl;
+    el.className = 'bigtext';
+    sub = calm(sub);
+    const word = calm(text), hold = sub ? 1500 : kind === 'finish' ? 1600 : 900;
+    const solid = !!(this.onCall && this.onCall(word, kind, hold));
+    el.innerHTML = (solid ? '' : `<span class="bt-main">${esc(word)}</span>`) + (sub ? `<span class="bt-sub">${esc(sub)}</span>` : '');
+    void el.offsetWidth;
+    el.style.setProperty('--hold', `${hold}ms`);
+    el.className = `bigtext pop ${kind}`;
+  }
+
+  // One quiet line of contextual help at bottom centre. null hides it.
+  prompt(text) {
+    this._prompt = text == null || text === '' ? null : calm(text);
+    this._renderPrompt();
+  }
+  _renderPrompt() {
+    const showHint = this.current === 'hud' || this.current === 'results';
+    const t = this._prompt != null ? this._prompt : (showHint ? this._hint : '');
+    const el = this.promptEl;
+    if (t) { if (el.textContent !== t) el.textContent = t; el.classList.add('on'); }
+    else el.classList.remove('on');
+  }
+
+  // ------------------------------------------------------------ title
+  // The stage itself with the name hanging in it (src/brand3d.js). Alone or in a room it is the same screen:
+  // corners for words, the middle for the game, one action. Everything else opens as a sheet over the dimmed view.
+  // m: { name, canPick, canStart, selected, stages: [{ id, n, name, difficulty, bestMs }], invite (code from the link) | '',
+  //      room: null | { code, link, players: [{ name, color, skin, isSelf, isHost }], isHost, hostName },
+  //      on: { drop, pick, name, create, join(code), leave } }
+  renderTitle(m) {
+    if (m) this._title = m; else m = this._title;
+    if (!m) return;
+    const el = this.screens.title, R = m.room;
+    const i = Math.max(0, m.stages.findIndex((s) => s.id === m.selected)), st = m.stages[i];
+    if (!el.querySelector('.title')) {
+      el.innerHTML = `
+        <h1 class="sr">headfirst</h1>
+        <div class="title">
+          <div class="t-stage"></div>
+          <div class="t-who"></div>
+          <div class="t-go"></div>
+          <nav class="t-nav" aria-label="title">${['stage', 'diver', 'friends', 'help'].map((id) => `<button type="button" class="nav-b" data-sheet="${id}">${id}</button>`).join('')}</nav>
+        </div>
+        <div class="sheet hidden"></div>`;
+      el.querySelectorAll('[data-sheet]').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); this.openSheet(b.dataset.sheet); }; });
+      // anywhere that is not a control: the drop
+      el.querySelector('.title').addEventListener('click', (e) => { if (!e.target.closest('button, a, input')) this._go(); });
+      el.querySelector('.sheet').addEventListener('click', (e) => { if (!e.target.closest('.sheet-in')) this.openSheet(''); });
+    }
+    const put = (q, html) => { const n = el.querySelector(q); if (n.dataset.html !== html) { n.dataset.html = html; n.innerHTML = html; return n; } return null; };
+    const a = put('.t-stage', st ? `
+      <span class="t-name">${two(st.n)}/${two(m.stages.length)} ${esc(calm(st.name))}</span>
+      <span class="t-row">${diffMeter(st.difficulty)}${m.canPick && m.stages.length > 1 ? '<button type="button" class="step" data-step="-1" aria-label="previous stage">&lt;</button><button type="button" class="step" data-step="1" aria-label="next stage">&gt;</button>' : ''}</span>` : '');
+    if (a) a.querySelectorAll('.step').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); this.stepStage(+b.dataset.step); }; });
+    el.querySelector('.t-who').classList.toggle('solo', !R);
+    put('.t-who', R ? `
+      <p class="t-room">room ${esc(R.code.toLowerCase())}</p>
+      <ul>${R.players.map((p) => `<li><span>${esc(p.name)}</span><i class="sq" style="background:${esc(p.color)}"></i></li>`).join('')}</ul>` : `<p>${esc(m.name)}</p>`);
+    const how = this.touch ? 'tap' : 'space';
+    const go = m.invite && !R ? `${how} to join room ${esc(m.invite.toLowerCase())}`
+      : R && !R.isHost ? `waiting for ${esc(R.hostName || 'the host')}`
+        : `${this.touch ? 'tap anywhere' : 'space'} to drop`;
+    const b = put('.t-go', (m.canStart || (m.invite && !R) ? `<button type="button" class="btn primary start">${go}</button>` : `<p class="waiting">${go}</p>`) + '<p class="err" role="alert"></p>');
+    if (b) { const s = b.querySelector('.start'); if (s) s.onclick = (e) => { e.stopPropagation(); this._go(); }; }
+    this._renderSheet();
+  }
+  _go() {
+    const m = this._title;
+    if (!m || this.sheet || this.current !== 'title') return;
+    if (m.invite && !m.room) m.on.join(m.invite);
+    else if (m.canStart) m.on.drop();
+  }
+  stepStage(d) {
+    const m = this._title;
+    if (!m || !m.canPick || !m.stages.length) return;
+    const i = Math.max(0, m.stages.findIndex((s) => s.id === m.selected)), n = m.stages.length;
+    m.on.pick(m.stages[(i + d + n) % n].id);
+  }
+  openSheet(id) {
+    const was = this.sheet;
+    this.sheet = id || '';
+    document.body.classList.toggle('sheet-on', !!this.sheet);
+    this._renderSheet(true);
+    if (was && !this.sheet && !this.touch) { const b = this.screens.title.querySelector(`[data-sheet="${was}"]`); if (b) b.blur(); }
+  }
+  _renderSheet(opened = false) {
+    const m = this._title, el = this.screens.title.querySelector('.sheet');
+    if (!m || !el) return;
+    el.classList.toggle('hidden', !this.sheet);
+    if (!this.sheet) { el.dataset.html = ''; el.innerHTML = ''; return; }
+    const R = m.room, id = this.sheet;
+    let body = '';
+    if (id === 'stage') {
+      body = `${m.canPick ? '' : '<p class="note">the host picks the stage</p>'}
+        <div class="cards">${m.stages.map((s) => `
+          <button type="button" class="card ${s.id === m.selected ? 'sel' : ''}" data-id="${esc(s.id)}" aria-pressed="${s.id === m.selected}" ${m.canPick ? '' : 'disabled'}>
+            <span class="card-n">${two(s.n)}</span><span class="card-name">${esc(calm(s.name))}</span>${diffMeter(s.difficulty)}<span class="card-t">${s.bestMs != null ? fmtTime(s.bestMs) : ''}</span>
+          </button>`).join('') || '<p class="note">no stages found</p>'}</div>`;
+    } else if (id === 'diver') {
+      body = `<label class="field"><span class="lbl">name</span><input class="inp name" maxlength="16" spellcheck="false" autocomplete="nickname" autocapitalize="off"></label>${this._skinPicker()}`;
+    } else if (id === 'friends') {
+      body = R ? `
+        <p class="lbl">room</p><p class="room-code">${esc(R.code.toLowerCase())}</p>
+        <ul class="plist">${R.players.map((p) => `<li><i class="sq" style="background:${esc(p.color)}"></i>${this._skinChip(p.skin)}<span class="pname">${esc(p.name)}</span><span class="ptag">${[p.isSelf ? 'you' : '', p.isHost ? 'host' : ''].filter(Boolean).join(' · ')}</span></li>`).join('')}</ul>
+        <div class="actions"><button type="button" class="btn primary copy">copy the invite link</button><button type="button" class="btn leave">leave the room</button></div>`
+        : `
+        <p class="note">up to four of you, down the same shaft at the same time.</p>
+        <div class="actions"><button type="button" class="btn primary create">open a room</button></div>
+        <label class="field"><span class="lbl">or join one with a code</span><input class="inp code" maxlength="5" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+        <div class="actions"><button type="button" class="btn join">join</button></div>`;
+    } else {
+      body = `<p class="note">steer past everything. touch a block and you start again from the top. the pool at the bottom is the way out.</p>
+        ${keysList()}
+        <p class="credit">art and music made with <a href="https://runwayml.com" target="_blank" rel="noopener">runway</a>. drawn with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>.</p>
+        <p class="credit"><a href="https://github.com/gokayfem/shader-skills" target="_blank" rel="noopener">Shader techniques from Shader Skills by gokayfem</a></p>`;
+    }
+    const html = `<div class="sheet-in s-${id}" role="dialog" aria-label="${id}"><div class="sheet-head"><h2 class="sheet-title">${id}</h2><button type="button" class="btn back">back</button></div><div class="sheet-body">${body}</div></div>`;
+    if (el.dataset.html === html) return;
+    // a re-render (someone joined, a stage was picked) keeps what was typed, the scroll and the focus
+    const old = opened ? null : el.querySelector('.sheet-body'), act = document.activeElement;
+    const keep = old && { top: old.scrollTop, name: (el.querySelector('.name') || {}).value, code: (el.querySelector('.code') || {}).value };
+    const foc = !keep || !act || !el.contains(act) ? '' : act.dataset.id ? `[data-id="${act.dataset.id}"]` : act.dataset.skin ? `.skin-btn[data-skin="${act.dataset.skin}"]` : act.tagName === 'INPUT' ? `.${act.className.split(' ').pop()}` : '';
+    el.dataset.html = html; el.innerHTML = html;
+    const $ = (q) => el.querySelector(q), name = $('.name'), code = $('.code');
+    $('.back').onclick = () => this.openSheet('');
+    if (name) {
+      name.value = keep && keep.name != null ? keep.name : m.name;
+      name.addEventListener('input', () => m.on.name(name.value.trim()));
+      name.addEventListener('keydown', (e) => { if (e.key === 'Enter') this.openSheet(''); });
+    }
+    if (code) {
+      if (keep && keep.code) code.value = keep.code;
+      const join = () => { const c = code.value.trim().toUpperCase(); if (c.length < 4) { code.focus(); this.toast('that code is too short', 'bad'); return; } m.on.join(c); };
+      // codes have no i or 1 (src/net.js), and in lowercase an l is easily read as one
+      code.addEventListener('input', () => { code.value = code.value.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/[1i]/g, 'l'); });
+      code.addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); });
+      $('.join').onclick = join; $('.create').onclick = () => m.on.create();
+    }
+    if ($('.copy')) {
+      $('.copy').onclick = async () => {
+        try { await navigator.clipboard.writeText(R.link); }
+        catch { const t = document.createElement('textarea'); t.value = R.link; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch { /* */ } t.remove(); }
+        this.toast('invite link copied');
+      };
+      $('.leave').onclick = () => { this.openSheet(''); m.on.leave(); };
+    }
+    if (m.canPick) el.querySelectorAll('.card').forEach((c) => { c.onclick = () => { if (c.dataset.id === m.selected) this.openSheet(''); else m.on.pick(c.dataset.id); }; });
+    this._hydrateSkins(el);
+    if (keep) {
+      $('.sheet-body').scrollTop = keep.top;
+      const f = foc && $(foc); if (f) f.focus({ preventScroll: true });
+    } else if (!this.touch) { const f = $('.card.sel, .inp, .primary, .back'); if (f) f.focus({ preventScroll: true }); }
+  }
+  menuError(msg) { const e = this.screens.title.querySelector('.err'); if (e) e.textContent = calm(msg || ''); }
+
+  // -------------------------------------------------------------- hud
+  _buildHud() {
+    const el = this.screens.hud;
+    el.innerHTML = `
+      <div class="hud-tl">
+        <div class="hud-timer">0:00.00</div>
+        <div class="hud-deaths"><span class="k">splats</span> <span class="n">0</span></div>
+        <div class="hud-keys hidden" role="status"><span class="k">keys</span> <span class="n"></span><span class="pips"></span><span class="st"></span></div>
+        <div class="hud-stream hidden">slipstream</div>
+        <div class="hud-auto hidden">autopilot</div>
+        <div class="hud-follow hidden"><i class="sq"></i><span></span></div>
+        <div class="hud-stage"></div>
+      </div>
+      <div class="hud-trail hidden" aria-live="polite"><p class="ht-cue"></p><p class="ht-key"><kbd>f</kbd> <span></span></p></div>
+      <section class="hud-brief hidden" aria-label="how to beat this stage"></section>
+      <div class="hud-wind hidden">
+        <div class="wd-a"><svg viewBox="-1 -1 13 19" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v1h1v1h1v1h1v1h1v1H7v12H4V5H1V4h1V3h1V2h1V1h1z"/></svg></div>
+        <span>wind</span>
+      </div>
+      <div class="flip-frame"></div>
+      <div class="hud-flip hidden">
+        <div class="fl-label" role="status"></div>
+        <div class="fl-bar"><i></i></div>
+        <div class="fl-n" aria-hidden="true"></div>
+      </div>
+      <div class="depth" aria-hidden="true">
+        <div class="track">${'<i></i>'.repeat(10)}<div class="ceil hidden"></div><div class="ceil-tag hidden"><span class="k">ceiling</span> <span class="v">00</span></div><div class="mk me"></div></div>
+      </div>
+      <div class="scores"></div>
+      <button type="button" class="hud-pause" aria-label="pause">pause</button>
+      <div class="crosshair"></div>`;
+    const $ = (q) => el.querySelector(q);
+    this.hud = {
+      stage: $('.hud-stage'), timer: $('.hud-timer'), deaths: $('.hud-deaths .n'), deathsBox: $('.hud-deaths'),
+      track: $('.track'), ticks: [...el.querySelectorAll('.track > i')], me: $('.mk.me'), depth: $('.depth'),
+      scores: $('.scores'), stream: $('.hud-stream'), auto: $('.hud-auto'), pauseBtn: $('.hud-pause'),
+      markers: new Map(), cache: {},
+      keys: $('.hud-keys'), keysN: $('.hud-keys .n'), keysPips: $('.hud-keys .pips'), keysSt: $('.hud-keys .st'),
+      flip: $('.hud-flip'), flipL: $('.fl-label'), flipB: $('.fl-bar i'), flipN: $('.fl-n'),
+      brief: $('.hud-brief'), wind: $('.hud-wind'), windA: $('.wd-a'),
+      ceil: $('.ceil'), ceilBox: $('.ceil-tag'), ceilV: $('.ceil-tag .v'),
+      follow: $('.hud-follow'), followSq: $('.hud-follow .sq'), followN: $('.hud-follow span'),
+      trail: $('.hud-trail'), trailCue: $('.ht-cue'), trailKey: $('.ht-key'), trailKeyT: $('.ht-key span'),
+    };
+  }
+  _set(key, el, val, prop = 'textContent') {
+    if (this.hud.cache[key] === val) return;
+    this.hud.cache[key] = val; el[prop] = val;
+  }
+  // stage (optional): { n, N, difficulty } for "03/12 deep mine" and its meter, shown only on the deck (onDeck).
+  // Round 6 (docs/DEPTH.md 28 to 32), all optional:
+  //   keys: { have, need } | null   shown only when need > 0; locked until have >= need
+  //   flip: { phase: 'soon' | 'on' | 'ending' | 'back', seconds } | null   flipped steering, counted in and out
+  //   wind: { now, angle } | null   the gust pushing you (now) or about to; degrees clockwise from screen-up
+  //   brief: [{ label, text, chip, isNew }] | null   the "How to beat it" card on the deck
+  //   ceiling: { progress, gap } | null   gap = blocks between the ceiling and the player
+  //   speedMode: 'stream' is said under the clock (brake and dive do nothing there)
+  //   trail (DEPTH.md 39): { following: { name, color } | null, next: 'follow sam' | 'trail off' | '', cue: { go, wait } | null,
+  //          show } | null. following stays under the clock; next and cue are a quiet line over the prompt while show.
+  updateHud({ levelName, timeMs, deaths, progress, markers = [], scores = [], hint = '', stage = null, onDeck = false,
+    keys = null, flip = null, wind = null, brief = null, ceiling = null, speedMode = '', trail = null }) {
+    const H = this.hud;
+    this._hudRound6(keys, flip, ceiling, speedMode);
+    this._hudTrail(trail);
+    const wk = wind ? (wind.now ? 'now' : 'soon') : '';
+    if (H.cache.wind !== wk) { H.cache.wind = wk; H.wind.className = `hud-wind ${wk || 'hidden'}`; }
+    if (wk) H.windA.style.transform = `rotate(${wind.angle.toFixed(1)}deg)`;
+    if (H.cache.brief !== brief) {
+      H.cache.brief = brief;
+      H.brief.classList.toggle('hidden', !brief);
+      document.body.classList.toggle('brief-on', !!brief);
+      H.brief.innerHTML = brief ? briefList(brief) : '';
+    }
+    this._placeTrail(!!brief);
+    this._set('stage', H.stage, !onDeck || !levelName ? '' : `<span>${stage && stage.n ? `${two(stage.n)}/${two(stage.N)} ` : ''}${esc(calm(levelName))}</span>${stage && stage.difficulty ? diffMeter(stage.difficulty) : ''}`, 'innerHTML');
+    this._set('timer', H.timer, fmtTime(timeMs));
+    this._set('deaths', H.deaths, String(deaths | 0));
+    if (H.cache.dz !== (deaths > 0)) { H.cache.dz = deaths > 0; H.deathsBox.classList.toggle('hidden', !(deaths > 0)); }
+    const p = Math.max(0, Math.min(1, progress || 0));
+    // Hint: autopilot is a state, not a hint; everything else goes to the quiet prompt line.
+    const auto = /^autopilot$/i.test(hint || '');
+    if (H.cache.auto !== auto) { H.cache.auto = auto; H.auto.classList.toggle('hidden', !auto); }
+    const nh = auto ? '' : calm(hint || '');
+    if (this._hint !== nh) { this._hint = nh; this._renderPrompt(); }
+    const pct = (q) => `${(Math.max(0, Math.min(1, q)) * 100).toFixed(1)}%`;
+    const pp = pct(p);
+    if (H.cache.pp !== pp) { H.cache.pp = pp; H.me.style.top = pp; }
+    const tk = Math.min(10, Math.floor(p * 10 + 1e-6));
+    if (H.cache.tk !== tk) { H.cache.tk = tk; H.ticks.forEach((t, i) => t.classList.toggle('on', i < tk)); }
+    const seen = new Set();
+    for (const m of markers) {
+      seen.add(m.id);
+      let d = H.markers.get(m.id);
+      if (!d) { d = h('<div class="mk other"></div>'); H.track.appendChild(d); H.markers.set(m.id, d); }
+      d.style.top = pct(m.progress); d.style.background = m.color; d.title = m.name || '';
+    }
+    for (const [id, d] of H.markers) if (!seen.has(id)) { d.remove(); H.markers.delete(id); }
+    const sHtml = scores.length < 2 ? '' : scores.map((s) => `<div class="srow ${s.self ? 'self' : ''}"><i class="sq" style="background:${esc(s.color)}"></i><span class="sname">${esc(s.name)}</span><span class="sval ${s.timeMs != null ? 'landed' : ''}">${s.timeMs != null ? fmtTime(s.timeMs) : String(Math.round((s.progress || 0) * 100)) + '%'}</span></div>`).join('');
+    this._set('scores', H.scores, sHtml, 'innerHTML');
+  }
+
+  _hudRound6(keys, flip, ceiling, speedMode) {
+    const H = this.hud;
+    // Keys: "keys 2/4", a block per key, and the pool's state.
+    const need = keys && Number.isFinite(+keys.need) ? Math.max(0, Math.round(+keys.need)) : 0;
+    const have = need ? Math.max(0, Math.min(need, Math.round(+keys.have) || 0)) : 0;
+    const kk = need ? `${have}/${need}` : '';
+    if (H.cache.keys !== kk) {
+      H.cache.keys = kk;
+      const open = need > 0 && have >= need;
+      H.keys.classList.toggle('hidden', !need);
+      H.keys.classList.toggle('open', open);
+      H.keysN.textContent = need ? `${have}/${need}` : '';
+      H.keysPips.innerHTML = need ? '<i class="on"></i>'.repeat(have) + '<i></i>'.repeat(need - have) : '';
+      H.keysSt.textContent = !need ? '' : open ? 'pool open' : 'pool locked';
+      H.keys.setAttribute('aria-label', need ? `keys ${have} of ${need}, ${open ? 'pool open' : 'pool locked'}` : '');
+    }
+    // Reversed steering (DEPTH.md 35): a big 3 2 1 while the bar charges, then "reversed" for every moment it lasts
+    // while the bar drains; the last three seconds add the count back to normal.
+    const ph = flip ? flip.phase : '';
+    if (H.cache.flip !== ph) {
+      H.cache.flip = ph;
+      H.flip.className = `hud-flip ${ph || 'hidden'}`;
+      H.flipL.innerHTML = ph === 'soon' ? 'controls reverse in' : ph === 'on' || ph === 'ending' ? '<b>reversed</b>'
+        : ph === 'back' ? 'controls normal' : '';
+      for (const c of ['soon', 'on', 'ending', 'back']) document.body.classList.toggle(`flip-${c}`, ph === c);
+    }
+    const fn = (ph === 'soon' || ph === 'ending') && flip.seconds ? `${ph}${flip.seconds}` : '';
+    if (H.cache.flipN !== fn) { H.cache.flipN = fn; H.flipN.innerHTML = fn ? `${ph === 'ending' ? '<span>normal in</span>' : ''}<b>${flip.seconds}</b>` : ''; }   // a new element, so it pops
+    if (ph) H.flipB.style.transform = `scaleX(${(ph === 'back' ? 1 : ph === 'soon' ? 1 - (flip.k ?? 0) : flip.k ?? 1).toFixed(3)})`;
+    // Ceiling: a bar on the depth rail with the stretch above it shaded; within 15 blocks it turns to the warning colour.
+    const cOn = !!(ceiling && Number.isFinite(+ceiling.progress));
+    const cp = cOn ? `${(Math.max(0, Math.min(1, +ceiling.progress)) * 100).toFixed(1)}%` : '';
+    const gap = cOn && ceiling.gap != null && Number.isFinite(+ceiling.gap) ? Math.max(0, Math.round(+ceiling.gap)) : null;
+    const near = gap != null && gap <= 15;
+    const ck = cOn ? `${cp}|${near ? gap : ''}` : '';
+    if (H.cache.ceil !== ck) {
+      H.cache.ceil = ck;
+      H.ceil.classList.toggle('hidden', !cOn);
+      if (cOn) { H.ceil.style.height = cp; H.ceilBox.style.top = cp; }
+      H.depth.classList.toggle('ceil-near', near);
+      H.ceilBox.classList.toggle('hidden', !near);
+      H.ceilV.textContent = near ? String(gap).padStart(2, '0') : '';
+    }
+    const sk = speedMode === 'stream';
+    if (H.cache.sk !== sk) { H.cache.sk = sk; H.stream.classList.toggle('hidden', !sk); }
+  }
+
+  // The friend trail (DEPTH.md 39): "following sam" under the clock, and over the prompt on the deck the key and what it
+  // does next, with "go" when dropping now meets the line open all the way down.
+  // With the stage brief up (desktop), the trail lines sit just above it, however many lines the brief has; measured
+  // only when something it depends on changes.
+  _placeTrail(brief) {
+    const H = this.hud, k = brief && !this.touch && H.cache.trail ? `${H.cache.trail}|${H.cache.brief}|${innerWidth}x${innerHeight}` : '';
+    if (H.cache.trailAt === k) return;
+    H.cache.trailAt = k;
+    if (!k) { H.trail.style.bottom = ''; return; }
+    const ul = H.brief.firstElementChild || H.brief, r = ul.getBoundingClientRect();
+    H.trail.style.bottom = r.height ? `${Math.round(innerHeight - r.top + 10)}px` : '';
+  }
+  _hudTrail(tr) {
+    const H = this.hud;
+    const f = tr && tr.following ? tr.following : null, fk = f ? `${f.name}|${f.color}` : '';
+    if (H.cache.follow !== fk) {
+      H.cache.follow = fk;
+      H.follow.classList.toggle('hidden', !f);
+      if (f) { H.followN.textContent = calm(`following ${f.name}`); H.followSq.style.background = f.color; }
+    }
+    const show = !!(tr && tr.show && (tr.next || tr.cue));
+    const cue = show && tr.cue ? (tr.cue.go ? 'go: the line is open all the way down' : tr.cue.wait != null ? `wait: the line opens in ${Math.max(1, Math.ceil(tr.cue.wait))}` : 'wait: the line is shut') : '';
+    const key = show ? `${cue}|${tr.next || ''}` : '';
+    if (H.cache.trail !== key) {
+      H.cache.trail = key;
+      H.trail.classList.toggle('hidden', !show);
+      H.trailCue.textContent = cue; H.trailCue.classList.toggle('go', !!(tr && tr.cue && tr.cue.go)); H.trailCue.classList.toggle('hidden', !cue);
+      H.trailKeyT.textContent = show ? calm(tr.next || '') : ''; H.trailKey.classList.toggle('hidden', !(show && tr.next));
+    }
+  }
+
+  // ---------------------------------------------------------- results
+  // Non-blocking result over the live HUD. It takes the place of the HUD's top-left block, so the
+  // time stays in one spot on screen and is shown once. Re-rendered by main every ~0.5s: only the
+  // live parts change, so hover and keyboard focus on the buttons survive.
+  // best (optional): { prevMs, isNew } personal best for this level, from main.js.
+  // canAdvance: this player may move on (opens the intermission). canLobby: may send the room to the lobby.
+  // nextLabel: 'next stage', or 'finish' on the last one.
+  // followed (optional): the name of the trail this landing followed (DEPTH.md 39), said quietly beside the splats.
+  renderResults({ levelName, rows, myTime, myDeaths, canAdvance, canLobby = canAdvance, nextLabel = 'next stage', onNext, onLobby, onRetry, solo, best, followed = '' }) {
+    const el = this.screens.results;
+    const multi = !solo && rows.length > 1;
+    // One primary: Next level when this player may advance, otherwise Retry (solo only).
+    const primary = canAdvance ? 'next' : solo ? 'retry' : '';
+    const key = JSON.stringify([levelName, !!solo, !!canAdvance, !!canLobby, nextLabel, multi]);
+    if (el.dataset.key !== key || !el.querySelector('.result')) {
+      el.dataset.key = key;
+      const quiet = [];
+      if (solo && primary !== 'retry') quiet.push('<button type="button" class="btn retry">again <kbd>r</kbd></button>');
+      if (canLobby) quiet.push('<button type="button" class="btn lobby">title</button>');
+      el.innerHTML = `
+        <section class="result" aria-label="result">
+          <p class="res-lvl">${esc(levelName)}</p>
+          <div class="res-time" role="status"></div>
+          <p class="res-meta"><span class="res-deaths"></span><span class="res-best"></span><span class="res-follow"></span></p>
+          ${multi ? '<ol class="res-rank" aria-label="standings"></ol>' : ''}
+          <div class="res-actions">
+            ${primary === 'next' ? `<button type="button" class="btn primary res-primary next" data-primary>${esc(calm(nextLabel))} <kbd>enter</kbd></button>` : ''}
+            ${primary === 'retry' ? '<button type="button" class="btn primary res-primary retry" data-primary>again <kbd>enter</kbd></button>' : ''}
+            ${quiet.length ? `<div class="res-quiet">${quiet.join('')}</div>` : ''}
+            ${primary ? '' : '<p class="waiting">waiting for the host</p>'}
+          </div>
+        </section>`;
+    }
+    el.querySelector('.res-time').textContent = fmtTime(myTime);
+    const d = myDeaths | 0;
+    const dl = el.querySelector('.res-deaths');
+    dl.textContent = plural(d, 'splat');
+    dl.classList.toggle('hit', d > 0);
+    const b = el.querySelector('.res-best');
+    const bt = !best ? '' : best.isNew ? 'new best' : best.prevMs != null ? `best ${fmtTime(best.prevMs)}` : '';
+    b.textContent = bt;
+    b.classList.toggle('new', !!(best && best.isNew));
+    el.querySelector('.res-follow').textContent = followed ? calm(`following ${followed}`) : '';
+    const list = el.querySelector('.res-rank');
+    if (list) {
+      const body = rows.map((r, i) => {
+        const landed = r.timeMs != null;
+        const deaths = r.deaths | 0;
+        return `<li class="${r.self ? 'self' : ''}"><span class="r-n">${landed ? i + 1 : ''}</span><i class="sq" style="background:${esc(r.color)}"></i>`
+          + `<span class="r-name">${esc(r.name)}${deaths ? ` <span class="r-d">${plural(deaths, 'splat')}</span>` : ''}</span>`
+          + `<span class="r-t ${landed ? '' : 'dim'}">${landed ? fmtTime(r.timeMs) : `${Math.round((r.progress || 0) * 100)}%`}</span></li>`;
+      }).join('');
+      if (list.dataset.html !== body) { list.dataset.html = body; list.innerHTML = body; }
+    }
+    for (const btn of el.querySelectorAll('.next')) btn.onclick = onNext;
+    for (const btn of el.querySelectorAll('.lobby')) btn.onclick = onLobby;
+    for (const btn of el.querySelectorAll('.retry')) btn.onclick = onRetry;
+  }
+
+  // ----------------------------------------------------- intermission
+  // docs/DEPTH.md sections 21 and 22. One ruled column over the live view, read top to bottom:
+  // what you just did, where you are on the ladder, what is next and what is new, then the action.
+  // Re-rendered whenever something changes; focus is carried across by data-act.
+  //   m.kind: 'inter' | 'end'
+  //   m.stage: { n, N }  m.me: { timeMs, deaths, landed }  m.best: { prevMs, isNew } | null
+  //   m.ladder: [{ n, name, difficulty, state: 'done'|'current'|'todo', timeMs, deaths, landed, played }]
+  //   m.next: { n, name, difficulty, introduces: [{ label, blurb }] } | null
+  //   m.party: [{ name, color, status: 'falling'|'landed'|'ready', self }] (multiplayer)
+  //   m.ready, m.readyCount, m.total, m.secondsLeft (null = no countdown), m.isHost, m.solo
+  //   m.end: { covered, totalMs, totalDeaths, landed, played, ranking: [{ name, color, totalMs, landed, self }] }
+  //   m.on: { continue, ready, unready, startNow, retry, lobby, playAgain }
+  renderIntermission(m) {
+    const el = this.screens.inter;
+    const on = m.on || {};
+    const end = m.kind === 'end';
+    const canLead = m.solo || m.isHost;
+    const t = (ms) => (ms != null && Number.isFinite(ms) ? fmtTime(ms) : '');
+    const deathsSpan = (d) => `<span class="${d > 0 ? 'hit' : ''}">${plural(d | 0, 'splat')}</span>`;
+
+    const ladderRows = (rows) => rows.map((r) => `
+      <li class="${r.state}">
+        <span class="lad-n">${two(r.n)}</span>
+        <span class="lad-name">${esc(r.name)}</span>
+        ${diffMeter(r.difficulty)}
+        <span class="lad-t">${r.played ? (r.landed ? t(r.timeMs) : 'missed') : ''}</span>
+      </li>`).join('');
+
+    let head, bodyA = '', bodyB = '', actions;
+    if (!end) {
+      const me = m.me || {};
+      const bt = !m.best ? '' : m.best.isNew ? '<span class="res-best new">new best</span>' : m.best.prevMs != null ? `<span>best ${fmtTime(m.best.prevMs)}</span>` : '';
+      head = `
+        <p class="int-kicker" id="int-title">${two(m.stage.n)}/${two(m.stage.N)} ${me.landed ? 'landed' : 'passed'}</p>
+        <div class="int-time">${me.landed ? t(me.timeMs) : '-:--.--'}</div>
+        <p class="res-meta">${deathsSpan(me.deaths)}${bt}</p>`;
+      const nx = m.next;
+      const brief = nx && nx.brief && nx.brief.length ? nx.brief : null;
+      const fresh = brief ? `<div class="int-brief">${briefList(brief)}</div>`
+        : nx && nx.introduces && nx.introduces.length
+        ? `<ul class="int-new">${nx.introduces.map((x) => `<li><b>${esc(x.label)}</b>${x.blurb ? `<span>${esc(x.blurb)}</span>` : ''}</li>`).join('')}</ul>`
+        : '<p class="int-same">nothing new. everything so far, harder.</p>';
+      bodyA = `
+        ${nx ? `
+        <section class="int-next" aria-label="next stage">
+          <p class="lbl">next</p>
+          <div class="int-next-row"><span class="int-next-name">${two(nx.n)} ${esc(nx.name)}</span>${diffMeter(nx.difficulty)}</div>
+          ${fresh.replace('<ul class="int-new">', '<p class="int-new-lbl">new</p><ul class="int-new">')}
+        </section>` : ''}`;
+      bodyB = `
+        ${m.solo ? '' : `
+        <section class="int-party" aria-label="players">
+          <ul>${(m.party || []).map((p) => `<li class="${p.self ? 'self' : ''} ${p.status}"><i class="sq" style="background:${esc(p.color)}"></i><span class="r-name">${esc(p.name)}</span><span class="st">${p.status === 'ready' ? 'ready' : p.status === 'landed' ? 'landed' : 'falling'}</span></li>`).join('')}</ul>
+          <p class="int-count">${m.readyCount} of ${m.total} ready${m.secondsLeft != null ? ` <span class="mono">· dropping in ${Math.max(0, Math.ceil(m.secondsLeft))} s</span>` : ''}</p>
+        </section>`}
+        <ol class="ladder" aria-label="stages">${ladderRows(m.ladder || [])}</ol>`;
+      const quiet = [];
+      if (m.solo) {
+        actions = '<button type="button" class="btn primary" data-primary data-act="continue">drop <kbd>enter</kbd></button>';
+        quiet.push('<button type="button" class="btn" data-act="retry">again</button>');
+      } else {
+        actions = m.ready
+          ? '<p class="int-wait">you are ready</p>'
+          : '<button type="button" class="btn primary" data-primary data-act="ready">ready <kbd>enter</kbd></button>';
+        if (m.ready) quiet.push('<button type="button" class="btn" data-act="unready">not ready</button>');
+        if (m.isHost) quiet.push('<button type="button" class="btn" data-act="startNow">drop now</button>');
+      }
+      if (canLead) quiet.push('<button type="button" class="btn" data-act="lobby">title</button>');
+      actions += quiet.length ? `<div class="res-quiet">${quiet.join('')}</div>` : '';
+    } else {
+      const e = m.end || {};
+      head = `
+        <h2 class="int-title" id="int-title">you fell all the way down</h2>
+        <p class="int-covered">${esc(e.covered || '')}</p>
+        <p class="int-total-lbl">total time</p>
+        <div class="int-time">${t(e.totalMs) || '-:--.--'}</div>
+        <p class="res-meta">${deathsSpan(e.totalDeaths)}${e.landed < e.played ? `<span>${e.landed} of ${e.played} landed</span>` : ''}</p>`;
+      const rank = (e.ranking || []).length > 1 ? `
+        <ol class="res-rank int-rank" aria-label="ranking by total time">${e.ranking.map((r, i) => `<li class="${r.self ? 'self' : ''}"><span class="r-n">${i + 1}</span><i class="sq" style="background:${esc(r.color)}"></i><span class="r-name">${esc(r.name)}${r.landed < e.played ? ` <span class="r-d">${r.landed} of ${e.played} landed</span>` : ''}</span><span class="r-t">${t(r.totalMs)}</span></li>`).join('')}</ol>` : '';
+      bodyB = `${rank}<ol class="ladder end" aria-label="stages played">${ladderRows((m.ladder || []).filter((r) => r.played))}</ol>`;
+      actions = canLead
+        ? '<button type="button" class="btn primary" data-primary data-act="playAgain">again <kbd>enter</kbd></button><div class="res-quiet"><button type="button" class="btn" data-act="lobby">title</button></div>'
+        : '<p class="waiting">waiting for the host</p>';
+    }
+
+    const html = `
+      <div class="col inter-col ${end ? 'is-end' : ''}" role="dialog" aria-labelledby="int-title">
+        <div class="int-a"><header class="int-headblock">${head}</header>${bodyA}</div>
+        <div class="int-b">${bodyB}</div>
+        <footer class="col-foot int-actions">${actions}</footer>
+      </div>`;
+    if (el.dataset.html === html) return;
+    const a = document.activeElement;
+    const focusAct = a && el.contains(a) && a.dataset ? a.dataset.act : null;
+    const hadCol = !!el.querySelector('.inter-col');
+    el.dataset.html = html;
+    el.innerHTML = html;
+    if (hadCol) el.querySelector('.inter-col').style.animation = 'none';   // only the first render slides in
+    el.querySelectorAll('[data-act]').forEach((b) => { const f = on[b.dataset.act]; if (f) b.onclick = f; });
+    if (focusAct) { const f = el.querySelector(`[data-act="${focusAct}"]`); if (f) f.focus({ preventScroll: true }); }
+  }
+
+  // ------------------------------------------------------------ pause
+  setPause(visible, { onResume, onRestart, onLeave, solo } = {}) {
+    const el = this.pauseEl;
+    const was = this.pauseVisible;
+    el.classList.toggle('hidden', !visible);
+    document.body.classList.toggle('paused', !!visible);
+    if (was !== !!visible && this.onSheet) this.onSheet();   // main hides or shows the touch overlay
+    if (!visible) return;
+    el.innerHTML = `
+      <div class="col pause-col" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="int-a">
+          <h2 id="pause-title" class="sheet-title">${solo ? 'paused' : 'the others are still falling'}</h2>
+          <div class="actions">
+            <button type="button" class="btn primary resume">${solo ? 'keep falling' : 'back in'}</button>
+            <button type="button" class="btn restart">back to the top</button>
+            ${fsSupported() ? `<button type="button" class="btn fullscreen">${fsActive() ? 'leave full screen' : 'full screen'}</button>` : ''}
+            <button type="button" class="btn leave">${solo ? 'title' : 'leave the room'}</button>
+          </div>
+        </div>
+        <div class="int-b">${keysList()}</div>
+      </div>`;
+    el.querySelector('.resume').onclick = onResume;
+    el.querySelector('.restart').onclick = onRestart;
+    el.querySelector('.leave').onclick = onLeave;
+    const fs = el.querySelector('.fullscreen');
+    if (fs) fs.onclick = async () => { await toggleFullscreen(); fs.textContent = fsActive() ? 'leave full screen' : 'full screen'; };
+    // a touch player has no keyboard focus ring to need; only focus for keyboard users
+    if (!this.touch) el.querySelector('.resume').focus({ preventScroll: true });
+  }
+  get pauseVisible() { return !this.pauseEl.classList.contains('hidden'); }
+
+  // ------------------------------------------------------------ touch (docs/DEPTH.md section 26)
+  // on: touch mode. Swaps hints, chips and the controls list through body.touch.
+  setTouch(on) {
+    this.touch = !!on;
+    document.body.classList.toggle('touch', this.touch);
+    this.renderTitle();
+  }
+  // Pause button in the HUD (touch only; there is no Escape key).
+  set onPauseTap(fn) { this.hud.pauseBtn.onclick = fn; }
+}
+
+// Full screen (pause sheet): only where the browser allows it on the page element.
+const fsSupported = () => !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+const fsActive = () => !!document.fullscreenElement;
+async function toggleFullscreen() {
+  try {
+    if (fsActive()) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+  } catch (e) { console.warn('[dropgen] full screen refused', e); }
+}

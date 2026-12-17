@@ -1,0 +1,6 @@
+{ "ink": {"rise":0.05,"least":0.35}, "rules": [
+  {"name":"basin","find":"color","color":{"h":[160,215],"s":[0.3,1]},"where":{"pool":[0,6.35]},"close":0.4,"fill":3,"min":5,"make":{"kind":"bank","h":-0.25,"bevel":0.8}},
+  {"name":"ring stones","draw":{"ring":[6.38,7.95],"joints":[11.3,18,29.3,38.5,43.8,54,67.3,79,90.1,106.1,112.5,128,134.9,148.9,158.3,170.6,179.8,190.8,196.4,202.3,223.6,231.6,248.4,253.8,270.4,281,293,308.4,316.5,332.8,342.6,350.9,359.5],"gap":0.1},"make":{"kind":"slab","h":0.42,"bevel":0.16}},
+  {"name":"gems","find":"color","color":{"h":[160,215],"s":[0.25,1]},"where":{"pool":[8,13]},"open":0.1,"min":0.4,"make":{"kind":"gem","h":0.34}},
+  {"name":"plinths","find":"color","color":{"h":[20,62],"s":[0.34,1],"v":[0.2,1]},"where":{"pool":[8,14]},"close":0.14,"open":0.1,"min":0.4,"even":4,"make":{"kind":"slab","h":0.4,"bevel":0.1}},
+  {"name":"flagstones","find":"ink","min":0.08,"heal":0.08,"make":{"kind":"slab","h":0.12,"bevel":0.12,"vary":0.015}} ] }

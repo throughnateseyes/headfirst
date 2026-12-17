@@ -1,0 +1,284 @@
+{
+  "id": "frost-watchers",
+  "name": "Frost Watchers",
+  "blurb": "Giant frozen eyes follow you down an icy cavern of stalactites.",
+  "difficulty": 4,
+  "size": [28, 360, 28],
+  "palette": [
+    "#f4fbff",
+    "#2f7fd8",
+    "#0b1a3a",
+    "#a8d8f0",
+    "#d6f0ff",
+    "#142850",
+    "#3ff0ff",
+    "#e8f4fb",
+    "#5b4636",
+    "#6c5a8a",
+    "#d8dde6",
+    "#3b2e26",
+    "#dffcff"
+  ],
+  "materials": [{}, {}, {}, {}, {}, {}, {"emissive": 0.9}, {}, {}, {}, {}, {}, {"emissive": 0.45, "hazard": true, "alt": 5}],
+  "floorMat": 8,
+  "floor": {"mats": [8, 5, 4], "props": ["crystals"], "propMats": {"crystals": [7, 1, 6]}, "glow": "#3ff0ff"},
+  "theme": {
+    "sky": "#08142a",
+    "fog": "#0e1f3d",
+    "fogNear": 28,
+    "fogFar": 140,
+    "ambient": "#8fb4dd",
+    "sun": "#dff2ff",
+    "wallTint": "#b8d6f0",
+    "waterColor": "#5fd0ff",
+    "texScale": 10,
+    "textures": {
+      "wall": "assets/levels/frost-watchers/wall.jpg",
+      "blocks": "assets/levels/frost-watchers/blocks.jpg",
+      "floor": "assets/levels/frost-watchers/floor.jpg"
+    },
+    "prompts": {
+      "wall": "seamless tileable texture, glacial ice cavern wall, translucent blue ice with frozen bubbles and deep navy cracks, faint cyan glow, flat orthographic view, no text",
+      "blocks": "seamless tileable texture, frosted ice block surface with fine frost crystals and subtle cracks, neutral pale white so it can be tinted, flat even lighting, orthographic, no text",
+      "floor": "seamless top-down texture of packed snow and cracked blue ice floor with frost patterns, flat cold lighting, no text"
+    },
+    "wallAnim": {"mode": "shimmer", "speed": [0.2, 0.1], "strength": 0.45}
+  },
+  "acts": [
+    {"id": "throat", "name": "Icicle Throat", "y": [0.74, 0.93]},
+    {"id": "watchers", "name": "The Watchers", "y": [0.5, 0.74]},
+    {"id": "shipwreck", "name": "Frozen Shipwreck", "y": [0.27, 0.5]},
+    {"id": "floor", "name": "Glacier Floor", "y": [0.04, 0.27]}
+  ],
+  "layers": [
+    {
+      "gen": "relief",
+      "act": "throat",
+      "mats": [5, 4, 7],
+      "style": "ice",
+      "depth": [1, 3],
+      "coverage": 0.37,
+      "spikeMat": 13,
+      "spikes": 0.35
+    },
+    {
+      "gen": "props",
+      "act": "throat",
+      "mats": [4, 5, 6, 7],
+      "kinds": ["chandelier", "icebridge"],
+      "count": 6,
+      "scale": [1, 1.2],
+      "kindMats": {"icebridge": [5, 4, 7]}
+    },
+    {
+      "gen": "pillars",
+      "act": "throat",
+      "mats": [4, 5, 7],
+      "count": 8,
+      "radius": [1, 2],
+      "length": [6, 16],
+      "anchor": "wall",
+      "shape": "stalactite"
+    },
+    {"gen": "movers", "act": "throat", "kinds": ["blade"], "count": 2, "mats": [7, 4]},
+    {
+      "gen": "relief",
+      "act": "watchers",
+      "mats": [5, 4, 7],
+      "style": "ice",
+      "depth": [1, 2],
+      "coverage": 0.27,
+      "spikeMat": 13,
+      "spikes": 0.35
+    },
+    {
+      "gen": "props",
+      "act": "watchers",
+      "mats": [1, 2, 3, 10, 7],
+      "kinds": ["eyebeast"],
+      "count": 4,
+      "scale": [1, 1.25],
+      "anchor": "wall"
+    },
+    {
+      "gen": "props",
+      "act": "watchers",
+      "mats": [1, 2, 3, 10, 7],
+      "kinds": ["eyebeast"],
+      "count": 1,
+      "scale": [0.9, 1.05],
+      "anchor": "free"
+    },
+    {"gen": "movers", "act": "watchers", "kinds": ["blade", "piston"], "count": 5, "mats": [7, 4]},
+    {"gen": "plates", "act": "watchers", "mats": [5, 4], "count": 1, "hole": [0.3, 0.7], "rim": 7},
+    {"gen": "relief", "act": "shipwreck", "mats": [4, 5, 6], "style": "bands", "depth": [1, 2], "coverage": 0.37, "band": 6},
+    {
+      "gen": "props",
+      "act": "shipwreck",
+      "mats": [9, 12, 12, 11, 5],
+      "kinds": ["shiphull", "icebridge", "shiphull", "crystals"],
+      "count": 6,
+      "scale": [1, 1.2],
+      "kindMats": {"icebridge": [5, 4, 7], "crystals": [7, 1, 6]}
+    },
+    {"gen": "movers", "act": "shipwreck", "kinds": ["blade", "gate"], "count": 4, "mats": [7, 9]},
+    {
+      "gen": "relief",
+      "act": "floor",
+      "mats": [5, 4, 7],
+      "style": "ice",
+      "depth": [1, 3],
+      "coverage": 0.32,
+      "spikeMat": 13,
+      "spikes": 0.35
+    },
+    {
+      "gen": "props",
+      "act": "floor",
+      "mats": [1, 2, 3, 10, 7],
+      "kinds": ["eyebeast", "chandelier", "crystals"],
+      "count": 7,
+      "scale": [0.9, 1.15],
+      "kindMats": {"chandelier": [4, 5, 6, 7], "crystals": [7, 1, 6]}
+    },
+    {
+      "gen": "pillars",
+      "act": "floor",
+      "mats": [4, 5, 7],
+      "count": 6,
+      "radius": [1, 2],
+      "length": [5, 12],
+      "anchor": "any",
+      "shape": "stalagmite"
+    },
+    {"gen": "plates", "act": "floor", "mats": [5, 4], "count": 2, "hole": [0.2, 0.6], "rim": 7},
+    {"gen": "movers", "act": "floor", "kinds": ["blade"], "count": 3, "mats": [7, 4]},
+    {"gen": "fx", "act": "floor", "kinds": ["drip", "glow"], "count": 6, "color": "#e8f8ff"},
+    {
+      "gen": "wallart",
+      "act": "watchers",
+      "mats": [5, 7],
+      "clean": {"passes": 1, "minRegion": 3},
+      "classes": [
+        {"name": "ice shelf", "when": {"s": [0, 0.22], "v": [0.9, 1]}, "depth": [1, 2], "mat": 5},
+        {"name": "crystal vein", "when": {"h": [160, 185], "s": [0.4, 1], "v": [0.8, 1]}, "depth": [1, 1], "mat": 7}
+      ]
+    },
+    {
+      "gen": "wallart",
+      "act": "floor",
+      "mats": [5, 7],
+      "clean": {"passes": 1, "minRegion": 3},
+      "classes": [
+        {"name": "ice shelf", "when": {"s": [0, 0.22], "v": [0.9, 1]}, "depth": [1, 2], "mat": 5},
+        {"name": "crystal vein", "when": {"h": [160, 185], "s": [0.4, 1], "v": [0.8, 1]}, "depth": [1, 1], "mat": 7}
+      ]
+    },
+    {
+      "gen": "veil",
+      "act": "throat",
+      "style": "snow",
+      "color": "#eef8ff",
+      "density": 0.55,
+      "count": 1,
+      "thickness": [10, 14],
+      "drift": [0.7, 0.3]
+    },
+    {
+      "gen": "veil",
+      "act": "shipwreck",
+      "style": "mist",
+      "color": "#d6f0ff",
+      "density": 0.6,
+      "count": 1,
+      "thickness": [8, 12],
+      "drift": [0.6, -0.2]
+    },
+    {"gen": "dressing", "act": "throat", "models": ["icicles"], "count": 10},
+    {"gen": "dressing", "act": "watchers", "models": ["icicles", "nest"], "count": 6},
+    {"gen": "dressing", "act": "shipwreck", "models": ["icicles", "lantern_hang"], "count": 6},
+    {"gen": "dressing", "act": "floor", "models": ["icicles"], "count": 6},
+    {
+      "gen": "movers",
+      "act": "watchers",
+      "timed": true,
+      "kinds": ["shutter"],
+      "count": 1,
+      "mats": [7, 4],
+      "style": "icegate"
+    },
+    {
+      "gen": "wind",
+      "act": "floor",
+      "count": 1,
+      "strength": [3, 3.6],
+      "thickness": [18, 24],
+      "style": "blizzard",
+      "color": "#eef8ff"
+    },
+    {
+      "gen": "wind",
+      "act": "shipwreck",
+      "count": 1,
+      "strength": [2.8, 3.4],
+      "thickness": [16, 22],
+      "style": "blizzard",
+      "color": "#eef8ff"
+    }
+  ],
+  "scene": {
+    "pool": {"at": [0.5, 0.5]},
+    "maxHeight": 3,
+    "clean": {"passes": 2, "minRegion": 3},
+    "classes": [
+      {
+        "name": "crystal",
+        "color": "#3ff0ff",
+        "when": {"h": [168, 198], "s": [0.5, 1], "v": [0.72, 1]},
+        "where": {"pool": [6, 99]},
+        "minRegion": 2,
+        "height": 1,
+        "as": "ice",
+        "mat": 7,
+        "feature": {"models": ["ice_cluster", "ice_crystal"], "colors": {"crystal": "paint"}, "max": 6},
+        "scatter": [
+          {"what": "model", "model": "ice_crystal", "count": 6, "spacing": 2, "walkGap": 0},
+          {"what": "glow", "perRegion": 1, "color": "#3ff0ff", "glowSize": 2.5}
+        ]
+      },
+      {
+        "name": "snowdrift",
+        "color": "#f4fbff",
+        "when": {"s": [0, 0.42], "v": [0.8, 1]},
+        "height": {"base": 2, "step": 1, "every": 2, "max": 3},
+        "edge": "bevel",
+        "mat": 1,
+        "scatter": [
+          {"what": "model", "model": "frozen_pine", "count": 5, "spacing": 3, "maxStep": 1},
+          {"what": "model", "model": "snow_pile", "count": 4, "spacing": 3, "maxStep": 1}
+        ]
+      },
+      {
+        "name": "ice",
+        "color": "#2f7fd8",
+        "height": 0,
+        "as": "ice",
+        "walk": true,
+        "walkHeight": 0,
+        "scatter": [
+          {"what": "glow", "count": 3, "spacing": 6, "color": "#3ff0ff", "glowSize": 2.5},
+          {
+            "what": "model",
+            "model": "watcher_totem",
+            "count": 2,
+            "spacing": 10,
+            "rot": "face-pool",
+            "where": {"wall": [1, 3]}
+          },
+          {"what": "model", "model": "cairn", "count": 3, "spacing": 6},
+          {"what": "model", "model": "snow_pile", "count": 4, "spacing": 4}
+        ]
+      }
+    ]
+  }
+}

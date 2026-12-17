@@ -1,0 +1,12 @@
+{ "ink": {"rise":0.05}, "rules": [
+  {"name":"water","draw":{"ring":[0,3.46]},"make":{"kind":"bank","h":-0.2,"bevel":0.5}},
+  {"name":"inner lip","draw":{"ring":[3.5,3.95]},"make":{"kind":"slab","h":0.2,"bevel":0.1}},
+  {"name":"silver ring","draw":{"ring":[4,5.02]},"make":{"kind":"slab","h":0.32,"bevel":0.16}},
+  {"name":"pedestals","draw":[{"at":[14,7.9],"ring":[0,0.76]},{"at":[18.24,9.71],"ring":[0,0.76]},{"at":[20.04,13.95],"ring":[0,0.76]},{"at":[18.24,18.18],"ring":[0,0.76]},{"at":[14,20.1],"ring":[0,0.76]},{"at":[9.73,18.18],"ring":[0,0.76]},{"at":[9.73,9.71],"ring":[0,0.76]}],"make":{"kind":"slab","h":0.4,"bevel":0.08}},
+  {"name":"stone path","find":"ink","draw":{"box":[0,12.3,9.1,15.7]},"color":{"h":[330,40],"s":[0,0.3],"v":[0.45,1]},"min":0.05,"make":{"kind":"slab","h":0.16,"bevel":0.09}},
+  {"name":"glass","find":"ink","color":{"h":[175,325],"s":[0.35,1],"v":[0.34,1]},"where":{"u":[0.76,1]},"min":0.04,"make":{"kind":"slab","h":0.14,"bevel":0.07,"crown":0.03}},
+  {"name":"blue marble","find":"color","color":{"h":[205,235],"s":[0.5,1],"v":[0.17,1]},"where":{"pool":[5.05,10.2]},"close":0.1,"open":0.1,"min":0.2,"even":3.5,"make":{"kind":"slab","h":0.12,"bevel":0.05}},
+  {"name":"black marble","find":"color","color":{"v":[0,0.03]},"where":{"pool":[5.05,10.2]},"close":0.08,"open":0.16,"min":0.3,"even":3.5,"make":{"kind":"slab","h":0.12,"bevel":0.05}},
+  {"name":"dark marble","find":"ink","ink":{"rise":0.02},"where":{"pool":[5.05,10.2]},"min":0.12,"make":{"kind":"slab","h":0.12,"bevel":0.05}},
+  {"name":"broken stones","find":"ink","color":{"h":[205,240],"s":[0.2,0.62],"v":[0.12,0.4]},"not":{"pool":[0,10.2]},"min":0.05,"make":{"kind":"slab","h":0.16,"bevel":0.08,"vary":0.05,"tilt":0.03}},
+  {"name":"tiles","draw":{"grid":[1.75,0.08]},"min":0.1,"make":{"kind":"slab","h":0.08,"bevel":0.05}} ] }

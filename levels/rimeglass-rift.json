@@ -1,0 +1,293 @@
+{
+  "id": "rimeglass-rift",
+  "name": "Rimeglass Rift",
+  "blurb": "A glacier rift under the aurora. The ice turns your hands around, and the only way down is through the rings in the glass.",
+  "difficulty": 10,
+  "size": [40, 920, 40],
+  "palette": [
+    "#b8afea",
+    "#2359c6",
+    "#081235",
+    "#7f97dc",
+    "#a1a7ea",
+    "#0f1c49",
+    "#30a7ea",
+    "#afaae7",
+    "#453132",
+    "#513f7f",
+    "#a39ad3",
+    "#2d2023",
+    "#a8b0ea",
+    "#1c1238"
+  ],
+  "materials": [{}, {}, {}, {}, {}, {}, {"emissive": 1}, {}, {}, {}, {}, {}, {"emissive": 0.45, "hazard": true, "alt": 5}, {"emissive": 0.15}],
+  "floorMat": 8,
+  "floor": {"mats": [8, 5, 4], "props": ["crystals"], "propMats": {"crystals": [7, 1, 6]}, "glow": "#3ff0ff"},
+  "theme": {
+    "sky": "#070318",
+    "fog": "#160a30",
+    "fogNear": 22,
+    "fogFar": 120,
+    "ambient": "#7464c8",
+    "sun": "#8affc8",
+    "wallTint": "#9a8ad0",
+    "waterColor": "#a88cff",
+    "texScale": 10,
+    "textures": {
+      "wall": "assets/levels/frost-watchers/wall.jpg",
+      "blocks": "assets/levels/frost-watchers/blocks.jpg",
+      "floor": "assets/levels/frost-watchers/floor.jpg"
+    },
+    "wallAnim": {"mode": "shimmer", "speed": [0.25, 0.12], "strength": 0.5},
+    "music": "assets/levels/frost-watchers/music.mp3"
+  },
+  "acts": [
+    {"id": "throat", "name": "Rime Throat", "y": [0.74, 0.93]},
+    {"id": "watchers", "name": "Hall of Reflections", "y": [0.5, 0.74]},
+    {"id": "shipwreck", "name": "Mirrored Wreck", "y": [0.27, 0.5]},
+    {"id": "floor", "name": "Aurora Floor", "y": [0.04, 0.27]}
+  ],
+  "core": 1.35,
+  "mirrors": {"count": 2, "length": [160, 200], "y": [0.04, 0.95]},
+  "warps": {"count": 3, "mat": 14, "y": [0.1, 0.92]},
+  "layers": [
+    {
+      "gen": "relief",
+      "act": "throat",
+      "mats": [5, 4, 7],
+      "style": "ice",
+      "depth": [1, 3],
+      "coverage": 0.37,
+      "spikeMat": 13,
+      "spikes": 0.35
+    },
+    {
+      "gen": "props",
+      "act": "throat",
+      "mats": [4, 5, 6, 7],
+      "kinds": ["chandelier", "icebridge"],
+      "count": 6,
+      "scale": [1, 1.2],
+      "kindMats": {"icebridge": [5, 4, 7]}
+    },
+    {
+      "gen": "pillars",
+      "act": "throat",
+      "mats": [4, 5, 7],
+      "count": 8,
+      "radius": [1, 2],
+      "length": [6, 16],
+      "anchor": "wall",
+      "shape": "stalactite"
+    },
+    {"gen": "movers", "act": "throat", "kinds": ["pendulum", "gear", "piston", "blade"], "count": 11, "mats": [7, 4]},
+    {
+      "gen": "relief",
+      "act": "watchers",
+      "mats": [5, 4, 7],
+      "style": "ice",
+      "depth": [1, 2],
+      "coverage": 0.27,
+      "spikeMat": 13,
+      "spikes": 0.35
+    },
+    {
+      "gen": "props",
+      "act": "watchers",
+      "mats": [1, 2, 3, 10, 7],
+      "kinds": ["eyebeast"],
+      "count": 4,
+      "scale": [1, 1.25],
+      "anchor": "wall"
+    },
+    {
+      "gen": "props",
+      "act": "watchers",
+      "mats": [1, 2, 3, 10, 7],
+      "kinds": ["eyebeast"],
+      "count": 1,
+      "scale": [0.9, 1.05],
+      "anchor": "free"
+    },
+    {"gen": "movers", "act": "watchers", "kinds": ["pendulum", "gear", "piston", "blade"], "count": 14, "mats": [7, 4]},
+    {"gen": "relief", "act": "shipwreck", "mats": [4, 5, 6], "style": "bands", "depth": [1, 2], "coverage": 0.37, "band": 6},
+    {
+      "gen": "props",
+      "act": "shipwreck",
+      "mats": [9, 12, 12, 11, 5],
+      "kinds": ["shiphull", "icebridge", "shiphull", "crystals"],
+      "count": 6,
+      "scale": [1, 1.2],
+      "kindMats": {"icebridge": [5, 4, 7], "crystals": [7, 1, 6]}
+    },
+    {"gen": "movers", "act": "shipwreck", "kinds": ["pendulum", "gear", "piston", "blade"], "count": 13, "mats": [7, 9]},
+    {
+      "gen": "relief",
+      "act": "floor",
+      "mats": [5, 4, 7],
+      "style": "ice",
+      "depth": [1, 3],
+      "coverage": 0.32,
+      "spikeMat": 13,
+      "spikes": 0.35
+    },
+    {
+      "gen": "props",
+      "act": "floor",
+      "mats": [1, 2, 3, 10, 7],
+      "kinds": ["eyebeast", "chandelier", "crystals"],
+      "count": 7,
+      "scale": [0.9, 1.15],
+      "kindMats": {"chandelier": [4, 5, 6, 7], "crystals": [7, 1, 6]}
+    },
+    {
+      "gen": "pillars",
+      "act": "floor",
+      "mats": [4, 5, 7],
+      "count": 6,
+      "radius": [1, 2],
+      "length": [5, 12],
+      "anchor": "any",
+      "shape": "stalagmite"
+    },
+    {"gen": "movers", "act": "floor", "kinds": ["pendulum", "gear", "piston", "blade"], "count": 12, "mats": [7, 4]},
+    {"gen": "fx", "act": "floor", "kinds": ["drip", "glow"], "count": 6, "color": "#e8f8ff"},
+    {
+      "gen": "wallart",
+      "act": "watchers",
+      "mats": [5, 7],
+      "clean": {"passes": 1, "minRegion": 3},
+      "classes": [
+        {"name": "ice shelf", "when": {"s": [0, 0.22], "v": [0.9, 1]}, "depth": [1, 2], "mat": 5},
+        {"name": "crystal vein", "when": {"h": [160, 185], "s": [0.4, 1], "v": [0.8, 1]}, "depth": [1, 1], "mat": 7}
+      ]
+    },
+    {
+      "gen": "wallart",
+      "act": "floor",
+      "mats": [5, 7],
+      "clean": {"passes": 1, "minRegion": 3},
+      "classes": [
+        {"name": "ice shelf", "when": {"s": [0, 0.22], "v": [0.9, 1]}, "depth": [1, 2], "mat": 5},
+        {"name": "crystal vein", "when": {"h": [160, 185], "s": [0.4, 1], "v": [0.8, 1]}, "depth": [1, 1], "mat": 7}
+      ]
+    },
+    {"gen": "dressing", "act": "throat", "models": ["icicles"], "count": 10},
+    {"gen": "dressing", "act": "watchers", "models": ["icicles", "nest"], "count": 6},
+    {"gen": "dressing", "act": "shipwreck", "models": ["icicles", "lantern_hang"], "count": 6},
+    {"gen": "dressing", "act": "floor", "models": ["icicles"], "count": 6},
+    {
+      "gen": "veil",
+      "act": "throat",
+      "style": "snow",
+      "color": "#e8e0ff",
+      "density": 0.55,
+      "count": 1,
+      "thickness": [10, 14],
+      "drift": [0.8, 0.3]
+    },
+    {
+      "gen": "veil",
+      "act": "shipwreck",
+      "style": "mist",
+      "color": "#b8a8f0",
+      "density": 0.5,
+      "count": 1,
+      "thickness": [8, 12],
+      "drift": [0.6, -0.2]
+    },
+    {
+      "gen": "movers",
+      "y": [0.08, 0.9],
+      "timed": true,
+      "kinds": ["shutter", "sweeper"],
+      "count": 4,
+      "mats": [7, 4],
+      "style": "icegate"
+    },
+    {"gen": "fx", "y": [0.05, 0.93], "kinds": ["beam"], "count": 110, "mats": [5, 7], "color": "#c8a8ff"},
+    {
+      "gen": "wind",
+      "y": [0.08, 0.92],
+      "count": 8,
+      "strength": [4.35, 4.48],
+      "thickness": [20, 28],
+      "style": "blizzard",
+      "color": "#e8e0ff",
+      "turn": 130
+    }
+  ],
+  "scene": {
+    "pool": {"at": [0.5, 0.5]},
+    "maxHeight": 3,
+    "clean": {"passes": 2, "minRegion": 6},
+    "classes": [
+      {
+        "name": "crystal",
+        "color": "#3ff0ff",
+        "when": {"h": [168, 198], "s": [0.5, 1], "v": [0.72, 1]},
+        "where": {"pool": [8.6, 99]},
+        "minRegion": 4,
+        "height": 1,
+        "as": "ice",
+        "mat": 7,
+        "feature": {"models": ["ice_cluster", "ice_crystal"], "colors": {"crystal": "paint"}, "max": 6},
+        "scatter": [
+          {"what": "model", "model": "ice_crystal", "count": 12, "spacing": 2.4, "walkGap": 0},
+          {"what": "glow", "perRegion": 1, "color": "#3ff0ff", "glowSize": 2.5}
+        ]
+      },
+      {
+        "name": "snowdrift",
+        "color": "#f4fbff",
+        "when": {"s": [0, 0.42], "v": [0.8, 1]},
+        "height": {"base": 2, "step": 1, "every": 2, "max": 3},
+        "edge": "bevel",
+        "mat": 1,
+        "scatter": [
+          {"what": "model", "model": "frozen_pine", "count": 10, "spacing": 3.6, "maxStep": 1},
+          {"what": "model", "model": "snow_pile", "count": 8, "spacing": 3.6, "maxStep": 1}
+        ]
+      },
+      {
+        "name": "ice",
+        "color": "#2f7fd8",
+        "height": 0,
+        "as": "ice",
+        "walk": true,
+        "walkHeight": 0,
+        "scatter": [
+          {"what": "glow", "count": 6, "spacing": 7.2, "color": "#3ff0ff", "glowSize": 2.5},
+          {
+            "what": "model",
+            "model": "watcher_totem",
+            "count": 4,
+            "spacing": 12,
+            "rot": "face-pool",
+            "where": {"wall": [1.4, 4.3]}
+          },
+          {"what": "model", "model": "cairn", "count": 6, "spacing": 7.2},
+          {"what": "model", "model": "snow_pile", "count": 8, "spacing": 4.8},
+          {
+            "what": "model",
+            "model": "crystal_pedestal",
+            "count": 2,
+            "spacing": 10,
+            "where": {"pool": [9, 14]},
+            "colors": {"crystal": "#b08cff"}
+          }
+        ]
+      }
+    ]
+  },
+  "reliefFrom": "frost-watchers",
+  "remix": {
+    "acts": ["frost-watchers:throat", "frost-watchers:watchers", "frost-watchers:shipwreck", "frost-watchers:floor"],
+    "art": {
+      "wall": "frost-watchers/wall",
+      "blocks": "frost-watchers/blocks",
+      "floor": "frost-watchers/floor",
+      "music": "frost-watchers/music"
+    }
+  }
+}

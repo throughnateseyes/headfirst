@@ -1,0 +1,394 @@
+{
+  "id": "sunken-clockwork-cathedral",
+  "name": "Sunken Clockwork Cathedral",
+  "blurb": "Fall from the bell tower of a drowned cathedral, through its giant clockwork, into...",
+  "difficulty": 5,
+  "size": [28, 360, 28],
+  "palette": ["#c9a24a", "#4fa58c", "#d9d6c4", "#1f5b66", "#7fc7b2", "#b3263f", "#3f7dff", "#2a3a40", "#5d6468", "#a98b5c"],
+  "materials": [{}, {}, {}, {}, {}, {}, {"emissive": 0.9}, {}, {}, {}],
+  "floorMat": 8,
+  "theme": {
+    "sky": "#06141c",
+    "fog": "#06141c",
+    "fogNear": 26,
+    "fogFar": 170,
+    "ambient": "#7fb2b0",
+    "sun": "#ffe2a8",
+    "wallTint": "#ffffff",
+    "waterColor": "#2fd6c8",
+    "texScale": 10,
+    "prompts": {
+      "wall": "Vertical environment mural of a deep shaft's inner wall, seen straight on; it repeats mirrored above and below. No single centred focal object, no horizon or vanishing point, detail evenly spread, edges flow into the next repeat. Wall: Cathedral masonry with gothic arches, tall stained glass windows, bronze gear trains and pipework, barnacles and kelp creeping in. Palette: weathered teal wall #3d6b6a (muted dark teal), glowing sapphire glass #3f7dff (vivid light blue), iron #5d6468 (grey), rope #a98b5c (orange). Match the reference image's pixel-art rendering, not its subject or colours. Chunky 16-bit pixel art, flat orthographic, flat even light, big crisp pixel clusters, limited palette, light dithering, readable at 64x64, fills the frame edge to edge. No text, letters, numbers, logos, characters, people, faces, UI, borders, frames, vignette or watermark. Mix these evenly over the whole surface, never in bands: The top of the tower: hanging chandeliers and lanterns on chains.",
+      "blocks": "Material texture for voxel blocks, seen straight on. HIGH-KEY: mostly white and very light grey with soft grey relief, no strong hue (the game tints it per block), no dark areas. Even all-over pattern, features about 1/14 of the frame, no focal point. Surface: Worn carved stone and hammered metal plate with rivets and fine engraved lines. Match the reference image's pixel-art rendering, not its subject or colours. Chunky 16-bit pixel art, flat orthographic, flat even light, big crisp pixel clusters, limited palette, light dithering, readable at 64x64, fills the frame edge to edge. No text, letters, numbers, logos, characters, people, faces, UI, borders, frames, vignette or watermark. Material cues: bronze gears, brass rings, stone arches, stained glass, pipe organ, kelp. Also keep out: text, letters, numerals, roman numerals, logos, people, religious symbols, crosses.",
+      "floor": "Top-down view straight down at the landing zone at the bottom of a shaft. Composition circles the centre: calm open centre, detail in rings around it, roughly symmetric, corners filled. Floor: A round mosaic clock dial of brass and teal tiles with plain tick marks and no numerals, gear shapes and kelp around the rim, ringed around the pool. Palette: dark slate floor #2a3a40 (muted deep cyan), glowing sapphire glass #3f7dff (vivid light blue), iron #5d6468 (grey), weathered teal wall #3d6b6a (muted dark teal). Match the reference image's pixel-art rendering, not its subject or colours. Chunky 16-bit pixel art, flat orthographic, flat even light, big crisp pixel clusters, limited palette, light dithering, readable at 64x64, fills the frame edge to edge. No text, letters, numbers, logos, characters, people, faces, UI, borders, frames, vignette or watermark. Also keep out: text, letters, numerals, roman numerals, logos, people, religious symbols, crosses.",
+      "music": "Instrumental loop for a falling game level, no vocals, no lyrics. Seamless loop: steady tempo from the first beat, no intro build, no fade-out, no ending; the last bar flows back into the first. 96 BPM. Instruments: pipe organ arpeggio, ticking clockwork percussion, music box bells, deep sub bass, muffled underwater pads. Solemn, mechanical, submerged instrumental loop for falling through a drowned cathedral built around a giant clock. It scores a fall through this place: The inside of a vast cathedral that sank beneath the sea long ago and was built around one enormous clock: verdigris bronze gears, brass rings and stone arches, slowly being taken over by kelp and coral. Mood: solemn, mechanical, submerged, glinting. Retro game soundtrack feel, clean mix, no sound effects, no spoken words; do not imitate any named artist or existing song."
+    },
+    "textures": {
+      "wall": "assets/levels/sunken-clockwork-cathedral/wall.jpg",
+      "blocks": "assets/levels/sunken-clockwork-cathedral/blocks.jpg",
+      "floor": "assets/levels/sunken-clockwork-cathedral/floor.jpg"
+    },
+    "music": "assets/levels/sunken-clockwork-cathedral/music.mp3",
+    "wallAnim": {"mode": "caustics", "speed": [0.25, 0.15], "strength": 0.35, "color": "#7fe0ff"}
+  },
+  "acts": [
+    {"id": "belltower", "name": "Bell Tower", "y": [0.74, 0.93]},
+    {"id": "gears", "name": "Gear Gallery", "y": [0.5, 0.74]},
+    {"id": "nave", "name": "Flooded Nave", "y": [0.27, 0.5]},
+    {"id": "crypt", "name": "Drowned Crypt", "y": [0.04, 0.27]}
+  ],
+  "layers": [
+    {"gen": "relief", "act": "belltower", "mats": [3, 4, 7], "style": "bands", "depth": [1, 2], "coverage": 0.3},
+    {
+      "gen": "props",
+      "act": "belltower",
+      "mats": [1, 3, 9, 7, 10],
+      "kinds": ["chandelier", "lantern", "stairs", "chandelier"],
+      "count": 7,
+      "scale": [1, 1.25]
+    },
+    {"gen": "relief", "act": "gears", "mats": [4, 5, 7], "style": "rock", "depth": [1, 3], "coverage": 0.34},
+    {
+      "gen": "props",
+      "act": "gears",
+      "mats": [1, 2, 9, 7, 10],
+      "kinds": ["pinwheel", "portal", "pinwheel", "checker"],
+      "count": 7,
+      "scale": [1, 1.3]
+    },
+    {"gen": "relief", "act": "nave", "mats": [4, 3, 6], "style": "rock", "depth": [1, 3], "coverage": 0.36},
+    {
+      "gen": "props",
+      "act": "nave",
+      "mats": [3, 4, 9, 7, 10],
+      "kinds": ["icebridge", "anchor", "kelp", "icebridge"],
+      "count": 6,
+      "scale": [1, 1.2]
+    },
+    {
+      "gen": "pillars",
+      "act": "nave",
+      "mats": [3, 4],
+      "count": 5,
+      "radius": [1, 1.8],
+      "length": [6, 16],
+      "anchor": "wall",
+      "shape": "column"
+    },
+    {"gen": "relief", "act": "crypt", "mats": [2, 5, 7], "style": "coral", "depth": [1, 3], "coverage": 0.4},
+    {
+      "gen": "props",
+      "act": "crypt",
+      "mats": [5, 6, 9, 7, 10],
+      "kinds": ["jellyfish", "clam", "coraltree", "kelp"],
+      "count": 6,
+      "scale": [1, 1.2]
+    },
+    {"gen": "debris", "y": [0.05, 0.93], "mats": [3, 7], "density": 0.0009, "cluster": [1, 3]},
+    {"gen": "movers", "act": "belltower", "kinds": ["pendulum"], "count": 3, "mats": [1, 9]},
+    {"gen": "movers", "act": "gears", "kinds": ["gear", "gear", "blade"], "style": "gear", "count": 6, "mats": [1, 9]},
+    {"gen": "movers", "act": "nave", "kinds": ["pendulum", "piston"], "count": 4, "mats": [9, 3]},
+    {"gen": "fx", "act": "nave", "kinds": ["beam"], "count": 4, "mats": [9, 7], "color": "#7fc7ff"},
+    {"gen": "props", "act": "nave", "kinds": ["portcullis", "spiralstair"], "count": 3, "mats": [9, 3, 1]},
+    {"gen": "movers", "act": "crypt", "kinds": ["gear", "bob"], "count": 4, "mats": [1, 4]},
+    {"gen": "fx", "act": "crypt", "kinds": ["beam", "glow"], "count": 4, "mats": [9, 7], "color": "#7fc7ff"},
+    {"gen": "plates", "act": "crypt", "mats": [3, 4], "count": 1, "hole": [0.3, 0.7], "rim": 7},
+    {
+      "gen": "wallart",
+      "act": "nave",
+      "mats": [1, 10],
+      "clean": {"passes": 0, "minRegion": 2},
+      "classes": [
+        {"name": "copper pipes", "where": [{"v": [0.37, 0.405]}, {"v": [0.56, 0.59]}], "depth": [1, 1], "mat": 10},
+        {"name": "stone ledge", "where": {"v": [0.625, 0.66]}, "depth": [1, 1], "mat": 9}
+      ]
+    },
+    {
+      "gen": "wallart",
+      "act": "crypt",
+      "mats": [1, 10],
+      "clean": {"passes": 0, "minRegion": 2},
+      "classes": [
+        {"name": "copper pipes", "where": [{"v": [0.37, 0.405]}, {"v": [0.56, 0.59]}], "depth": [1, 1], "mat": 10},
+        {"name": "stone ledge", "where": {"v": [0.625, 0.66]}, "depth": [1, 2], "mat": 9}
+      ]
+    },
+    {
+      "gen": "veil",
+      "act": "crypt",
+      "style": "ink",
+      "color": "#12343c",
+      "density": 0.45,
+      "count": 1,
+      "thickness": [8, 12],
+      "drift": [0.25, 0.1]
+    },
+    {
+      "gen": "veil",
+      "act": "gears",
+      "style": "mist",
+      "color": "#4f8a90",
+      "density": 0.4,
+      "count": 1,
+      "thickness": [8, 12],
+      "drift": [-0.2, 0.25]
+    },
+    {"gen": "dressing", "act": "belltower", "models": ["valve", "lantern_hang"], "count": 6},
+    {"gen": "dressing", "act": "gears", "models": ["valve"], "count": 6},
+    {"gen": "dressing", "act": "nave", "models": ["valve", "vines", "barnacles"], "count": 6},
+    {"gen": "dressing", "act": "crypt", "models": ["barnacles", "vines"], "count": 5},
+    {"gen": "movers", "act": "gears", "timed": true, "kinds": ["shutter"], "count": 1, "mats": [7, 9], "style": "blastdoor"},
+    {"gen": "movers", "act": "crypt", "timed": true, "kinds": ["sweeper"], "count": 1, "mats": [7, 9], "style": "pendulum"},
+    {
+      "gen": "wind",
+      "y": [0.1, 0.92],
+      "count": 1,
+      "strength": [2.8, 3.4],
+      "thickness": [16, 22],
+      "style": "current",
+      "color": "#7fe0ff"
+    },
+    {
+      "gen": "wind",
+      "act": "crypt",
+      "count": 1,
+      "strength": [2.8, 3.4],
+      "thickness": [16, 22],
+      "style": "current",
+      "color": "#c8e8ff"
+    }
+  ],
+  "bible": {
+    "bibleVersion": 1,
+    "id": "sunken-clockwork-cathedral",
+    "name": "Sunken Clockwork Cathedral",
+    "logline": "Fall from the bell tower of a drowned cathedral, through its giant clockwork, into the flooded crypt.",
+    "difficulty": 2,
+    "setting": "The inside of a vast cathedral that sank beneath the sea long ago and was built around one enormous clock: verdigris bronze gears, brass rings and stone arches, slowly being taken over by kelp and coral.",
+    "lighting": {
+      "time": "deep underwater twilight",
+      "description": "dim teal water light from above, warm brass glints, stained glass glowing ruby and sapphire from inside the walls",
+      "sky": "#06141c",
+      "fog": "#06141c",
+      "ambient": "#7fb2b0",
+      "sun": "#ffe2a8",
+      "fogNear": 26,
+      "fogFar": 170
+    },
+    "palette": [
+      {"name": "aged brass", "hex": "#c9a24a", "role": "blocks-tint"},
+      {"name": "verdigris green", "hex": "#4fa58c", "role": "blocks-tint"},
+      {"name": "pale marble", "hex": "#d9d6c4", "role": "blocks-tint"},
+      {"name": "deep teal stone", "hex": "#1f5b66", "role": "blocks-tint"},
+      {"name": "oxidised copper", "hex": "#7fc7b2", "role": "blocks-tint"},
+      {"name": "stained glass ruby", "hex": "#b3263f", "role": "blocks-tint"},
+      {"name": "glowing sapphire glass", "hex": "#3f7dff", "role": "emissive", "glow": 0.9},
+      {"name": "dark slate floor", "hex": "#2a3a40", "role": "floor"},
+      {"name": "iron", "hex": "#5d6468", "role": "accent"},
+      {"name": "rope", "hex": "#a98b5c", "role": "accent"},
+      {"name": "pool water", "hex": "#2fd6c8", "role": "water"},
+      {"name": "weathered teal wall", "hex": "#3d6b6a", "role": "wall"},
+      {"name": "sky", "hex": "#06141c", "role": "sky"}
+    ],
+    "materials": {
+      "blocks": "worn carved stone and hammered metal plate with rivets and fine engraved lines",
+      "wall": "cathedral masonry with gothic arches, tall stained glass windows, bronze gear trains and pipework, barnacles and kelp creeping in",
+      "floor": "a round mosaic clock dial of brass and teal tiles with plain tick marks, cracked flagstones and silt around it",
+      "vocabulary": ["bronze gears", "brass rings", "stone arches", "stained glass", "pipe organ", "kelp", "barnacles", "silt"]
+    },
+    "acts": [
+      {
+        "id": "belltower",
+        "name": "Bell Tower",
+        "y": [0.74, 0.93],
+        "see": "The top of the tower: hanging chandeliers and lanterns on chains, broken stair fragments spiralling down past banded masonry",
+        "setPieces": [
+          {
+            "name": "chandeliers, lanterns and stair fragments",
+            "gen": "props",
+            "mats": ["aged brass", "pale marble", "iron", "glowing sapphire glass", "rope"],
+            "params": {"kinds": ["chandelier", "lantern", "stairs", "chandelier"], "count": 7, "scale": [1, 1.25]}
+          }
+        ],
+        "relief": {
+          "style": "bands",
+          "mats": ["pale marble", "deep teal stone", "glowing sapphire glass"],
+          "look": "courses of carved masonry with glowing window slots",
+          "params": {"depth": [1, 2], "coverage": 0.3}
+        },
+        "density": "medium"
+      },
+      {
+        "id": "gears",
+        "name": "Gear Gallery",
+        "y": [0.5, 0.74],
+        "see": "The clock's works: giant toothed wheels, brass ring frames you fall through, counterweight blocks",
+        "setPieces": [
+          {
+            "name": "gear wheels, ring frames and counterweights",
+            "gen": "props",
+            "mats": ["aged brass", "verdigris green", "iron", "glowing sapphire glass", "rope"],
+            "params": {"kinds": ["pinwheel", "portal", "pinwheel", "checker"], "count": 7, "scale": [1, 1.3]}
+          }
+        ],
+        "relief": {
+          "style": "rock",
+          "mats": ["deep teal stone", "oxidised copper", "glowing sapphire glass"],
+          "look": "buttresses and housings of stone and green copper",
+          "params": {"depth": [1, 3], "coverage": 0.34}
+        },
+        "density": "medium"
+      },
+      {
+        "id": "nave",
+        "name": "Flooded Nave",
+        "y": [0.27, 0.5],
+        "see": "Stone arches bridging the shaft, a ship's anchor on its chain caught in the columns, the first kelp",
+        "setPieces": [
+          {
+            "name": "bridging arches, anchors and kelp",
+            "gen": "props",
+            "mats": ["pale marble", "deep teal stone", "iron", "glowing sapphire glass", "rope"],
+            "params": {"kinds": ["icebridge", "anchor", "kelp", "icebridge"], "count": 6, "scale": [1, 1.2]}
+          },
+          {
+            "name": "cathedral columns",
+            "gen": "pillars",
+            "mats": ["pale marble", "deep teal stone"],
+            "params": {"count": 5, "radius": [1, 1.8], "length": [6, 16], "anchor": "wall", "shape": "column"}
+          }
+        ],
+        "relief": {
+          "style": "rock",
+          "mats": ["deep teal stone", "pale marble", "stained glass ruby"],
+          "look": "broken vaulting and side chapels with ruby glass",
+          "params": {"depth": [1, 3], "coverage": 0.36}
+        },
+        "density": "medium"
+      },
+      {
+        "id": "crypt",
+        "name": "Drowned Crypt",
+        "y": [0.04, 0.27],
+        "see": "The sea has won: jellyfish drifting between coral trees, giant clams with pearls, kelp columns rising from the silt",
+        "setPieces": [
+          {
+            "name": "jellyfish, clams, coral and kelp",
+            "gen": "props",
+            "mats": ["oxidised copper", "stained glass ruby", "iron", "glowing sapphire glass", "rope"],
+            "params": {"kinds": ["jellyfish", "clam", "coraltree", "kelp"], "count": 6, "scale": [1, 1.2]}
+          }
+        ],
+        "relief": {
+          "style": "coral",
+          "mats": ["verdigris green", "oxidised copper", "glowing sapphire glass"],
+          "look": "coral and barnacle growth swallowing the stonework",
+          "params": {"depth": [1, 3], "coverage": 0.4}
+        },
+        "density": "medium"
+      }
+    ],
+    "overlays": [
+      {
+        "name": "drifting silt and air bubbles",
+        "gen": "debris",
+        "mats": ["pale marble", "glowing sapphire glass"],
+        "y": [0.05, 0.93],
+        "params": {"density": 0.0009, "cluster": [1, 3]}
+      }
+    ],
+    "motifs": [
+      "toothed gear wheels",
+      "concentric brass rings",
+      "pointed gothic arches",
+      "stained glass diamonds",
+      "kelp ribbons"
+    ],
+    "mood": ["solemn", "mechanical", "submerged", "glinting"],
+    "floorArt": "a round mosaic clock dial of brass and teal tiles with plain tick marks and no numerals, gear shapes and kelp around the rim, ringed around the pool",
+    "music": {
+      "bpm": 96,
+      "instrumentation": [
+        "pipe organ arpeggio",
+        "ticking clockwork percussion",
+        "music box bells",
+        "deep sub bass",
+        "muffled underwater pads"
+      ],
+      "direction": "solemn, mechanical, submerged instrumental loop for falling through a drowned cathedral built around a giant clock",
+      "durationSec": 30
+    },
+    "forbidden": ["text", "letters", "numerals", "roman numerals", "logos", "people", "religious symbols", "crosses"],
+    "geometry": {"size": [28, 360, 28], "clear": 3.2, "texScale": 10, "wallTint": "#ffffff"}
+  },
+  "floor": {
+    "mats": [8, 4, 1],
+    "props": ["spiralstair", "portcullis"],
+    "propMats": {"spiralstair": [3, 9, 1], "portcullis": [9, 3]},
+    "glow": "#3f7dff"
+  },
+  "scene": {
+    "pool": {"at": [0.5, 0.5]},
+    "exit": {"wall": "-x", "at": 0.32},
+    "maxHeight": 3,
+    "bottomRelief": false,
+    "clean": {"passes": 1, "minRegion": 2},
+    "classes": [
+      {
+        "name": "basin",
+        "color": "#30c8e0",
+        "when": {"h": [160, 215], "s": [0.3, 1]},
+        "where": {"pool": [0, 6.4]},
+        "force": {"pool": [0, 5.8]},
+        "height": 0,
+        "as": "water",
+        "walk": true,
+        "walkHeight": 0
+      },
+      {
+        "name": "brass ring",
+        "color": "#e0b040",
+        "force": {"pool": [6.2, 7.7]},
+        "when": {"h": [25, 60], "s": [0.36, 1], "v": [0.35, 1]},
+        "where": {"pool": [5.6, 8.6]},
+        "height": 3,
+        "edge": "bevel",
+        "walk": true,
+        "walkHeight": 3,
+        "mat": 1
+      },
+      {
+        "name": "pedestal",
+        "color": "#b08020",
+        "when": [{"h": [25, 60], "s": [0.36, 1], "v": [0.35, 1]}, {"h": [160, 215], "s": [0.3, 1]}],
+        "where": {"pool": [8.6, 99]},
+        "minRegion": 2,
+        "height": 2,
+        "mat": 1,
+        "feature": {"models": ["crystal_pedestal", "brazier", "candelabra"], "face": "walk", "max": 8}
+      },
+      {
+        "name": "flagstone",
+        "color": "#8a8478",
+        "height": 1,
+        "walk": true,
+        "walkHeight": 1,
+        "mat": 9,
+        "scatter": [
+          {"what": "sink", "density": 0.06, "spacing": 2, "where": {"pool": [9, 99]}},
+          {"what": "model", "model": "pew", "count": 6, "spacing": 3.5, "rot": "face-pool", "where": {"pool": [9, 13]}},
+          {"what": "model", "models": ["broken_column", "statue"], "count": 4, "spacing": 6, "where": {"wall": [0, 2]}},
+          {
+            "what": "model",
+            "model": "gear_ornament",
+            "count": 2,
+            "spacing": 8,
+            "rot": "face-pool",
+            "where": {"wall": [0, 1]}
+          },
+          {"what": "model", "model": "bell", "count": 1, "where": {"wall": [1, 4]}}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "id": "storm-front",
+  "name": "Storm Front",
+  "blurb": "The balloon festival at dusk, as a thunderstorm rolls in over the fields.",
+  "difficulty": 6,
+  "size": [28, 360, 28],
+  "palette": [
+    "#962c35",
+    "#967c28",
+    "#244fae",
+    "#23764b",
+    "#623dae",
+    "#965828",
+    "#9691ae",
+    "#7a80a5",
+    "#52331d",
+    "#416d32",
+    "#513323",
+    "#525266",
+    "#1c5228",
+    "#89733d",
+    "#222130"
+  ],
+  "materials": [{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}],
+  "floorMat": 10,
+  "floor": {"mats": [10, 4, 13], "rim": "basin", "props": ["windmill"], "propCount": 2, "propMats": {"windmill": [7, 8, 1, 9]}},
+  "theme": {
+    "sky": "#24213a",
+    "fog": "#2c2942",
+    "fogNear": 24,
+    "fogFar": 140,
+    "ambient": "#6a6688",
+    "sun": "#b8a0e0",
+    "wallTint": "#6a6488",
+    "waterColor": "#2a4a6a",
+    "texScale": 10,
+    "textures": {
+      "wall": "assets/levels/balloon-sky/wall.jpg",
+      "blocks": "assets/levels/balloon-sky/blocks.jpg",
+      "floor": "assets/levels/storm-front/floor.jpg"
+    },
+    "wallAnim": {"mode": "scroll", "speed": [1.3, 0.25], "strength": 0.6},
+    "music": "assets/levels/storm-front/music.mp3",
+    "prompts": {
+      "music": "Dark cinematic instrumental game loop, 100 bpm, D minor, no vocals. A thunderstorm rolling in over empty fields at dusk. Low sustained drone, distant deep war-drum hits like thunder answering each other, slowly rising airy wind pads, sparse plucked strings in a minor key, a faint uneasy high string tremolo. Foreboding tension that keeps building and never resolves. Steady pulse from the first second, no intro, no fade in, no fade out, no ending, consistent energy throughout so it loops seamlessly.",
+      "floor": "Top-down view straight down at the landing zone at the bottom of a shaft. Composition circles the centre: calm open centre, detail in rings around it, corners filled. Floor: storm-battered farmland at dusk seen from directly above. A round dark pond in the exact centre, ringed by reeds and a few bushes. A swollen river curving across the right side. Flooded mud fields with long grey puddles. Flattened wheat fields in pale gold. Dirt tracks crossing the land, one track running straight from the pond to the left edge. Four small farm buildings seen from above with red and brown roofs and warm lit yellow windows, well apart from each other. Round dark-green tree clumps and a few fallen trees. Scattered hay bales. Palette: storm violet-grey #3a3556, muted teal water #2f5d73, mud brown #5a4636, pale gold wheat #b89a4a, dark green #2f5a3a, warm lamp yellow #ffc860. Chunky 16-bit pixel art, flat orthographic, flat even light, big crisp pixel clusters, limited palette, light dithering, readable at 64x64, fills the frame edge to edge. No text, letters, numbers, logos, characters, people, faces, UI, borders, frames, vignette or watermark."
+    }
+  },
+  "acts": [
+    {"id": "cirrus", "name": "Anvil Clouds", "y": [0.76, 0.93]},
+    {"id": "festival", "name": "Scattered Festival", "y": [0.52, 0.76]},
+    {"id": "isles", "name": "Squall Line", "y": [0.28, 0.52]},
+    {"id": "fields", "name": "Fields at Dusk", "y": [0.04, 0.28]}
+  ],
+  "layers": [
+    {"gen": "relief", "act": "cirrus", "mats": [7, 8], "style": "cloud", "depth": [1, 3], "coverage": 0.35},
+    {
+      "gen": "props",
+      "act": "cirrus",
+      "mats": [1, 7, 9, 3],
+      "kinds": ["kite", "birds", "kite"],
+      "count": 8,
+      "scale": [0.95, 1.15],
+      "kindMats": {"birds": [7, 15, 6]}
+    },
+    {"gen": "blobs", "act": "cirrus", "mats": [7, 8], "count": 3, "radius": [3, 5], "squash": 0.45, "style": "cloud"},
+    {
+      "gen": "movers",
+      "act": "cirrus",
+      "kinds": ["cloud"],
+      "count": 4,
+      "mats": [3, 7],
+      "style": "biplane",
+      "model": "biplane"
+    },
+    {"gen": "relief", "act": "festival", "mats": [7, 8], "style": "cloud", "depth": [1, 2], "coverage": 0.25},
+    {
+      "gen": "props",
+      "act": "festival",
+      "mats": [1, 2, 9, 9, 6, 3, 4, 5],
+      "kinds": ["balloon"],
+      "count": 8,
+      "scale": [0.85, 1.15]
+    },
+    {"gen": "props", "act": "festival", "mats": [3, 7, 15, 1], "kinds": ["biplane"], "count": 3, "scale": [1, 1.2]},
+    {
+      "gen": "movers",
+      "act": "festival",
+      "kinds": ["bob"],
+      "style": "balloon",
+      "count": 5,
+      "mats": [1, 9],
+      "model": "balloon_small"
+    },
+    {"gen": "relief", "act": "isles", "mats": [7, 8], "style": "cloud", "depth": [1, 3], "coverage": 0.3},
+    {"gen": "props", "act": "isles", "mats": [4, 11, 12, 9, 13], "kinds": ["island"], "count": 6, "scale": [0.9, 1.2]},
+    {"gen": "props", "act": "isles", "mats": [7, 15, 6], "kinds": ["birds"], "count": 3},
+    {
+      "gen": "movers",
+      "act": "isles",
+      "kinds": ["cloud", "floe"],
+      "count": 4,
+      "mats": [1, 2],
+      "style": "kite",
+      "model": "kite"
+    },
+    {
+      "gen": "relief",
+      "act": "fields",
+      "mats": [4, 14, 10, 11, 13],
+      "style": "bands",
+      "depth": [1, 2],
+      "coverage": 0.5,
+      "band": 5
+    },
+    {
+      "gen": "props",
+      "act": "fields",
+      "mats": [7, 8, 1, 9],
+      "kinds": ["windmill", "balloon", "windmill"],
+      "count": 6,
+      "scale": [0.9, 1.1],
+      "anchor": "wall",
+      "kindMats": {"balloon": [5, 2, 9, 9, 6]}
+    },
+    {"gen": "movers", "act": "fields", "kinds": ["sails"], "style": "windmill", "count": 3, "mats": [7, 9]},
+    {"gen": "dressing", "act": "fields", "models": ["vines", "nest", "sign_arrow"], "count": 8},
+    {"gen": "dressing", "act": "isles", "models": ["vines", "nest"], "count": 6},
+    {"gen": "dressing", "act": "festival", "models": ["nest", "sign_arrow"], "count": 4},
+    {
+      "gen": "veil",
+      "act": "cirrus",
+      "style": "cloud",
+      "color": "#3a3650",
+      "density": 0.8,
+      "count": 1,
+      "thickness": [10, 14],
+      "drift": [1, 0.2]
+    },
+    {
+      "gen": "veil",
+      "act": "festival",
+      "style": "cloud",
+      "color": "#403c58",
+      "density": 0.7,
+      "count": 1,
+      "thickness": [10, 14],
+      "drift": [0.9, -0.3]
+    },
+    {
+      "gen": "veil",
+      "act": "isles",
+      "style": "cloud",
+      "color": "#45405c",
+      "density": 0.7,
+      "count": 1,
+      "thickness": [10, 14],
+      "drift": [0.8, 0.3]
+    },
+    {
+      "gen": "veil",
+      "act": "fields",
+      "style": "mist",
+      "color": "#5a6478",
+      "density": 0.5,
+      "count": 1,
+      "thickness": [8, 12],
+      "drift": [0.6, 0.4]
+    },
+    {
+      "gen": "movers",
+      "act": "festival",
+      "timed": true,
+      "kinds": ["sweeper"],
+      "count": 1,
+      "mats": [1, 9],
+      "style": "biplane",
+      "model": "biplane"
+    },
+    {
+      "gen": "wind",
+      "y": [0.1, 0.92],
+      "count": 5,
+      "strength": [3.2, 3.9],
+      "thickness": [20, 30],
+      "style": "gust",
+      "color": "#9fb4c8",
+      "turn": 150
+    }
+  ],
+  "scene": {
+    "pool": {"at": [0.5, 0.5]},
+    "exit": {"wall": "-x", "at": 0.49},
+    "maxHeight": 3,
+    "bottomRelief": false,
+    "clean": {"passes": 1, "minRegion": 3},
+    "classes": [
+      {
+        "name": "pond",
+        "color": "#2f6f8f",
+        "when": {"h": [180, 215], "s": [0.4, 1]},
+        "where": {"pool": [0, 4.5]},
+        "force": {"pool": [0, 3]},
+        "keep": true,
+        "minRegion": 1,
+        "height": 0,
+        "as": "water",
+        "walk": false,
+        "walkCost": 8,
+        "scatter": [
+          {"what": "model", "model": "reeds", "onEdge": true, "count": 8, "spacing": 1.8, "walkGap": 0, "minPool": 3.6},
+          {"what": "model", "model": "lilypad", "count": 2, "spacing": 3, "walkGap": 0, "onWalk": true, "minPool": 3.6}
+        ]
+      },
+      {
+        "name": "pond reeds",
+        "color": "#1f5a2a",
+        "when": {"h": [90, 160], "v": [0, 0.4]},
+        "where": {"pool": [2.6, 5.2]},
+        "weight": 2,
+        "height": 1,
+        "mat": 13,
+        "scatter": [
+          {
+            "what": "model",
+            "model": "bush",
+            "count": 6,
+            "spacing": 1.6,
+            "minPool": 3.4,
+            "walkGap": 0,
+            "colors": {"leaf": "paint"}
+          },
+          {"what": "model", "model": "reeds", "count": 6, "spacing": 1.4, "minPool": 3.4, "walkGap": 0}
+        ]
+      },
+      {
+        "name": "wheat",
+        "color": "#c8a050",
+        "when": {"h": [32, 46], "s": [0.44, 1], "v": [0.36, 1]},
+        "where": {"pool": [7, 99]},
+        "height": 3,
+        "edge": "bevel",
+        "walk": false,
+        "mat": 14,
+        "scatter": [
+          {"what": "model", "model": "wheat", "count": 8, "spacing": 2.5, "interior": 1, "colors": {"head": "paint"}},
+          {"what": "model", "model": "scarecrow", "count": 2, "spacing": 8, "interior": 1, "colors": {"shirt": "#6a3a5a"}}
+        ]
+      },
+      {
+        "name": "woods",
+        "color": "#1f6e2a",
+        "when": {"h": [90, 160], "s": [0.2, 1], "v": [0, 0.36]},
+        "height": 2,
+        "mat": 13,
+        "walk": false,
+        "scatter": [
+          {"what": "model", "model": "tree_round", "count": 9, "spacing": 3, "maxStep": 1, "colors": {"leaf": "paint"}},
+          {
+            "what": "model",
+            "models": ["tree_small", "bush"],
+            "count": 6,
+            "spacing": 2,
+            "maxStep": 1,
+            "colors": {"leaf": "paint"}
+          }
+        ]
+      },
+      {
+        "name": "flooded field",
+        "color": "#5a5070",
+        "when": {"h": [230, 330], "s": [0.08, 0.45], "v": [0.15, 0.5]},
+        "weight": 2,
+        "where": {"pool": [6, 99]},
+        "height": 1,
+        "shimmer": true,
+        "walk": false,
+        "mat": 5
+      },
+      {
+        "name": "river",
+        "color": "#2f7f9f",
+        "when": {"h": [185, 215], "s": [0.4, 1]},
+        "keep": true,
+        "minRegion": 1,
+        "height": 0,
+        "as": "water",
+        "walk": false,
+        "walkCost": 8,
+        "scatter": [{"what": "model", "model": "reeds", "onEdge": true, "count": 6, "spacing": 3, "walkGap": 0}]
+      },
+      {
+        "name": "mud",
+        "color": "#5a4430",
+        "default": true,
+        "height": 1,
+        "walk": true,
+        "walkHeight": 1,
+        "mat": 9,
+        "scatter": [
+          {
+            "what": "model",
+            "model": "tree_small",
+            "count": 3,
+            "spacing": 5,
+            "where": {"pool": [5, 9]},
+            "colors": {"leaf": "#2a5a2a"}
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "name": "farm buildings",
+        "when": [{"h": [338, 8], "s": [0.45, 1], "v": [0.22, 0.65]}, {"h": [6, 24], "s": [0.4, 0.6], "v": [0.22, 0.4]}],
+        "merge": 1,
+        "minPixels": 3,
+        "maxPixels": 40,
+        "models": ["cabin", "barn", "farmhouse"],
+        "colors": {"roof": "paint-vivid", "glass": "#ffc860"},
+        "face": "walk",
+        "max": 6,
+        "pick": [{"minPixels": 22, "models": ["farmhouse"]}, {"when": {"h": [8, 30]}, "models": ["barn"]}, {"models": ["cabin"]}],
+        "fallback": ["well", "haybale"]
+      },
+      {
+        "name": "hay bales",
+        "when": {"h": [34, 44], "s": [0.5, 1], "v": [0.55, 1]},
+        "merge": 1,
+        "minPixels": 1,
+        "maxPixels": 4,
+        "where": {"pool": [3.6, 8]},
+        "models": ["haybale"],
+        "colors": {"hay": "paint"},
+        "max": 8
+      }
+    ]
+  },
+  "remix": {
+    "acts": ["balloon-sky:cirrus", "balloon-sky:festival", "balloon-sky:isles", "balloon-sky:fields"],
+    "art": {"wall": "balloon-sky/wall", "blocks": "balloon-sky/blocks"}
+  }
+}

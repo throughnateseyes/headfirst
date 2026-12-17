@@ -1,0 +1,422 @@
+{
+  "id": "blast-shift",
+  "name": "Blast Shift",
+  "blurb": "Deep Mine during the blasting shift: red work lights, smoke, and blast doors slamming across the shaft.",
+  "difficulty": 7,
+  "size": [28, 360, 28],
+  "palette": [
+    "#69351d",
+    "#482416",
+    "#6c4d44",
+    "#49342e",
+    "#874129",
+    "#ff4a1c",
+    "#392a2a",
+    "#3a2219",
+    "#58484c",
+    "#ffb070",
+    "#c47849",
+    "#ff7a3a"
+  ],
+  "materials": [{}, {}, {}, {}, {}, {"emissive": 1, "tex": "none", "anim": "flicker"}, {}, {}, {}, {"emissive": 0.9}, {}, {"emissive": 0.6}],
+  "floorMat": 8,
+  "floor": {
+    "mats": [8, 4, 3],
+    "props": ["barrels", "crystals"],
+    "propMats": {"barrels": [5, 7, 2, 1], "crystals": [10, 12, 4]},
+    "fire": 2,
+    "fireMats": [7, 6, 4],
+    "glow": "#5fe3ff"
+  },
+  "theme": {
+    "sky": "#1a0402",
+    "fog": "#3a1008",
+    "fogNear": 14,
+    "fogFar": 90,
+    "ambient": "#90402a",
+    "sun": "#ff6a30",
+    "wallTint": "#a85a48",
+    "waterColor": "#6a3a2a",
+    "texScale": 8,
+    "textures": {
+      "wall": "assets/levels/deep-mine/wall.jpg",
+      "blocks": "assets/levels/deep-mine/blocks.jpg",
+      "floor": "assets/levels/blast-shift/floor.jpg"
+    },
+    "wallAnim": {"mode": "flicker", "speed": [0, 0], "strength": 0.8, "color": "#ff3a10"},
+    "music": "assets/levels/blast-shift/music.mp3",
+    "prompts": {
+      "music": "Urgent instrumental action game loop, 128 bpm, E minor, no vocals. An abandoned mine on fire with blasting charges going off. Driving metal percussion made of anvils, chains and struck iron, pounding low drums, short low brass stabs, a tense two-note alarm-like synth pulse, gritty distorted bass, heavy hits landing on the downbeat like slamming steel doors. Dangerous, relentless, exciting. Full energy from the first second, no intro, no fade in, no fade out, no ending, consistent energy throughout so it loops seamlessly.",
+      "floor": "Top-down view straight down at the landing zone at the bottom of a shaft. Composition circles the centre: calm open centre, detail in rings around it, corners filled. Floor: a blasted mine floor seen from directly above. A round sump pool of dark teal water in the exact centre inside a ring of riveted iron. Two rail tracks with wooden ties crossing at the pool to form a plus shape, one track running straight to the left edge. Three blast craters with scorched black rims and glowing orange cracks of molten rock, well apart from each other. Piles of grey rubble and boulders. Stacks of red wooden crates with yellow hazard stripes. Small warm pools of lantern light. Dark basalt ground with gravel. Palette: basalt #2a2422, ember orange #ff6a1e, molten yellow #ffc040, crate red #a8322a, iron grey #5d6468, rail brown #6b4a2e, sump water #1f4a55. Chunky 16-bit pixel art, flat orthographic, flat even light, big crisp pixel clusters, limited palette, light dithering, readable at 64x64, fills the frame edge to edge. No text, letters, numbers, logos, characters, people, faces, UI, borders, frames, vignette or watermark."
+    }
+  },
+  "acts": [
+    {"id": "headframe", "name": "Charged Headframe", "y": [0.74, 0.93]},
+    {"id": "scaffolds", "name": "Smoking Scaffolds", "y": [0.5, 0.74]},
+    {"id": "galleries", "name": "Blast Galleries", "y": [0.28, 0.5]},
+    {"id": "cavern", "name": "Flooded Sump", "y": [0.04, 0.28]}
+  ],
+  "layers": [
+    {"gen": "relief", "act": "headframe", "mats": [3, 4, 7], "style": "rock", "depth": [1, 2], "coverage": 0.35, "vein": 12},
+    {
+      "gen": "beams",
+      "act": "headframe",
+      "mats": [1, 2],
+      "count": 6,
+      "thickness": 2,
+      "posts": true,
+      "lantern": 6,
+      "lanternChance": 0.5
+    },
+    {
+      "gen": "props",
+      "act": "headframe",
+      "mats": [1, 11, 9, 12],
+      "kinds": ["winch", "lantern", "scaffold"],
+      "count": 7,
+      "scale": [1, 1.2],
+      "anchor": "wall",
+      "kindMats": {"lantern": [6, 7, 1], "scaffold": [1, 5, 2]}
+    },
+    {"gen": "movers", "act": "headframe", "kinds": ["pendulum"], "count": 5, "mats": [9, 1], "speed": 1.2},
+    {"gen": "fx", "act": "headframe", "kinds": ["sconce", "brazier"], "count": 4, "mats": [7, 6]},
+    {"gen": "relief", "act": "scaffolds", "mats": [3, 4, 5], "style": "bands", "depth": [1, 2], "coverage": 0.4, "band": 5},
+    {
+      "gen": "props",
+      "act": "scaffolds",
+      "mats": [1, 5, 2],
+      "kinds": ["scaffold", "lantern", "minecart"],
+      "count": 8,
+      "scale": [1.1, 1.35],
+      "kindMats": {"lantern": [6, 7, 1], "minecart": [1, 2, 7, 9, 12]}
+    },
+    {"gen": "shelves", "act": "scaffolds", "mats": [1, 2], "count": 5, "depth": [2, 4], "width": [4, 8]},
+    {"gen": "movers", "act": "scaffolds", "kinds": ["piston", "gate"], "count": 7, "mats": [1, 2], "speed": 1.2},
+    {
+      "gen": "relief",
+      "act": "galleries",
+      "mats": [4, 3, 7],
+      "style": "rock",
+      "depth": [1, 3],
+      "coverage": 0.45,
+      "vein": 12,
+      "veinChance": 0.06
+    },
+    {
+      "gen": "props",
+      "act": "galleries",
+      "mats": [1, 2, 7, 9, 12],
+      "kinds": ["minecart", "barrels", "lantern", "winch"],
+      "count": 10,
+      "scale": [1, 1.2],
+      "kindMats": {"barrels": [5, 7, 2, 1], "lantern": [6, 7, 1], "winch": [1, 11, 9, 12]}
+    },
+    {"gen": "beams", "act": "galleries", "mats": [1, 2], "count": 5, "thickness": 2, "posts": true},
+    {"gen": "movers", "act": "galleries", "kinds": ["cart", "piston"], "count": 8, "mats": [5, 1, 9], "speed": 1.2},
+    {"gen": "props", "act": "galleries", "mats": [7, 6, 4], "kinds": ["brazier"], "count": 3, "anchor": "wall"},
+    {
+      "gen": "relief",
+      "act": "cavern",
+      "mats": [4, 7, 3],
+      "style": "rock",
+      "depth": [1, 3],
+      "coverage": 0.5,
+      "vein": 10,
+      "veinChance": 0.05,
+      "ledges": 0
+    },
+    {
+      "gen": "props",
+      "act": "cavern",
+      "mats": [10, 12, 4],
+      "kinds": ["crystals", "lantern", "barrels", "crystals"],
+      "count": 10,
+      "scale": [1, 1.3],
+      "kindMats": {"lantern": [6, 7, 1], "barrels": [5, 7, 2, 1]}
+    },
+    {
+      "gen": "pillars",
+      "act": "cavern",
+      "mats": [4, 10],
+      "count": 6,
+      "radius": [1, 1.8],
+      "length": [5, 12],
+      "anchor": "wall",
+      "shape": "stalagmite"
+    },
+    {"gen": "fx", "act": "cavern", "kinds": ["brazier", "fire", "sconce"], "count": 5, "mats": [7, 6]},
+    {"gen": "debris", "y": [0.05, 0.93], "mats": [3, 4, 6], "density": 0.0008, "cluster": [1, 3]},
+    {
+      "gen": "wallart",
+      "act": "galleries",
+      "mats": [1, 2],
+      "clean": {"passes": 0, "minRegion": 2},
+      "classes": [
+        {
+          "name": "timber post",
+          "where": [{"u": [0.585, 0.635]}, {"u": [0.85, 0.895]}, {"u": [0.13, 0.175], "v": [0.5, 1]}],
+          "depth": [1, 1],
+          "mat": 1,
+          "overhang": false
+        },
+        {
+          "name": "timber beam",
+          "where": [
+            {"v": [0.035, 0.085], "u": [0, 0.29]},
+            {"v": [0.25, 0.3], "u": [0.32, 0.66]},
+            {"v": [0.59, 0.645], "u": [0, 0.26]},
+            {"v": [0.59, 0.645], "u": [0.53, 1]}
+          ],
+          "depth": [1, 2],
+          "mat": 2
+        }
+      ]
+    },
+    {
+      "gen": "wallart",
+      "act": "cavern",
+      "mats": [1, 2],
+      "clean": {"passes": 0, "minRegion": 2},
+      "classes": [
+        {
+          "name": "timber post",
+          "where": [{"u": [0.585, 0.635]}, {"u": [0.85, 0.895]}],
+          "depth": [1, 1],
+          "mat": 1,
+          "overhang": false
+        },
+        {
+          "name": "timber beam",
+          "where": [{"v": [0.25, 0.3], "u": [0.32, 0.66]}, {"v": [0.59, 0.645], "u": [0.53, 1]}],
+          "depth": [1, 2],
+          "mat": 2
+        }
+      ]
+    },
+    {"gen": "dressing", "act": "headframe", "models": ["lantern_hang", "sign_arrow"], "count": 6},
+    {"gen": "dressing", "act": "scaffolds", "models": ["lantern_hang"], "count": 6},
+    {"gen": "dressing", "act": "galleries", "models": ["lantern_hang", "sign_arrow"], "count": 6},
+    {"gen": "dressing", "act": "cavern", "models": ["lantern_hang", "valve"], "count": 5},
+    {
+      "gen": "veil",
+      "act": "headframe",
+      "style": "smoke",
+      "color": "#3a2a22",
+      "density": 0.55,
+      "count": 1,
+      "thickness": [8, 12],
+      "drift": [0.3, 0.1]
+    },
+    {
+      "gen": "veil",
+      "act": "galleries",
+      "style": "smoke",
+      "color": "#4a2e22",
+      "density": 0.5,
+      "count": 1,
+      "thickness": [8, 12],
+      "drift": [0.25, 0.1]
+    },
+    {
+      "gen": "veil",
+      "act": "cavern",
+      "style": "steam",
+      "color": "#ff8a5a",
+      "density": 0.4,
+      "count": 1,
+      "thickness": [8, 12],
+      "drift": [-0.2, 0.2]
+    },
+    {
+      "gen": "movers",
+      "act": "scaffolds",
+      "timed": true,
+      "kinds": ["shutter"],
+      "count": 1,
+      "mats": [6, 1],
+      "style": "blastdoor"
+    },
+    {
+      "gen": "movers",
+      "act": "galleries",
+      "timed": true,
+      "kinds": ["shutter"],
+      "count": 1,
+      "mats": [6, 1],
+      "style": "blastdoor"
+    },
+    {
+      "gen": "movers",
+      "act": "cavern",
+      "timed": true,
+      "kinds": ["sweeper", "shutter"],
+      "count": 1,
+      "mats": [6, 1],
+      "style": "blastdoor"
+    },
+    {"gen": "fx", "act": "scaffolds", "kinds": ["beam"], "count": 4, "mats": [7, 6], "color": "#ff6a2a"},
+    {"gen": "fx", "act": "headframe", "kinds": ["beam"], "count": 3, "mats": [7, 6], "color": "#ff6a2a"},
+    {"gen": "fx", "act": "cavern", "kinds": ["beam"], "count": 3, "mats": [7, 6], "color": "#ff6a2a"},
+    {
+      "gen": "wind",
+      "y": [0.1, 0.9],
+      "count": 4,
+      "strength": [3.6, 4.3],
+      "thickness": [18, 26],
+      "style": "draft",
+      "color": "#ffb080",
+      "turn": 120
+    }
+  ],
+  "scene": {
+    "pool": {"at": [0.5, 0.5]},
+    "exit": {"wall": "-x", "at": 0.49},
+    "maxHeight": 3,
+    "bottomRelief": false,
+    "clean": {"passes": 1, "minRegion": 2},
+    "classes": [
+      {
+        "name": "sump",
+        "color": "#1f5a6a",
+        "when": {"h": [175, 205], "s": [0.4, 1]},
+        "where": {"pool": [0, 3.4]},
+        "force": {"pool": [0, 2.9]},
+        "height": 0,
+        "as": "water",
+        "walk": true,
+        "walkHeight": 0
+      },
+      {
+        "name": "iron ring",
+        "color": "#8a9098",
+        "force": {"pool": [3, 4.3]},
+        "height": 1,
+        "walk": true,
+        "walkHeight": 1,
+        "mat": 12,
+        "skin": "art"
+      },
+      {
+        "name": "rail bed",
+        "color": "#7a4a2a",
+        "force": [{"u": [0.46, 0.54], "v": [0, 0.36]}, {"u": [0.46, 0.54], "v": [0.64, 1]}, {"v": [0.46, 0.53], "u": [0, 0.36]}],
+        "keep": true,
+        "height": 1,
+        "walk": true,
+        "walkHeight": 1,
+        "mat": 1,
+        "scatter": [
+          {
+            "what": "model",
+            "model": "minecart",
+            "count": 1,
+            "rot": 1,
+            "where": {"u": [0.45, 0.55], "v": [0.75, 1]},
+            "walkGap": 0
+          }
+        ]
+      },
+      {
+        "name": "molten",
+        "color": "#ff7a20",
+        "when": {"h": [22, 52], "s": [0.84, 1], "v": [0.6, 1]},
+        "weight": 4,
+        "keep": true,
+        "minRegion": 1,
+        "height": 0,
+        "as": "lava",
+        "walk": false,
+        "walkCost": 50,
+        "mat": 6,
+        "skin": "art"
+      },
+      {
+        "name": "crater rim",
+        "color": "#1a1010",
+        "when": [{"v": [0, 0.09]}, {"h": [0, 20], "s": [0.55, 0.8], "v": [0.12, 0.3]}],
+        "where": {"pool": [5, 99], "wall": [2, 99]},
+        "weight": 2,
+        "minRegion": 2,
+        "height": 2,
+        "edge": "bevel",
+        "walk": false,
+        "mat": 8
+      },
+      {
+        "name": "crates",
+        "color": "#b03020",
+        "when": {"h": [355, 18], "s": [0.68, 1], "v": [0.34, 0.62]},
+        "minRegion": 2,
+        "height": 1,
+        "walk": false,
+        "mat": 5,
+        "scatter": [
+          {
+            "what": "model",
+            "models": ["crate", "crate", "barrel"],
+            "perRegion": 4,
+            "spacing": 1,
+            "walkGap": 0,
+            "minPool": 6,
+            "colors": {"wood": "paint"}
+          }
+        ]
+      },
+      {
+        "name": "lamp light",
+        "color": "#ffa040",
+        "when": {"h": [24, 36], "s": [0.6, 0.86], "v": [0.4, 0.75]},
+        "weight": 2,
+        "minRegion": 1,
+        "height": 1,
+        "walk": true,
+        "walkHeight": 1,
+        "mat": 6,
+        "feature": {"models": ["lantern_post"], "colors": {"glass": "#ffb347"}, "max": 8},
+        "scatter": [{"what": "glow", "perRegion": 1, "color": "#ffa040", "glowSize": 3}]
+      },
+      {
+        "name": "boulders",
+        "color": "#7a8088",
+        "when": {"s": [0, 0.2], "v": [0.32, 1]},
+        "where": {"wall": [0, 4.5], "pool": [7, 99]},
+        "weight": 2,
+        "minRegion": 3,
+        "height": 3,
+        "edge": "bevel",
+        "walk": false,
+        "mat": 3,
+        "scatter": [
+          {"what": "model", "model": "boulder", "count": 14, "spacing": 2, "maxStep": 2, "colors": {"rock": "paint"}},
+          {"what": "model", "model": "ore_cluster", "count": 4, "spacing": 4, "maxStep": 1, "colors": {"ore": "#ff5a2a"}}
+        ]
+      },
+      {
+        "name": "basalt",
+        "color": "#2a2420",
+        "default": true,
+        "height": 1,
+        "walk": true,
+        "walkHeight": 1,
+        "mat": 8,
+        "scatter": [{"what": "model", "model": "pickaxe_rock", "count": 2, "spacing": 6, "where": {"pool": [7, 99]}}]
+      }
+    ],
+    "features": [
+      {
+        "name": "broken frames",
+        "when": {"h": [12, 24], "s": [0.45, 0.72], "v": [0.22, 0.4]},
+        "merge": 1,
+        "minPixels": 3,
+        "maxPixels": 24,
+        "where": [{"u": [0.84, 1], "v": [0.2, 0.42]}, {"u": [0.6, 0.76], "v": [0.6, 0.78]}],
+        "models": ["timber_frame"],
+        "max": 2
+      }
+    ]
+  },
+  "remix": {
+    "acts": ["deep-mine:headframe", "deep-mine:scaffolds", "deep-mine:galleries", "deep-mine:cavern"],
+    "art": {"wall": "deep-mine/wall", "blocks": "deep-mine/blocks"}
+  }
+}

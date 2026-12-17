@@ -1,0 +1,2 @@
+{ "ink": { "rise": 0.06, "dark": 0.12 }, "rules": [
+  { "name": "bricks", "find": "ink", "min": 0.02, "heal": 0.07, "even": 3.2, "make": { "kind": "slab", "h": 0.17, "bevel": 0.13, "crown": 0.03 } } ] }

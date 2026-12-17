@@ -1,0 +1,11 @@
+{
+  "provider": "runway",
+  "via": "runway-connector (by hand)",
+  "model": "sound-effects",
+  "prompt": "Cartoon splat impact: a soft heavy body smacks flat onto a hard surface with a wet squelchy slap, then a few small droplets and bits patter down. Comedic, punchy, close and dry, no reverb tail, no voice, no music.",
+  "date": "2026-12-14",
+  "credits": 2,
+  "taskId": "a42abf59-79c5-4010-881d-f25fcffc3b3a",
+  "verified": false,
+  "note": "Death splat for the death cam (src/game.js Sfx.death). Two seconds requested at the listed price of 1 credit per second; first attempt kept. The credit figure is the listed price, not a read-back of the charge."
+}

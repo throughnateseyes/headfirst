@@ -1,0 +1,35 @@
+/* DROPGEN touch controls (src/touch.js, docs/DEPTH.md section 23). Drawn as the mark is: square rings of blocks, open in
+   the middle so the shaft stays visible. Lives inside #view, under #ui, so HUD buttons stay on top. docs/BRAND.md. */
+#view, #view canvas { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+
+.tc { position: absolute; inset: 0; display: none; touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; text-shadow: var(--ol);
+  --tc-sl: env(safe-area-inset-left, 0px); --tc-sr: env(safe-area-inset-right, 0px); --tc-sb: env(safe-area-inset-bottom, 0px); }
+.tc.show { display: block; }
+.tc-probe { position: absolute; visibility: hidden; pointer-events: none; padding: 0 0 var(--tc-sb) var(--tc-sl); }
+
+/* floating stick: only visible while a thumb is down */
+.tc-stick { position: absolute; left: 0; top: 0; width: 112px; height: 112px; opacity: 0; pointer-events: none;
+  border: 4px solid #fff; box-shadow: 0 0 0 2px var(--dark), inset 0 0 0 2px var(--dark); }
+.tc-stick.on { opacity: 1; }
+.tc-knob { position: absolute; left: 34px; top: 34px; width: 36px; height: 36px; background: var(--hi); box-shadow: 0 0 0 2px var(--dark); }
+
+/* held buttons: right edge, below the depth blocks, above the thumb's rest spot */
+.tc-btns { position: absolute; right: calc(var(--tc-sr) + 20px); bottom: calc(var(--tc-sb) + 24px);
+  display: flex; flex-direction: column; gap: 12px; }
+.tc-btn { width: 80px; height: 64px; display: flex; align-items: center; justify-content: center;
+  border: 4px solid #fff; box-shadow: 0 0 0 2px var(--dark), inset 0 0 0 2px var(--dark); touch-action: none; cursor: default; }
+.tc-btn.on { border-color: var(--hi); color: var(--hi); background: var(--dim); }
+.tc-btn.off { visibility: hidden; }
+.tc-dive { order: -1; }   /* dive sits above brake: brake is the one the thumb finds first */
+/* the friend trail (docs/DEPTH.md 39): a tap, beside the held buttons at the bottom (clear of the meter at the right
+   edge), edged in the colour of the line it chooses next */
+.tc-trail { position: absolute; right: calc(100% + 12px); bottom: 0; flex-direction: column; height: auto; min-height: 64px;
+  padding: 4px 2px; line-height: 1.05; border-color: var(--tc-col, #fff); }
+.tc-trail b { font-weight: inherit; max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (orientation: portrait) {
+  .tc-btns { bottom: calc(var(--tc-sb) + 72px); }
+  .tc-btn { height: 80px; }
+}

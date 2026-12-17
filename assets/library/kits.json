@@ -1,0 +1,4953 @@
+{
+  "version": 1,
+  "about": "DROPGEN kit library: generator vocabulary (read from src/levelgen.js exports at run time) and every act / level-wide layer of every recipe, reusable by id (\"<level>:<act>\"). Written by `node tools/library.mjs kits`; see docs/LIBRARY.md.",
+  "generator": {
+    "source": [
+      "src/levelgen.js"
+    ],
+    "lists": {
+      "FX_KINDS": [
+        "fire",
+        "brazier",
+        "sconce",
+        "beam",
+        "embers",
+        "drip",
+        "glow"
+      ],
+      "GEN_NAMES": [
+        "spiral",
+        "rings",
+        "beams",
+        "blobs",
+        "pillars",
+        "shelves",
+        "grid",
+        "funnel",
+        "debris",
+        "props",
+        "relief",
+        "plates",
+        "steps",
+        "movers",
+        "fx"
+      ],
+      "MOVER_KINDS": [
+        "piston",
+        "gate",
+        "pendulum",
+        "cart",
+        "cloud",
+        "floe",
+        "bob",
+        "blade",
+        "gear",
+        "sails"
+      ],
+      "PROP_KINDS": [
+        "minecart",
+        "lantern",
+        "winch",
+        "scaffold",
+        "barrels",
+        "crystals",
+        "balloon",
+        "island",
+        "kite",
+        "biplane",
+        "birds",
+        "windmill",
+        "eyebeast",
+        "shiphull",
+        "icebridge",
+        "chandelier",
+        "coraltree",
+        "jellyfish",
+        "anchor",
+        "clam",
+        "kelp",
+        "stairs",
+        "portal",
+        "pinwheel",
+        "checker",
+        "spiralstair",
+        "catwalk",
+        "portcullis",
+        "brazier"
+      ],
+      "RELIEF_STYLE_NAMES": [
+        "rock",
+        "ice",
+        "coral",
+        "cloud",
+        "bands"
+      ],
+      "SHAPE_NAMES": [
+        "CUBE",
+        "SLAB_LO",
+        "SLAB_HI",
+        "STAIR_PX",
+        "STAIR_NX",
+        "STAIR_PZ",
+        "STAIR_NZ",
+        "STAIR_INV_PX",
+        "STAIR_INV_NX",
+        "STAIR_INV_PZ",
+        "STAIR_INV_NZ",
+        "POST",
+        "BAR_X",
+        "BAR_Z",
+        "PANE_X",
+        "PANE_Z",
+        "SPIKE_UP",
+        "SPIKE_DN"
+      ]
+    },
+    "tables": {
+      "PROP_INFO": {
+        "minecart": {
+          "theme": "mine",
+          "anchors": [
+            "span"
+          ],
+          "slots": [
+            "timber stringers + trusses",
+            "sleepers",
+            "iron rails + wheels",
+            "cart body",
+            "ore load"
+          ],
+          "desc": "rail bridge spanning the shaft wall to wall with 1-2 ore-filled minecarts and diagonal end trusses"
+        },
+        "lantern": {
+          "theme": "mine",
+          "anchors": [
+            "wall",
+            "free"
+          ],
+          "slots": [
+            "glow (emissive)",
+            "iron frame + chain",
+            "timber wall bracket"
+          ],
+          "desc": "caged lantern hanging on a chain from a wall bracket (free: from a long chain)"
+        },
+        "winch": {
+          "theme": "mine",
+          "anchors": [
+            "wall",
+            "free"
+          ],
+          "slots": [
+            "timber frame",
+            "rope",
+            "iron drum + bucket",
+            "ore in bucket"
+          ],
+          "desc": "wall crane: twin timber posts, a jib arm, rope drum, and an ore bucket hanging from the jib tip"
+        },
+        "scaffold": {
+          "theme": "mine",
+          "anchors": [
+            "free",
+            "wall"
+          ],
+          "slots": [
+            "timber posts + braces",
+            "plank platforms",
+            "ladder"
+          ],
+          "desc": "square timber scaffold tower (5-6 wide, 14-22 tall) with plank platforms every 5 blocks, X-braces and an outside ladder"
+        },
+        "barrels": {
+          "theme": "mine",
+          "anchors": [
+            "wall",
+            "free"
+          ],
+          "slots": [
+            "barrel staves",
+            "iron hoops",
+            "lids",
+            "pallet / shelf planks"
+          ],
+          "desc": "pyramid of 3-5 hooped barrels on a plank pallet (wall: a bracketed shelf)"
+        },
+        "crystals": {
+          "theme": "mine",
+          "anchors": [
+            "free",
+            "wall"
+          ],
+          "slots": [
+            "crystal body (emissive)",
+            "crystal tips (brighter)",
+            "rock base"
+          ],
+          "desc": "geode cluster: 4-7 thick glowing crystal spires bursting from a rock lump"
+        },
+        "balloon": {
+          "theme": "sky",
+          "anchors": [
+            "free"
+          ],
+          "slots": [
+            "stripe colour A",
+            "stripe colour B",
+            "ropes",
+            "wicker basket",
+            "burner flame (emissive)",
+            "this slot and any after it: extra stripe colours (optional)"
+          ],
+          "desc": "hot-air balloon: teardrop envelope with vertical gores, burner, 4 ropes and a 3x3 basket below"
+        },
+        "island": {
+          "theme": "sky",
+          "anchors": [
+            "free"
+          ],
+          "slots": [
+            "grass top",
+            "dirt",
+            "rock underside",
+            "trunk + hanging roots",
+            "leaves"
+          ],
+          "desc": "floating island: irregular grass disc over an inverted dirt/rock cone, one tree on top, roots dangling below"
+        },
+        "kite": {
+          "theme": "sky",
+          "anchors": [
+            "free"
+          ],
+          "slots": [
+            "sail quarter A",
+            "sail quarter B",
+            "spars + tail string",
+            "tail bows"
+          ],
+          "desc": "diamond kite tilted ~27 deg, cross spars, two-colour quarters and a wavy tail of bows"
+        },
+        "biplane": {
+          "theme": "sky",
+          "anchors": [
+            "free"
+          ],
+          "slots": [
+            "fuselage",
+            "wings + tailplane",
+            "struts + propeller",
+            "accent (fin, cockpit, stripe)"
+          ],
+          "desc": "biplane: 3-wide fuselage, stacked upper/lower wings with struts, tailplane, fin and a propeller"
+        },
+        "birds": {
+          "theme": "sky",
+          "anchors": [
+            "free"
+          ],
+          "slots": [
+            "body + wings",
+            "wing tips",
+            "beak"
+          ],
+          "desc": "V-formation (arrow) of 3-5 gulls with raised wings, each bird 9 wide and 14 voxels"
+        },
+        "windmill": {
+          "theme": "sky",
+          "anchors": [
+            "wall",
+            "free"
+          ],
+          "slots": [
+            "tower",
+            "sail cloth",
+            "roof",
+            "sail frame + hub"
+          ],
+          "desc": "tapered windmill tower with a pyramid roof and four lattice sails facing out of the wall"
+        },
+        "eyebeast": {
+          "theme": "frost",
+          "anchors": [
+            "wall",
+            "free"
+          ],
+          "slots": [
+            "sclera",
+            "iris",
+            "pupil",
+            "skin: eyelid hood + tentacle stalks",
+            "tentacle tips (emissive)"
+          ],
+          "desc": "giant eyeball looking up at the faller, half-hooded by a fleshy eyelid, with 4-6 curling tentacle stalks hanging below"
+        },
+        "shiphull": {
+          "theme": "frost",
+          "anchors": [
+            "wall"
+          ],
+          "slots": [
+            "hull planks",
+            "deck + trim",
+            "mast + yard",
+            "tattered sail",
+            "ice crust + icicles"
+          ],
+          "desc": "listing wooden ship hull frozen half into the wall (centreline on the wall), broken mast with a torn sail, ice crust and icicles"
+        },
+        "icebridge": {
+          "theme": "frost",
+          "anchors": [
+            "span"
+          ],
+          "slots": [
+            "ice deck",
+            "deep ice body",
+            "icicles"
+          ],
+          "desc": "arched ice bridge from wall to wall with thick abutments and icicles hanging under the arch"
+        },
+        "chandelier": {
+          "theme": "frost",
+          "anchors": [
+            "free"
+          ],
+          "slots": [
+            "ice frame (rings + spokes)",
+            "icicles",
+            "chain",
+            "glow core (emissive)"
+          ],
+          "desc": "hanging icicle chandelier: double ring with spokes, a fringe of icicles, glowing core, chain up"
+        },
+        "coraltree": {
+          "theme": "reef",
+          "anchors": [
+            "free",
+            "wall"
+          ],
+          "slots": [
+            "branches",
+            "branch tips (emissive)",
+            "rock base"
+          ],
+          "desc": "branching coral tree: thick trunk splitting 3 times into 2-3 branches, glowing knobs on every tip"
+        },
+        "jellyfish": {
+          "theme": "reef",
+          "anchors": [
+            "free"
+          ],
+          "slots": [
+            "bell (emissive)",
+            "rim + tentacles",
+            "core + oral arms"
+          ],
+          "desc": "giant jellyfish: hollow domed bell, glowing core, 4 frilly oral arms and ~10 long wavy tentacle strands"
+        },
+        "anchor": {
+          "theme": "reef",
+          "anchors": [
+            "wall",
+            "free"
+          ],
+          "slots": [
+            "iron (shank, stock, arms)",
+            "rust accent (flukes, stock ends)",
+            "chain"
+          ],
+          "desc": "huge ship anchor: shank, ring, stock crossbar, curved arms with flukes; chain runs up to the wall (free: straight up)"
+        },
+        "clam": {
+          "theme": "reef",
+          "anchors": [
+            "wall",
+            "free"
+          ],
+          "slots": [
+            "shell",
+            "shell ribs",
+            "pearl (emissive)",
+            "mantle (inner flesh)"
+          ],
+          "desc": "giant clam opened ~55 deg: ribbed bowl-shaped valves hinged at the back, pink mantle, big pearl inside"
+        },
+        "kelp": {
+          "theme": "reef",
+          "anchors": [
+            "free",
+            "wall"
+          ],
+          "slots": [
+            "stalks",
+            "leaf blades",
+            "float bulbs",
+            "holdfast rock"
+          ],
+          "desc": "clump of 3-5 tall wavy kelp stalks (14-24 high) with alternating leaf blades and float bulbs on a rock holdfast"
+        },
+        "stairs": {
+          "theme": "vortex",
+          "anchors": [
+            "free"
+          ],
+          "slots": [
+            "tread colour A",
+            "stringer / underside",
+            "tread colour B",
+            "balustrade"
+          ],
+          "desc": "floating fragment of a giant staircase: 5-9 two-colour steps on a stepped stringer, with posts and a handrail"
+        },
+        "portal": {
+          "theme": "vortex",
+          "anchors": [
+            "free"
+          ],
+          "slots": [
+            "ring colours: ALL mats cycled around the ring (colour wheel, 2 cycles)"
+          ],
+          "desc": "big ring portal frame (radius > path clearance) centred ON the safe path, tilted 0-20 deg: you fall through it"
+        },
+        "pinwheel": {
+          "theme": "vortex",
+          "anchors": [
+            "free"
+          ],
+          "slots": [
+            "blade 1",
+            "blade 2",
+            "blade 3",
+            "blade 4",
+            "hub",
+            "stick"
+          ],
+          "desc": "flat four-blade pinwheel seen from above (10-16 across) with a hub and a stick hanging below"
+        },
+        "checker": {
+          "theme": "vortex",
+          "anchors": [
+            "free"
+          ],
+          "slots": [
+            "checker colour A",
+            "checker colour B",
+            "accent for the smaller cubes"
+          ],
+          "desc": "cluster of 2-3 checkerboard cubes (big 4-7 side + smaller ones fused at an edge), like tumbling dice"
+        },
+        "spiralstair": {
+          "theme": "any",
+          "anchors": [
+            "free",
+            "wall"
+          ],
+          "slots": [
+            "treads",
+            "newel column",
+            "railing posts"
+          ],
+          "desc": "spiral staircase: a newel column with stair-block treads winding 1-2 turns around it and a post railing on the outside"
+        },
+        "catwalk": {
+          "theme": "any",
+          "anchors": [
+            "span"
+          ],
+          "slots": [
+            "grating deck",
+            "railing posts + rails",
+            "knee braces",
+            "hanging lamp (emissive)"
+          ],
+          "desc": "railed catwalk bridging the shaft wall to wall: slab grating, posts and bar rails both sides, knee braces and hanging lamps"
+        },
+        "portcullis": {
+          "theme": "any",
+          "anchors": [
+            "wall"
+          ],
+          "slots": [
+            "iron bars",
+            "stone frame (lintel + jambs)"
+          ],
+          "desc": "barred portcullis gate set in a stone arch on the wall: thin posts and cross bars ending in spikes"
+        },
+        "brazier": {
+          "theme": "any",
+          "anchors": [
+            "free",
+            "wall"
+          ],
+          "slots": [
+            "iron (column, bowl, bracket)",
+            "coals (emissive)",
+            "stone base"
+          ],
+          "desc": "fire brazier: an iron bowl of glowing coals on a column (wall: a sconce on a bracket) with real animated fire on top"
+        }
+      },
+      "SHAPE": {
+        "CUBE": 0,
+        "SLAB_LO": 1,
+        "SLAB_HI": 2,
+        "STAIR_PX": 3,
+        "STAIR_NX": 4,
+        "STAIR_PZ": 5,
+        "STAIR_NZ": 6,
+        "STAIR_INV_PX": 7,
+        "STAIR_INV_NX": 8,
+        "STAIR_INV_PZ": 9,
+        "STAIR_INV_NZ": 10,
+        "POST": 11,
+        "BAR_X": 12,
+        "BAR_Z": 13,
+        "PANE_X": 14,
+        "PANE_Z": 15,
+        "SPIKE_UP": 16,
+        "SPIKE_DN": 17
+      },
+      "TIERS": {
+        "1": {
+          "clear": 3,
+          "drift": 0.13,
+          "segMin": 18,
+          "segExtra": 12,
+          "reach": [
+            9,
+            17
+          ],
+          "movers": 0,
+          "hazard": false,
+          "mode": "outside",
+          "speed": 0.8
+        },
+        "2": {
+          "clear": 2.6,
+          "drift": 0.15,
+          "segMin": 14,
+          "segExtra": 12,
+          "reach": [
+            9,
+            17
+          ],
+          "movers": 3,
+          "hazard": false,
+          "mode": "outside",
+          "speed": 0.9
+        },
+        "3": {
+          "clear": 2.3,
+          "drift": 0.17,
+          "segMin": 12,
+          "segExtra": 8,
+          "reach": [
+            7,
+            15
+          ],
+          "movers": 5,
+          "hazard": true,
+          "mode": "tube",
+          "speed": 1
+        },
+        "4": {
+          "clear": 2,
+          "drift": 0.18,
+          "segMin": 10,
+          "segExtra": 6,
+          "reach": [
+            6,
+            14
+          ],
+          "movers": 7,
+          "hazard": true,
+          "mode": "tube",
+          "speed": 1.15
+        },
+        "5": {
+          "clear": 1.8,
+          "drift": 0.19,
+          "segMin": 8,
+          "segExtra": 4,
+          "reach": [
+            5,
+            13
+          ],
+          "movers": 9,
+          "hazard": true,
+          "mode": "tube",
+          "speed": 1.3
+        }
+      }
+    },
+    "constants": {
+      "MIN_PROP_FRAGMENT": 12,
+      "WATER": 255
+    },
+    "errors": []
+  },
+  "totals": {
+    "acts": 24,
+    "overlays": 4,
+    "floors": 6,
+    "lists": {
+      "FX_KINDS": 7,
+      "GEN_NAMES": 15,
+      "MOVER_KINDS": 10,
+      "PROP_KINDS": 29,
+      "RELIEF_STYLE_NAMES": 5,
+      "SHAPE_NAMES": 18
+    }
+  },
+  "acts": [
+    {
+      "id": "balloon-sky:cirrus",
+      "kind": "act",
+      "level": "balloon-sky",
+      "levelName": "Balloon Sky",
+      "act": "cirrus",
+      "name": "High Cirrus",
+      "y": [
+        0.76,
+        0.93
+      ],
+      "span": 0.17,
+      "difficulty": 2,
+      "gens": [
+        "relief",
+        "props",
+        "blobs",
+        "movers"
+      ],
+      "props": [
+        "kite",
+        "birds"
+      ],
+      "movers": [
+        "cloud"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "cirrus",
+          "mats": [
+            7,
+            8
+          ],
+          "style": "cloud",
+          "depth": [
+            1,
+            3
+          ],
+          "coverage": 0.35
+        },
+        {
+          "gen": "props",
+          "act": "cirrus",
+          "mats": [
+            1,
+            7,
+            9,
+            3
+          ],
+          "kinds": [
+            "kite",
+            "birds",
+            "kite"
+          ],
+          "count": 8,
+          "scale": [
+            0.95,
+            1.15
+          ],
+          "kindMats": {
+            "birds": [
+              7,
+              15,
+              6
+            ]
+          }
+        },
+        {
+          "gen": "blobs",
+          "act": "cirrus",
+          "mats": [
+            7,
+            8
+          ],
+          "count": 3,
+          "radius": [
+            3,
+            5
+          ],
+          "squash": 0.45,
+          "style": "cloud"
+        },
+        {
+          "gen": "movers",
+          "act": "cirrus",
+          "kinds": [
+            "cloud"
+          ],
+          "count": 3,
+          "mats": [
+            7,
+            8
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff4d4d"
+        },
+        {
+          "index": 3,
+          "hex": "#3d8bff"
+        },
+        {
+          "index": 6,
+          "hex": "#ff9a3b"
+        },
+        {
+          "index": 7,
+          "hex": "#ffffff"
+        },
+        {
+          "index": 8,
+          "hex": "#cfe0f2"
+        },
+        {
+          "index": 9,
+          "hex": "#8b5a2b"
+        },
+        {
+          "index": 15,
+          "hex": "#3a3a46"
+        }
+      ],
+      "see": "thin cirrus clouds, kites and V-formations of gulls",
+      "tags": [
+        "cloud",
+        "sky"
+      ],
+      "source": "levels/balloon-sky.json"
+    },
+    {
+      "id": "balloon-sky:festival",
+      "kind": "act",
+      "level": "balloon-sky",
+      "levelName": "Balloon Sky",
+      "act": "festival",
+      "name": "Balloon Festival",
+      "y": [
+        0.52,
+        0.76
+      ],
+      "span": 0.24,
+      "difficulty": 2,
+      "gens": [
+        "relief",
+        "props",
+        "movers"
+      ],
+      "props": [
+        "balloon",
+        "biplane"
+      ],
+      "movers": [
+        "bob"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "festival",
+          "mats": [
+            7,
+            8
+          ],
+          "style": "cloud",
+          "depth": [
+            1,
+            2
+          ],
+          "coverage": 0.25
+        },
+        {
+          "gen": "props",
+          "act": "festival",
+          "mats": [
+            1,
+            2,
+            9,
+            9,
+            6,
+            3,
+            4,
+            5
+          ],
+          "kinds": [
+            "balloon"
+          ],
+          "count": 8,
+          "scale": [
+            0.85,
+            1.15
+          ]
+        },
+        {
+          "gen": "props",
+          "act": "festival",
+          "mats": [
+            3,
+            7,
+            15,
+            1
+          ],
+          "kinds": [
+            "biplane"
+          ],
+          "count": 3,
+          "scale": [
+            1,
+            1.2
+          ]
+        },
+        {
+          "gen": "movers",
+          "act": "festival",
+          "kinds": [
+            "bob"
+          ],
+          "style": "balloon",
+          "count": 4,
+          "mats": [
+            1,
+            9
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff4d4d"
+        },
+        {
+          "index": 2,
+          "hex": "#ffd93b"
+        },
+        {
+          "index": 3,
+          "hex": "#3d8bff"
+        },
+        {
+          "index": 4,
+          "hex": "#3ccf6e"
+        },
+        {
+          "index": 5,
+          "hex": "#a66bff"
+        },
+        {
+          "index": 6,
+          "hex": "#ff9a3b"
+        },
+        {
+          "index": 7,
+          "hex": "#ffffff"
+        },
+        {
+          "index": 8,
+          "hex": "#cfe0f2"
+        },
+        {
+          "index": 9,
+          "hex": "#8b5a2b"
+        },
+        {
+          "index": 15,
+          "hex": "#3a3a46"
+        }
+      ],
+      "see": "a festival of striped hot-air balloons and a biplane",
+      "tags": [
+        "cloud",
+        "sky"
+      ],
+      "source": "levels/balloon-sky.json"
+    },
+    {
+      "id": "balloon-sky:isles",
+      "kind": "act",
+      "level": "balloon-sky",
+      "levelName": "Balloon Sky",
+      "act": "isles",
+      "name": "Floating Isles",
+      "y": [
+        0.28,
+        0.52
+      ],
+      "span": 0.24,
+      "difficulty": 2,
+      "gens": [
+        "relief",
+        "props",
+        "movers"
+      ],
+      "props": [
+        "island",
+        "birds"
+      ],
+      "movers": [
+        "cloud",
+        "floe"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "isles",
+          "mats": [
+            7,
+            8
+          ],
+          "style": "cloud",
+          "depth": [
+            1,
+            3
+          ],
+          "coverage": 0.3
+        },
+        {
+          "gen": "props",
+          "act": "isles",
+          "mats": [
+            4,
+            11,
+            12,
+            9,
+            13
+          ],
+          "kinds": [
+            "island"
+          ],
+          "count": 6,
+          "scale": [
+            0.9,
+            1.2
+          ]
+        },
+        {
+          "gen": "props",
+          "act": "isles",
+          "mats": [
+            7,
+            15,
+            6
+          ],
+          "kinds": [
+            "birds"
+          ],
+          "count": 3
+        },
+        {
+          "gen": "movers",
+          "act": "isles",
+          "kinds": [
+            "cloud",
+            "floe"
+          ],
+          "count": 3,
+          "mats": [
+            7,
+            8
+          ],
+          "style": "cloud"
+        }
+      ],
+      "colours": [
+        {
+          "index": 4,
+          "hex": "#3ccf6e"
+        },
+        {
+          "index": 6,
+          "hex": "#ff9a3b"
+        },
+        {
+          "index": 7,
+          "hex": "#ffffff"
+        },
+        {
+          "index": 8,
+          "hex": "#cfe0f2"
+        },
+        {
+          "index": 9,
+          "hex": "#8b5a2b"
+        },
+        {
+          "index": 11,
+          "hex": "#8a5a34"
+        },
+        {
+          "index": 12,
+          "hex": "#8c8f96"
+        },
+        {
+          "index": 13,
+          "hex": "#2f8f3a"
+        },
+        {
+          "index": 15,
+          "hex": "#3a3a46"
+        }
+      ],
+      "see": "floating grassy islands with trees and dangling roots",
+      "tags": [
+        "cloud",
+        "forest",
+        "sky"
+      ],
+      "source": "levels/balloon-sky.json"
+    },
+    {
+      "id": "balloon-sky:fields",
+      "kind": "act",
+      "level": "balloon-sky",
+      "levelName": "Balloon Sky",
+      "act": "fields",
+      "name": "Patchwork Fields",
+      "y": [
+        0.04,
+        0.28
+      ],
+      "span": 0.24,
+      "difficulty": 2,
+      "gens": [
+        "relief",
+        "props",
+        "movers"
+      ],
+      "props": [
+        "windmill",
+        "balloon"
+      ],
+      "movers": [
+        "sails"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "fields",
+          "mats": [
+            4,
+            14,
+            10,
+            11,
+            13
+          ],
+          "style": "bands",
+          "depth": [
+            1,
+            2
+          ],
+          "coverage": 0.5,
+          "band": 5
+        },
+        {
+          "gen": "props",
+          "act": "fields",
+          "mats": [
+            7,
+            8,
+            1,
+            9
+          ],
+          "kinds": [
+            "windmill",
+            "balloon",
+            "windmill"
+          ],
+          "count": 6,
+          "scale": [
+            0.9,
+            1.1
+          ],
+          "anchor": "wall",
+          "kindMats": {
+            "balloon": [
+              5,
+              2,
+              9,
+              9,
+              6
+            ]
+          }
+        },
+        {
+          "gen": "movers",
+          "act": "fields",
+          "kinds": [
+            "sails"
+          ],
+          "style": "windmill",
+          "count": 2,
+          "mats": [
+            7,
+            9
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff4d4d"
+        },
+        {
+          "index": 2,
+          "hex": "#ffd93b"
+        },
+        {
+          "index": 4,
+          "hex": "#3ccf6e"
+        },
+        {
+          "index": 5,
+          "hex": "#a66bff"
+        },
+        {
+          "index": 6,
+          "hex": "#ff9a3b"
+        },
+        {
+          "index": 7,
+          "hex": "#ffffff"
+        },
+        {
+          "index": 8,
+          "hex": "#cfe0f2"
+        },
+        {
+          "index": 9,
+          "hex": "#8b5a2b"
+        },
+        {
+          "index": 10,
+          "hex": "#6fbf4a"
+        },
+        {
+          "index": 11,
+          "hex": "#8a5a34"
+        },
+        {
+          "index": 13,
+          "hex": "#2f8f3a"
+        },
+        {
+          "index": 14,
+          "hex": "#e8c95a"
+        }
+      ],
+      "see": "windmills on terraced patchwork fields as the ground rushes up",
+      "tags": [
+        "meadow",
+        "sky"
+      ],
+      "source": "levels/balloon-sky.json"
+    },
+    {
+      "id": "chroma-vortex:stair",
+      "kind": "act",
+      "level": "chroma-vortex",
+      "levelName": "Chroma Vortex",
+      "act": "stair",
+      "name": "Rainbow Stair",
+      "y": [
+        0.7,
+        0.93
+      ],
+      "span": 0.23,
+      "difficulty": 1,
+      "gens": [
+        "relief",
+        "spiral",
+        "props"
+      ],
+      "props": [
+        "stairs",
+        "pinwheel",
+        "spiralstair"
+      ],
+      "movers": [],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "stair",
+          "mats": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "style": "bands",
+          "depth": [
+            1,
+            2
+          ],
+          "coverage": 0.48,
+          "band": 3
+        },
+        {
+          "gen": "spiral",
+          "act": "stair",
+          "mats": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "arms": 1,
+          "pitch": 34,
+          "width": 6,
+          "thickness": 1,
+          "inner": 6,
+          "steps": 16,
+          "gaps": 0.35
+        },
+        {
+          "gen": "props",
+          "act": "stair",
+          "mats": [
+            3,
+            11,
+            5,
+            10
+          ],
+          "kinds": [
+            "stairs",
+            "pinwheel"
+          ],
+          "count": 7,
+          "scale": [
+            1.15,
+            1.4
+          ],
+          "kindMats": {
+            "pinwheel": [
+              1,
+              3,
+              5,
+              7,
+              12,
+              10
+            ]
+          }
+        },
+        {
+          "gen": "props",
+          "act": "stair",
+          "mats": [
+            5,
+            11,
+            10
+          ],
+          "kinds": [
+            "spiralstair"
+          ],
+          "count": 2,
+          "scale": [
+            1.1,
+            1.3
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff3b3b"
+        },
+        {
+          "index": 2,
+          "hex": "#ff8c1a"
+        },
+        {
+          "index": 3,
+          "hex": "#ffd60a"
+        },
+        {
+          "index": 4,
+          "hex": "#6fdc2f"
+        },
+        {
+          "index": 5,
+          "hex": "#1ecbe1"
+        },
+        {
+          "index": 6,
+          "hex": "#3a6bff"
+        },
+        {
+          "index": 7,
+          "hex": "#8f4bff"
+        },
+        {
+          "index": 8,
+          "hex": "#ff3fb4"
+        },
+        {
+          "index": 10,
+          "hex": "#f4f4ff"
+        },
+        {
+          "index": 11,
+          "hex": "#1a1530"
+        },
+        {
+          "index": 12,
+          "hex": "#ffe680",
+          "material": {
+            "emissive": 0.6
+          }
+        }
+      ],
+      "see": "a giant rainbow staircase spiralling round the open core, with floating stair fragments and pinwheels",
+      "tags": [
+        "toy"
+      ],
+      "source": "levels/chroma-vortex.json"
+    },
+    {
+      "id": "chroma-vortex:portals",
+      "kind": "act",
+      "level": "chroma-vortex",
+      "levelName": "Chroma Vortex",
+      "act": "portals",
+      "name": "Portal Rings",
+      "y": [
+        0.46,
+        0.7
+      ],
+      "span": 0.24,
+      "difficulty": 1,
+      "gens": [
+        "relief",
+        "props"
+      ],
+      "props": [
+        "portal",
+        "checker",
+        "stairs"
+      ],
+      "movers": [],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "portals",
+          "mats": [
+            7,
+            6,
+            8
+          ],
+          "style": "bands",
+          "depth": [
+            1,
+            2
+          ],
+          "coverage": 0.43,
+          "band": 4
+        },
+        {
+          "gen": "props",
+          "act": "portals",
+          "mats": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "kinds": [
+            "portal"
+          ],
+          "count": 6,
+          "scale": [
+            1,
+            1.15
+          ]
+        },
+        {
+          "gen": "props",
+          "act": "portals",
+          "mats": [
+            10,
+            11,
+            12
+          ],
+          "kinds": [
+            "checker",
+            "stairs"
+          ],
+          "count": 4,
+          "scale": [
+            1,
+            1.2
+          ],
+          "kindMats": {
+            "stairs": [
+              8,
+              11,
+              2,
+              10
+            ]
+          }
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff3b3b"
+        },
+        {
+          "index": 2,
+          "hex": "#ff8c1a"
+        },
+        {
+          "index": 3,
+          "hex": "#ffd60a"
+        },
+        {
+          "index": 4,
+          "hex": "#6fdc2f"
+        },
+        {
+          "index": 5,
+          "hex": "#1ecbe1"
+        },
+        {
+          "index": 6,
+          "hex": "#3a6bff"
+        },
+        {
+          "index": 7,
+          "hex": "#8f4bff"
+        },
+        {
+          "index": 8,
+          "hex": "#ff3fb4"
+        },
+        {
+          "index": 10,
+          "hex": "#f4f4ff"
+        },
+        {
+          "index": 11,
+          "hex": "#1a1530"
+        },
+        {
+          "index": 12,
+          "hex": "#ffe680",
+          "material": {
+            "emissive": 0.6
+          }
+        }
+      ],
+      "see": "colour-wheel portal rings to fall straight through, tumbling checker cubes",
+      "tags": [
+        "fabric",
+        "toy"
+      ],
+      "source": "levels/chroma-vortex.json"
+    },
+    {
+      "id": "chroma-vortex:pinwheels",
+      "kind": "act",
+      "level": "chroma-vortex",
+      "levelName": "Chroma Vortex",
+      "act": "pinwheels",
+      "name": "Pinwheel Gallery",
+      "y": [
+        0.22,
+        0.46
+      ],
+      "span": 0.24,
+      "difficulty": 1,
+      "gens": [
+        "relief",
+        "props",
+        "steps"
+      ],
+      "props": [
+        "pinwheel",
+        "stairs"
+      ],
+      "movers": [],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "pinwheels",
+          "mats": [
+            5,
+            4,
+            3
+          ],
+          "style": "bands",
+          "depth": [
+            1,
+            2
+          ],
+          "coverage": 0.43,
+          "band": 3
+        },
+        {
+          "gen": "props",
+          "act": "pinwheels",
+          "mats": [
+            1,
+            3,
+            5,
+            7,
+            12,
+            10
+          ],
+          "kinds": [
+            "pinwheel",
+            "stairs",
+            "pinwheel"
+          ],
+          "count": 8,
+          "scale": [
+            1.15,
+            1.4
+          ],
+          "kindMats": {
+            "stairs": [
+              6,
+              11,
+              4,
+              10
+            ]
+          }
+        },
+        {
+          "gen": "steps",
+          "act": "pinwheels",
+          "mats": [
+            4,
+            9
+          ],
+          "count": 1,
+          "depth": 2,
+          "run": 2,
+          "gaps": 0.2
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff3b3b"
+        },
+        {
+          "index": 3,
+          "hex": "#ffd60a"
+        },
+        {
+          "index": 4,
+          "hex": "#6fdc2f"
+        },
+        {
+          "index": 5,
+          "hex": "#1ecbe1"
+        },
+        {
+          "index": 6,
+          "hex": "#3a6bff"
+        },
+        {
+          "index": 7,
+          "hex": "#8f4bff"
+        },
+        {
+          "index": 9,
+          "hex": "#2a2350",
+          "material": {
+            "tex": "blocks"
+          }
+        },
+        {
+          "index": 10,
+          "hex": "#f4f4ff"
+        },
+        {
+          "index": 11,
+          "hex": "#1a1530"
+        },
+        {
+          "index": 12,
+          "hex": "#ffe680",
+          "material": {
+            "emissive": 0.6
+          }
+        }
+      ],
+      "see": "a gallery of giant spinning pinwheels and stair fragments",
+      "tags": [
+        "toy"
+      ],
+      "source": "levels/chroma-vortex.json"
+    },
+    {
+      "id": "chroma-vortex:checker",
+      "kind": "act",
+      "level": "chroma-vortex",
+      "levelName": "Chroma Vortex",
+      "act": "checker",
+      "name": "Checker Drop",
+      "y": [
+        0.04,
+        0.22
+      ],
+      "span": 0.18,
+      "difficulty": 1,
+      "gens": [
+        "relief",
+        "props",
+        "fx"
+      ],
+      "props": [
+        "checker",
+        "portal"
+      ],
+      "movers": [],
+      "fx": [
+        "glow"
+      ],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "checker",
+          "mats": [
+            10,
+            11
+          ],
+          "style": "bands",
+          "depth": [
+            1,
+            2
+          ],
+          "coverage": 0.53,
+          "band": 2
+        },
+        {
+          "gen": "props",
+          "act": "checker",
+          "mats": [
+            10,
+            11,
+            12
+          ],
+          "kinds": [
+            "checker",
+            "portal",
+            "checker"
+          ],
+          "count": 7,
+          "scale": [
+            1.15,
+            1.4
+          ],
+          "kindMats": {
+            "portal": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "gen": "fx",
+          "act": "checker",
+          "kinds": [
+            "glow"
+          ],
+          "count": 4,
+          "color": "#ffe680"
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff3b3b"
+        },
+        {
+          "index": 2,
+          "hex": "#ff8c1a"
+        },
+        {
+          "index": 3,
+          "hex": "#ffd60a"
+        },
+        {
+          "index": 4,
+          "hex": "#6fdc2f"
+        },
+        {
+          "index": 5,
+          "hex": "#1ecbe1"
+        },
+        {
+          "index": 6,
+          "hex": "#3a6bff"
+        },
+        {
+          "index": 7,
+          "hex": "#8f4bff"
+        },
+        {
+          "index": 8,
+          "hex": "#ff3fb4"
+        },
+        {
+          "index": 10,
+          "hex": "#f4f4ff"
+        },
+        {
+          "index": 11,
+          "hex": "#1a1530"
+        },
+        {
+          "index": 12,
+          "hex": "#ffe680",
+          "material": {
+            "emissive": 0.6
+          }
+        }
+      ],
+      "see": "checkerboard dice tumbling above the carpet, one last portal",
+      "tags": [
+        "dark",
+        "fabric",
+        "toy"
+      ],
+      "source": "levels/chroma-vortex.json"
+    },
+    {
+      "id": "deep-mine:headframe",
+      "kind": "act",
+      "level": "deep-mine",
+      "levelName": "Deep Mine",
+      "act": "headframe",
+      "name": "Timber Headframe",
+      "y": [
+        0.74,
+        0.93
+      ],
+      "span": 0.19,
+      "difficulty": 3,
+      "gens": [
+        "relief",
+        "beams",
+        "props",
+        "movers",
+        "fx"
+      ],
+      "props": [
+        "winch",
+        "lantern",
+        "scaffold"
+      ],
+      "movers": [
+        "pendulum"
+      ],
+      "fx": [
+        "sconce",
+        "brazier"
+      ],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "headframe",
+          "mats": [
+            3,
+            4,
+            7
+          ],
+          "style": "rock",
+          "depth": [
+            1,
+            2
+          ],
+          "coverage": 0.35,
+          "vein": 12
+        },
+        {
+          "gen": "beams",
+          "act": "headframe",
+          "mats": [
+            1,
+            2
+          ],
+          "count": 6,
+          "thickness": 2,
+          "posts": true,
+          "lantern": 6,
+          "lanternChance": 0.5
+        },
+        {
+          "gen": "props",
+          "act": "headframe",
+          "mats": [
+            1,
+            11,
+            9,
+            12
+          ],
+          "kinds": [
+            "winch",
+            "lantern",
+            "scaffold"
+          ],
+          "count": 7,
+          "scale": [
+            1,
+            1.2
+          ],
+          "anchor": "wall",
+          "kindMats": {
+            "lantern": [
+              6,
+              7,
+              1
+            ],
+            "scaffold": [
+              1,
+              5,
+              2
+            ]
+          }
+        },
+        {
+          "gen": "movers",
+          "act": "headframe",
+          "kinds": [
+            "pendulum"
+          ],
+          "count": 2,
+          "mats": [
+            9,
+            1
+          ]
+        },
+        {
+          "gen": "fx",
+          "act": "headframe",
+          "kinds": [
+            "sconce",
+            "brazier"
+          ],
+          "count": 4,
+          "mats": [
+            7,
+            6
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#6b4a2b"
+        },
+        {
+          "index": 2,
+          "hex": "#4a3220"
+        },
+        {
+          "index": 3,
+          "hex": "#6e6a64"
+        },
+        {
+          "index": 4,
+          "hex": "#4b4843"
+        },
+        {
+          "index": 5,
+          "hex": "#8a5a3c"
+        },
+        {
+          "index": 6,
+          "hex": "#ffa040",
+          "material": {
+            "emissive": 1,
+            "tex": "none",
+            "anim": "flicker"
+          }
+        },
+        {
+          "index": 7,
+          "hex": "#3a3a3e"
+        },
+        {
+          "index": 9,
+          "hex": "#5a6470"
+        },
+        {
+          "index": 11,
+          "hex": "#c9a66b"
+        },
+        {
+          "index": 12,
+          "hex": "#e8c040",
+          "material": {
+            "emissive": 0.35
+          }
+        }
+      ],
+      "see": "timber cross-beams, wall winches and hanging lanterns at the top of the shaft",
+      "tags": [
+        "brass",
+        "lantern",
+        "mine",
+        "rock",
+        "timber"
+      ],
+      "source": "levels/deep-mine.json"
+    },
+    {
+      "id": "deep-mine:scaffolds",
+      "kind": "act",
+      "level": "deep-mine",
+      "levelName": "Deep Mine",
+      "act": "scaffolds",
+      "name": "Scaffold Shafts",
+      "y": [
+        0.5,
+        0.74
+      ],
+      "span": 0.24,
+      "difficulty": 3,
+      "gens": [
+        "relief",
+        "props",
+        "shelves",
+        "movers"
+      ],
+      "props": [
+        "scaffold",
+        "lantern",
+        "minecart"
+      ],
+      "movers": [
+        "piston",
+        "gate"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "scaffolds",
+          "mats": [
+            3,
+            4,
+            5
+          ],
+          "style": "bands",
+          "depth": [
+            1,
+            2
+          ],
+          "coverage": 0.4,
+          "band": 5
+        },
+        {
+          "gen": "props",
+          "act": "scaffolds",
+          "mats": [
+            1,
+            5,
+            2
+          ],
+          "kinds": [
+            "scaffold",
+            "lantern",
+            "minecart"
+          ],
+          "count": 8,
+          "scale": [
+            1.1,
+            1.35
+          ],
+          "kindMats": {
+            "lantern": [
+              6,
+              7,
+              1
+            ],
+            "minecart": [
+              1,
+              2,
+              7,
+              9,
+              12
+            ]
+          }
+        },
+        {
+          "gen": "shelves",
+          "act": "scaffolds",
+          "mats": [
+            1,
+            2
+          ],
+          "count": 5,
+          "depth": [
+            2,
+            4
+          ],
+          "width": [
+            4,
+            8
+          ]
+        },
+        {
+          "gen": "movers",
+          "act": "scaffolds",
+          "kinds": [
+            "piston",
+            "gate"
+          ],
+          "count": 4,
+          "mats": [
+            1,
+            2
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#6b4a2b"
+        },
+        {
+          "index": 2,
+          "hex": "#4a3220"
+        },
+        {
+          "index": 3,
+          "hex": "#6e6a64"
+        },
+        {
+          "index": 4,
+          "hex": "#4b4843"
+        },
+        {
+          "index": 5,
+          "hex": "#8a5a3c"
+        },
+        {
+          "index": 6,
+          "hex": "#ffa040",
+          "material": {
+            "emissive": 1,
+            "tex": "none",
+            "anim": "flicker"
+          }
+        },
+        {
+          "index": 7,
+          "hex": "#3a3a3e"
+        },
+        {
+          "index": 9,
+          "hex": "#5a6470"
+        },
+        {
+          "index": 12,
+          "hex": "#e8c040",
+          "material": {
+            "emissive": 0.35
+          }
+        }
+      ],
+      "see": "tall timber scaffold towers and a rail bridge spanning the shaft",
+      "tags": [
+        "lantern",
+        "mine",
+        "timber",
+        "tower"
+      ],
+      "source": "levels/deep-mine.json"
+    },
+    {
+      "id": "deep-mine:galleries",
+      "kind": "act",
+      "level": "deep-mine",
+      "levelName": "Deep Mine",
+      "act": "galleries",
+      "name": "Rail Galleries",
+      "y": [
+        0.28,
+        0.5
+      ],
+      "span": 0.22,
+      "difficulty": 3,
+      "gens": [
+        "relief",
+        "props",
+        "beams",
+        "movers"
+      ],
+      "props": [
+        "minecart",
+        "barrels",
+        "lantern",
+        "winch",
+        "brazier"
+      ],
+      "movers": [
+        "cart",
+        "piston"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "galleries",
+          "mats": [
+            4,
+            3,
+            7
+          ],
+          "style": "rock",
+          "depth": [
+            1,
+            3
+          ],
+          "coverage": 0.45,
+          "vein": 12,
+          "veinChance": 0.06
+        },
+        {
+          "gen": "props",
+          "act": "galleries",
+          "mats": [
+            1,
+            2,
+            7,
+            9,
+            12
+          ],
+          "kinds": [
+            "minecart",
+            "barrels",
+            "lantern",
+            "winch"
+          ],
+          "count": 10,
+          "scale": [
+            1,
+            1.2
+          ],
+          "kindMats": {
+            "barrels": [
+              5,
+              7,
+              2,
+              1
+            ],
+            "lantern": [
+              6,
+              7,
+              1
+            ],
+            "winch": [
+              1,
+              11,
+              9,
+              12
+            ]
+          }
+        },
+        {
+          "gen": "beams",
+          "act": "galleries",
+          "mats": [
+            1,
+            2
+          ],
+          "count": 5,
+          "thickness": 2,
+          "posts": true
+        },
+        {
+          "gen": "movers",
+          "act": "galleries",
+          "kinds": [
+            "cart",
+            "piston"
+          ],
+          "count": 5,
+          "mats": [
+            5,
+            1,
+            9
+          ]
+        },
+        {
+          "gen": "props",
+          "act": "galleries",
+          "mats": [
+            7,
+            6,
+            4
+          ],
+          "kinds": [
+            "brazier"
+          ],
+          "count": 3,
+          "anchor": "wall"
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#6b4a2b"
+        },
+        {
+          "index": 2,
+          "hex": "#4a3220"
+        },
+        {
+          "index": 3,
+          "hex": "#6e6a64"
+        },
+        {
+          "index": 4,
+          "hex": "#4b4843"
+        },
+        {
+          "index": 5,
+          "hex": "#8a5a3c"
+        },
+        {
+          "index": 6,
+          "hex": "#ffa040",
+          "material": {
+            "emissive": 1,
+            "tex": "none",
+            "anim": "flicker"
+          }
+        },
+        {
+          "index": 7,
+          "hex": "#3a3a3e"
+        },
+        {
+          "index": 9,
+          "hex": "#5a6470"
+        },
+        {
+          "index": 11,
+          "hex": "#c9a66b"
+        },
+        {
+          "index": 12,
+          "hex": "#e8c040",
+          "material": {
+            "emissive": 0.35
+          }
+        }
+      ],
+      "see": "rail galleries with ore-filled minecarts, barrels and winches",
+      "tags": [
+        "mine",
+        "rock",
+        "timber"
+      ],
+      "source": "levels/deep-mine.json"
+    },
+    {
+      "id": "deep-mine:cavern",
+      "kind": "act",
+      "level": "deep-mine",
+      "levelName": "Deep Mine",
+      "act": "cavern",
+      "name": "Flooded Crystal Cavern",
+      "y": [
+        0.04,
+        0.28
+      ],
+      "span": 0.24,
+      "difficulty": 3,
+      "gens": [
+        "relief",
+        "props",
+        "pillars",
+        "fx"
+      ],
+      "props": [
+        "crystals",
+        "lantern",
+        "barrels"
+      ],
+      "movers": [],
+      "fx": [
+        "brazier",
+        "fire",
+        "sconce"
+      ],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "cavern",
+          "mats": [
+            4,
+            7,
+            3
+          ],
+          "style": "rock",
+          "depth": [
+            1,
+            3
+          ],
+          "coverage": 0.5,
+          "vein": 10,
+          "veinChance": 0.05,
+          "ledges": 0
+        },
+        {
+          "gen": "props",
+          "act": "cavern",
+          "mats": [
+            10,
+            12,
+            4
+          ],
+          "kinds": [
+            "crystals",
+            "lantern",
+            "barrels",
+            "crystals"
+          ],
+          "count": 10,
+          "scale": [
+            1,
+            1.3
+          ],
+          "kindMats": {
+            "lantern": [
+              6,
+              7,
+              1
+            ],
+            "barrels": [
+              5,
+              7,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "gen": "pillars",
+          "act": "cavern",
+          "mats": [
+            4,
+            10
+          ],
+          "count": 6,
+          "radius": [
+            1,
+            1.8
+          ],
+          "length": [
+            5,
+            12
+          ],
+          "anchor": "wall",
+          "shape": "stalagmite"
+        },
+        {
+          "gen": "fx",
+          "act": "cavern",
+          "kinds": [
+            "brazier",
+            "fire",
+            "sconce"
+          ],
+          "count": 5,
+          "mats": [
+            7,
+            6
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#6b4a2b"
+        },
+        {
+          "index": 2,
+          "hex": "#4a3220"
+        },
+        {
+          "index": 3,
+          "hex": "#6e6a64"
+        },
+        {
+          "index": 4,
+          "hex": "#4b4843"
+        },
+        {
+          "index": 5,
+          "hex": "#8a5a3c"
+        },
+        {
+          "index": 6,
+          "hex": "#ffa040",
+          "material": {
+            "emissive": 1,
+            "tex": "none",
+            "anim": "flicker"
+          }
+        },
+        {
+          "index": 7,
+          "hex": "#3a3a3e"
+        },
+        {
+          "index": 10,
+          "hex": "#5fe3ff",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 12,
+          "hex": "#e8c040",
+          "material": {
+            "emissive": 0.35
+          }
+        }
+      ],
+      "see": "a flooded cavern of glowing crystal geodes and stalagmites",
+      "tags": [
+        "cave",
+        "crystal",
+        "glow",
+        "lantern",
+        "rock",
+        "water"
+      ],
+      "source": "levels/deep-mine.json"
+    },
+    {
+      "id": "frost-watchers:throat",
+      "kind": "act",
+      "level": "frost-watchers",
+      "levelName": "Frost Watchers",
+      "act": "throat",
+      "name": "Icicle Throat",
+      "y": [
+        0.74,
+        0.93
+      ],
+      "span": 0.19,
+      "difficulty": 4,
+      "gens": [
+        "relief",
+        "props",
+        "pillars",
+        "movers"
+      ],
+      "props": [
+        "chandelier",
+        "icebridge"
+      ],
+      "movers": [
+        "blade"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "throat",
+          "mats": [
+            5,
+            4,
+            7
+          ],
+          "style": "ice",
+          "depth": [
+            1,
+            3
+          ],
+          "coverage": 0.37,
+          "spikeMat": 13,
+          "spikes": 0.35
+        },
+        {
+          "gen": "props",
+          "act": "throat",
+          "mats": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "kinds": [
+            "chandelier",
+            "icebridge"
+          ],
+          "count": 6,
+          "scale": [
+            1,
+            1.2
+          ],
+          "kindMats": {
+            "icebridge": [
+              5,
+              4,
+              7
+            ]
+          }
+        },
+        {
+          "gen": "pillars",
+          "act": "throat",
+          "mats": [
+            4,
+            5,
+            7
+          ],
+          "count": 8,
+          "radius": [
+            1,
+            2
+          ],
+          "length": [
+            6,
+            16
+          ],
+          "anchor": "wall",
+          "shape": "stalactite"
+        },
+        {
+          "gen": "movers",
+          "act": "throat",
+          "kinds": [
+            "blade"
+          ],
+          "count": 2,
+          "mats": [
+            7,
+            4
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 4,
+          "hex": "#a8d8f0"
+        },
+        {
+          "index": 5,
+          "hex": "#d6f0ff"
+        },
+        {
+          "index": 6,
+          "hex": "#142850"
+        },
+        {
+          "index": 7,
+          "hex": "#3ff0ff",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 13,
+          "hex": "#dffcff",
+          "material": {
+            "emissive": 0.45,
+            "hazard": true,
+            "alt": 5
+          }
+        }
+      ],
+      "see": "icicle chandeliers and arched ice bridges in a narrowing ice throat",
+      "tags": [
+        "cold",
+        "ice"
+      ],
+      "source": "levels/frost-watchers.json"
+    },
+    {
+      "id": "frost-watchers:watchers",
+      "kind": "act",
+      "level": "frost-watchers",
+      "levelName": "Frost Watchers",
+      "act": "watchers",
+      "name": "The Watchers",
+      "y": [
+        0.5,
+        0.74
+      ],
+      "span": 0.24,
+      "difficulty": 4,
+      "gens": [
+        "relief",
+        "props",
+        "movers",
+        "plates"
+      ],
+      "props": [
+        "eyebeast"
+      ],
+      "movers": [
+        "blade",
+        "piston"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "watchers",
+          "mats": [
+            5,
+            4,
+            7
+          ],
+          "style": "ice",
+          "depth": [
+            1,
+            2
+          ],
+          "coverage": 0.27,
+          "spikeMat": 13,
+          "spikes": 0.35
+        },
+        {
+          "gen": "props",
+          "act": "watchers",
+          "mats": [
+            1,
+            2,
+            3,
+            10,
+            7
+          ],
+          "kinds": [
+            "eyebeast"
+          ],
+          "count": 4,
+          "scale": [
+            1,
+            1.25
+          ],
+          "anchor": "wall"
+        },
+        {
+          "gen": "props",
+          "act": "watchers",
+          "mats": [
+            1,
+            2,
+            3,
+            10,
+            7
+          ],
+          "kinds": [
+            "eyebeast"
+          ],
+          "count": 1,
+          "scale": [
+            0.9,
+            1.05
+          ],
+          "anchor": "free"
+        },
+        {
+          "gen": "movers",
+          "act": "watchers",
+          "kinds": [
+            "blade",
+            "piston"
+          ],
+          "count": 5,
+          "mats": [
+            7,
+            4
+          ]
+        },
+        {
+          "gen": "plates",
+          "act": "watchers",
+          "mats": [
+            5,
+            4
+          ],
+          "count": 1,
+          "hole": [
+            0.3,
+            0.7
+          ],
+          "rim": 7
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#f4fbff"
+        },
+        {
+          "index": 2,
+          "hex": "#2f7fd8"
+        },
+        {
+          "index": 3,
+          "hex": "#0b1a3a"
+        },
+        {
+          "index": 4,
+          "hex": "#a8d8f0"
+        },
+        {
+          "index": 5,
+          "hex": "#d6f0ff"
+        },
+        {
+          "index": 7,
+          "hex": "#3ff0ff",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 10,
+          "hex": "#6c5a8a"
+        },
+        {
+          "index": 13,
+          "hex": "#dffcff",
+          "material": {
+            "emissive": 0.45,
+            "hazard": true,
+            "alt": 5
+          }
+        }
+      ],
+      "see": "giant hooded eyeballs staring up at the faller",
+      "tags": [
+        "ice"
+      ],
+      "source": "levels/frost-watchers.json"
+    },
+    {
+      "id": "frost-watchers:shipwreck",
+      "kind": "act",
+      "level": "frost-watchers",
+      "levelName": "Frost Watchers",
+      "act": "shipwreck",
+      "name": "Frozen Shipwreck",
+      "y": [
+        0.27,
+        0.5
+      ],
+      "span": 0.23,
+      "difficulty": 4,
+      "gens": [
+        "relief",
+        "props",
+        "movers"
+      ],
+      "props": [
+        "shiphull",
+        "icebridge",
+        "crystals"
+      ],
+      "movers": [
+        "blade",
+        "gate"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "shipwreck",
+          "mats": [
+            4,
+            5,
+            6
+          ],
+          "style": "bands",
+          "depth": [
+            1,
+            2
+          ],
+          "coverage": 0.37,
+          "band": 6
+        },
+        {
+          "gen": "props",
+          "act": "shipwreck",
+          "mats": [
+            9,
+            12,
+            12,
+            11,
+            5
+          ],
+          "kinds": [
+            "shiphull",
+            "icebridge",
+            "shiphull",
+            "crystals"
+          ],
+          "count": 6,
+          "scale": [
+            1,
+            1.2
+          ],
+          "kindMats": {
+            "icebridge": [
+              5,
+              4,
+              7
+            ],
+            "crystals": [
+              7,
+              1,
+              6
+            ]
+          }
+        },
+        {
+          "gen": "movers",
+          "act": "shipwreck",
+          "kinds": [
+            "blade",
+            "gate"
+          ],
+          "count": 4,
+          "mats": [
+            7,
+            9
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#f4fbff"
+        },
+        {
+          "index": 4,
+          "hex": "#a8d8f0"
+        },
+        {
+          "index": 5,
+          "hex": "#d6f0ff"
+        },
+        {
+          "index": 6,
+          "hex": "#142850"
+        },
+        {
+          "index": 7,
+          "hex": "#3ff0ff",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 9,
+          "hex": "#5b4636"
+        },
+        {
+          "index": 11,
+          "hex": "#d8dde6"
+        },
+        {
+          "index": 12,
+          "hex": "#3b2e26"
+        }
+      ],
+      "see": "a wooden ship frozen into the wall with torn sails, ice bridges and crystals",
+      "tags": [
+        "crystal",
+        "ice",
+        "ship",
+        "timber"
+      ],
+      "source": "levels/frost-watchers.json"
+    },
+    {
+      "id": "frost-watchers:floor",
+      "kind": "act",
+      "level": "frost-watchers",
+      "levelName": "Frost Watchers",
+      "act": "floor",
+      "name": "Glacier Floor",
+      "y": [
+        0.04,
+        0.27
+      ],
+      "span": 0.23,
+      "difficulty": 4,
+      "gens": [
+        "relief",
+        "props",
+        "pillars",
+        "plates",
+        "movers",
+        "fx"
+      ],
+      "props": [
+        "eyebeast",
+        "chandelier",
+        "crystals"
+      ],
+      "movers": [
+        "blade"
+      ],
+      "fx": [
+        "drip",
+        "glow"
+      ],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "floor",
+          "mats": [
+            5,
+            4,
+            7
+          ],
+          "style": "ice",
+          "depth": [
+            1,
+            3
+          ],
+          "coverage": 0.32,
+          "spikeMat": 13,
+          "spikes": 0.35
+        },
+        {
+          "gen": "props",
+          "act": "floor",
+          "mats": [
+            1,
+            2,
+            3,
+            10,
+            7
+          ],
+          "kinds": [
+            "eyebeast",
+            "chandelier",
+            "crystals"
+          ],
+          "count": 7,
+          "scale": [
+            0.9,
+            1.15
+          ],
+          "kindMats": {
+            "chandelier": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "crystals": [
+              7,
+              1,
+              6
+            ]
+          }
+        },
+        {
+          "gen": "pillars",
+          "act": "floor",
+          "mats": [
+            4,
+            5,
+            7
+          ],
+          "count": 6,
+          "radius": [
+            1,
+            2
+          ],
+          "length": [
+            5,
+            12
+          ],
+          "anchor": "any",
+          "shape": "stalagmite"
+        },
+        {
+          "gen": "plates",
+          "act": "floor",
+          "mats": [
+            5,
+            4
+          ],
+          "count": 2,
+          "hole": [
+            0.2,
+            0.6
+          ],
+          "rim": 7
+        },
+        {
+          "gen": "movers",
+          "act": "floor",
+          "kinds": [
+            "blade"
+          ],
+          "count": 3,
+          "mats": [
+            7,
+            4
+          ]
+        },
+        {
+          "gen": "fx",
+          "act": "floor",
+          "kinds": [
+            "drip",
+            "glow"
+          ],
+          "count": 6,
+          "color": "#e8f8ff"
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#f4fbff"
+        },
+        {
+          "index": 2,
+          "hex": "#2f7fd8"
+        },
+        {
+          "index": 3,
+          "hex": "#0b1a3a"
+        },
+        {
+          "index": 4,
+          "hex": "#a8d8f0"
+        },
+        {
+          "index": 5,
+          "hex": "#d6f0ff"
+        },
+        {
+          "index": 6,
+          "hex": "#142850"
+        },
+        {
+          "index": 7,
+          "hex": "#3ff0ff",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 10,
+          "hex": "#6c5a8a"
+        },
+        {
+          "index": 13,
+          "hex": "#dffcff",
+          "material": {
+            "emissive": 0.45,
+            "hazard": true,
+            "alt": 5
+          }
+        }
+      ],
+      "see": "the last eyes, chandeliers and crystals guarding the pool",
+      "tags": [
+        "crystal",
+        "glacier",
+        "ice",
+        "water"
+      ],
+      "source": "levels/frost-watchers.json"
+    },
+    {
+      "id": "neon-reef:canopy",
+      "kind": "act",
+      "level": "neon-reef",
+      "levelName": "Neon Reef",
+      "act": "canopy",
+      "name": "Kelp Canopy",
+      "y": [
+        0.74,
+        0.93
+      ],
+      "span": 0.19,
+      "difficulty": 4,
+      "gens": [
+        "relief",
+        "props",
+        "movers"
+      ],
+      "props": [
+        "kelp",
+        "jellyfish"
+      ],
+      "movers": [
+        "bob"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "canopy",
+          "mats": [
+            6,
+            5,
+            4,
+            1
+          ],
+          "style": "coral",
+          "depth": [
+            1,
+            3
+          ],
+          "coverage": 0.35
+        },
+        {
+          "gen": "props",
+          "act": "canopy",
+          "mats": [
+            11,
+            3,
+            7,
+            6
+          ],
+          "kinds": [
+            "kelp",
+            "jellyfish",
+            "kelp"
+          ],
+          "count": 10,
+          "scale": [
+            1,
+            1.2
+          ],
+          "kindMats": {
+            "jellyfish": [
+              12,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "gen": "movers",
+          "act": "canopy",
+          "kinds": [
+            "bob"
+          ],
+          "style": "jelly",
+          "count": 4,
+          "mats": [
+            12,
+            6
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff2bd6",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 2,
+          "hex": "#19f3ff",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 3,
+          "hex": "#9dff1f",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 4,
+          "hex": "#7a2cff",
+          "material": {
+            "emissive": 0.8
+          }
+        },
+        {
+          "index": 5,
+          "hex": "#14101c"
+        },
+        {
+          "index": 6,
+          "hex": "#2a1740"
+        },
+        {
+          "index": 7,
+          "hex": "#ff7a1a",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 11,
+          "hex": "#1f9e5a",
+          "material": {
+            "emissive": 0.35
+          }
+        },
+        {
+          "index": 12,
+          "hex": "#ff8ad8",
+          "material": {
+            "emissive": 0.7,
+            "anim": "pulse"
+          }
+        }
+      ],
+      "see": "tall glowing kelp and drifting giant jellyfish",
+      "tags": [
+        "coral",
+        "forest",
+        "glow",
+        "plant",
+        "reef"
+      ],
+      "source": "levels/neon-reef.json"
+    },
+    {
+      "id": "neon-reef:gardens",
+      "kind": "act",
+      "level": "neon-reef",
+      "levelName": "Neon Reef",
+      "act": "gardens",
+      "name": "Coral Gardens",
+      "y": [
+        0.52,
+        0.74
+      ],
+      "span": 0.22,
+      "difficulty": 4,
+      "gens": [
+        "relief",
+        "props",
+        "grid",
+        "movers"
+      ],
+      "props": [
+        "coraltree",
+        "clam"
+      ],
+      "movers": [
+        "piston"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "gardens",
+          "mats": [
+            6,
+            5,
+            4,
+            2
+          ],
+          "style": "coral",
+          "depth": [
+            1,
+            3
+          ],
+          "coverage": 0.4
+        },
+        {
+          "gen": "props",
+          "act": "gardens",
+          "mats": [
+            4,
+            1,
+            6
+          ],
+          "kinds": [
+            "coraltree",
+            "clam",
+            "coraltree"
+          ],
+          "count": 10,
+          "scale": [
+            1,
+            1.25
+          ],
+          "kindMats": {
+            "clam": [
+              4,
+              6,
+              9,
+              1
+            ]
+          }
+        },
+        {
+          "gen": "grid",
+          "act": "gardens",
+          "mats": [
+            5,
+            6,
+            2
+          ],
+          "count": 1,
+          "cell": 5,
+          "fill": 0.3
+        },
+        {
+          "gen": "movers",
+          "act": "gardens",
+          "kinds": [
+            "piston"
+          ],
+          "count": 3,
+          "mats": [
+            9,
+            4
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff2bd6",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 2,
+          "hex": "#19f3ff",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 4,
+          "hex": "#7a2cff",
+          "material": {
+            "emissive": 0.8
+          }
+        },
+        {
+          "index": 5,
+          "hex": "#14101c"
+        },
+        {
+          "index": 6,
+          "hex": "#2a1740"
+        },
+        {
+          "index": 9,
+          "hex": "#f4f0ff",
+          "material": {
+            "emissive": 0.8
+          }
+        }
+      ],
+      "see": "branching coral trees and giant open clams with pearls above a sponge lattice",
+      "tags": [
+        "coral",
+        "forest",
+        "glow",
+        "reef"
+      ],
+      "source": "levels/neon-reef.json"
+    },
+    {
+      "id": "neon-reef:trench",
+      "kind": "act",
+      "level": "neon-reef",
+      "levelName": "Neon Reef",
+      "act": "trench",
+      "name": "Anchor Trench",
+      "y": [
+        0.3,
+        0.52
+      ],
+      "span": 0.22,
+      "difficulty": 4,
+      "gens": [
+        "relief",
+        "props",
+        "movers"
+      ],
+      "props": [
+        "anchor",
+        "jellyfish",
+        "clam"
+      ],
+      "movers": [
+        "blade",
+        "bob"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "trench",
+          "mats": [
+            5,
+            6
+          ],
+          "style": "rock",
+          "depth": [
+            2,
+            4
+          ],
+          "coverage": 0.6,
+          "vein": 3,
+          "veinChance": 0.05
+        },
+        {
+          "gen": "props",
+          "act": "trench",
+          "mats": [
+            10,
+            7,
+            10
+          ],
+          "kinds": [
+            "anchor",
+            "jellyfish",
+            "clam"
+          ],
+          "count": 7,
+          "scale": [
+            1,
+            1.25
+          ],
+          "kindMats": {
+            "jellyfish": [
+              12,
+              1,
+              2
+            ],
+            "clam": [
+              4,
+              6,
+              9,
+              1
+            ]
+          }
+        },
+        {
+          "gen": "movers",
+          "act": "trench",
+          "kinds": [
+            "blade",
+            "bob"
+          ],
+          "style": "eel",
+          "count": 4,
+          "mats": [
+            7,
+            4
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff2bd6",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 2,
+          "hex": "#19f3ff",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 3,
+          "hex": "#9dff1f",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 4,
+          "hex": "#7a2cff",
+          "material": {
+            "emissive": 0.8
+          }
+        },
+        {
+          "index": 5,
+          "hex": "#14101c"
+        },
+        {
+          "index": 6,
+          "hex": "#2a1740"
+        },
+        {
+          "index": 7,
+          "hex": "#ff7a1a",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 9,
+          "hex": "#f4f0ff",
+          "material": {
+            "emissive": 0.8
+          }
+        },
+        {
+          "index": 10,
+          "hex": "#6a4a3a"
+        },
+        {
+          "index": 12,
+          "hex": "#ff8ad8",
+          "material": {
+            "emissive": 0.7,
+            "anim": "pulse"
+          }
+        }
+      ],
+      "see": "a dark trench with a huge rusted ship anchor, jellyfish and clams",
+      "tags": [
+        "dark",
+        "metal",
+        "reef",
+        "rock",
+        "ship",
+        "underwater"
+      ],
+      "source": "levels/neon-reef.json"
+    },
+    {
+      "id": "neon-reef:abyss",
+      "kind": "act",
+      "level": "neon-reef",
+      "levelName": "Neon Reef",
+      "act": "abyss",
+      "name": "Glowing Abyss",
+      "y": [
+        0.04,
+        0.3
+      ],
+      "span": 0.26,
+      "difficulty": 4,
+      "gens": [
+        "relief",
+        "props",
+        "plates",
+        "movers",
+        "fx"
+      ],
+      "props": [
+        "jellyfish",
+        "coraltree",
+        "kelp"
+      ],
+      "movers": [
+        "bob",
+        "gear"
+      ],
+      "fx": [
+        "glow"
+      ],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "abyss",
+          "mats": [
+            6,
+            5,
+            4,
+            3
+          ],
+          "style": "coral",
+          "depth": [
+            1,
+            3
+          ],
+          "coverage": 0.35
+        },
+        {
+          "gen": "props",
+          "act": "abyss",
+          "mats": [
+            12,
+            1,
+            2
+          ],
+          "kinds": [
+            "jellyfish",
+            "coraltree",
+            "kelp"
+          ],
+          "count": 8,
+          "scale": [
+            0.95,
+            1.2
+          ],
+          "kindMats": {
+            "coraltree": [
+              4,
+              3,
+              6
+            ],
+            "kelp": [
+              11,
+              3,
+              7,
+              6
+            ]
+          }
+        },
+        {
+          "gen": "plates",
+          "act": "abyss",
+          "mats": [
+            5,
+            6
+          ],
+          "count": 2,
+          "hole": [
+            0.3,
+            0.8
+          ],
+          "rim": 3
+        },
+        {
+          "gen": "movers",
+          "act": "abyss",
+          "kinds": [
+            "bob",
+            "gear"
+          ],
+          "style": "jelly",
+          "count": 4,
+          "mats": [
+            1,
+            4
+          ]
+        },
+        {
+          "gen": "fx",
+          "act": "abyss",
+          "kinds": [
+            "glow"
+          ],
+          "count": 5,
+          "color": "#19f3ff"
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff2bd6",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 2,
+          "hex": "#19f3ff",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 3,
+          "hex": "#9dff1f",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 4,
+          "hex": "#7a2cff",
+          "material": {
+            "emissive": 0.8
+          }
+        },
+        {
+          "index": 5,
+          "hex": "#14101c"
+        },
+        {
+          "index": 6,
+          "hex": "#2a1740"
+        },
+        {
+          "index": 7,
+          "hex": "#ff7a1a",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 11,
+          "hex": "#1f9e5a",
+          "material": {
+            "emissive": 0.35
+          }
+        },
+        {
+          "index": 12,
+          "hex": "#ff8ad8",
+          "material": {
+            "emissive": 0.7,
+            "anim": "pulse"
+          }
+        }
+      ],
+      "see": "the glowing abyss: jellyfish, coral trees and kelp above black sand",
+      "tags": [
+        "coral",
+        "dark",
+        "earth",
+        "forest",
+        "glow",
+        "plant",
+        "reef",
+        "underwater"
+      ],
+      "source": "levels/neon-reef.json"
+    },
+    {
+      "id": "sunken-clockwork-cathedral:belltower",
+      "kind": "act",
+      "level": "sunken-clockwork-cathedral",
+      "levelName": "Sunken Clockwork Cathedral",
+      "act": "belltower",
+      "name": "Bell Tower",
+      "y": [
+        0.74,
+        0.93
+      ],
+      "span": 0.19,
+      "difficulty": 5,
+      "gens": [
+        "relief",
+        "props",
+        "movers"
+      ],
+      "props": [
+        "chandelier",
+        "lantern",
+        "stairs"
+      ],
+      "movers": [
+        "pendulum"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "belltower",
+          "mats": [
+            3,
+            4,
+            7
+          ],
+          "style": "bands",
+          "depth": [
+            1,
+            2
+          ],
+          "coverage": 0.3
+        },
+        {
+          "gen": "props",
+          "act": "belltower",
+          "mats": [
+            1,
+            3,
+            9,
+            7,
+            10
+          ],
+          "kinds": [
+            "chandelier",
+            "lantern",
+            "stairs",
+            "chandelier"
+          ],
+          "count": 7,
+          "scale": [
+            1,
+            1.25
+          ]
+        },
+        {
+          "gen": "movers",
+          "act": "belltower",
+          "kinds": [
+            "pendulum"
+          ],
+          "count": 3,
+          "mats": [
+            1,
+            9
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#c9a24a"
+        },
+        {
+          "index": 3,
+          "hex": "#d9d6c4"
+        },
+        {
+          "index": 4,
+          "hex": "#1f5b66"
+        },
+        {
+          "index": 7,
+          "hex": "#3f7dff",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 9,
+          "hex": "#5d6468"
+        },
+        {
+          "index": 10,
+          "hex": "#a98b5c"
+        }
+      ],
+      "see": "The top of the tower: hanging chandeliers and lanterns on chains, broken stair fragments spiralling down past banded masonry",
+      "tags": [
+        "cathedral",
+        "glass",
+        "glow",
+        "lantern",
+        "stone",
+        "tower"
+      ],
+      "source": "levels/sunken-clockwork-cathedral.json"
+    },
+    {
+      "id": "sunken-clockwork-cathedral:gears",
+      "kind": "act",
+      "level": "sunken-clockwork-cathedral",
+      "levelName": "Sunken Clockwork Cathedral",
+      "act": "gears",
+      "name": "Gear Gallery",
+      "y": [
+        0.5,
+        0.74
+      ],
+      "span": 0.24,
+      "difficulty": 5,
+      "gens": [
+        "relief",
+        "props",
+        "movers"
+      ],
+      "props": [
+        "pinwheel",
+        "portal",
+        "checker"
+      ],
+      "movers": [
+        "gear",
+        "blade"
+      ],
+      "fx": [],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "gears",
+          "mats": [
+            4,
+            5,
+            7
+          ],
+          "style": "rock",
+          "depth": [
+            1,
+            3
+          ],
+          "coverage": 0.34
+        },
+        {
+          "gen": "props",
+          "act": "gears",
+          "mats": [
+            1,
+            2,
+            9,
+            7,
+            10
+          ],
+          "kinds": [
+            "pinwheel",
+            "portal",
+            "pinwheel",
+            "checker"
+          ],
+          "count": 7,
+          "scale": [
+            1,
+            1.3
+          ]
+        },
+        {
+          "gen": "movers",
+          "act": "gears",
+          "kinds": [
+            "gear",
+            "gear",
+            "blade"
+          ],
+          "style": "gear",
+          "count": 6,
+          "mats": [
+            1,
+            9
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#c9a24a"
+        },
+        {
+          "index": 2,
+          "hex": "#4fa58c"
+        },
+        {
+          "index": 4,
+          "hex": "#1f5b66"
+        },
+        {
+          "index": 5,
+          "hex": "#7fc7b2"
+        },
+        {
+          "index": 7,
+          "hex": "#3f7dff",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 9,
+          "hex": "#5d6468"
+        },
+        {
+          "index": 10,
+          "hex": "#a98b5c"
+        }
+      ],
+      "see": "The clock's works: giant toothed wheels, brass ring frames you fall through, counterweight blocks",
+      "tags": [
+        "brass",
+        "machine",
+        "stone"
+      ],
+      "source": "levels/sunken-clockwork-cathedral.json"
+    },
+    {
+      "id": "sunken-clockwork-cathedral:nave",
+      "kind": "act",
+      "level": "sunken-clockwork-cathedral",
+      "levelName": "Sunken Clockwork Cathedral",
+      "act": "nave",
+      "name": "Flooded Nave",
+      "y": [
+        0.27,
+        0.5
+      ],
+      "span": 0.23,
+      "difficulty": 5,
+      "gens": [
+        "relief",
+        "props",
+        "pillars",
+        "movers",
+        "fx"
+      ],
+      "props": [
+        "icebridge",
+        "anchor",
+        "kelp",
+        "portcullis",
+        "spiralstair"
+      ],
+      "movers": [
+        "pendulum",
+        "piston"
+      ],
+      "fx": [
+        "beam"
+      ],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "nave",
+          "mats": [
+            4,
+            3,
+            6
+          ],
+          "style": "rock",
+          "depth": [
+            1,
+            3
+          ],
+          "coverage": 0.36
+        },
+        {
+          "gen": "props",
+          "act": "nave",
+          "mats": [
+            3,
+            4,
+            9,
+            7,
+            10
+          ],
+          "kinds": [
+            "icebridge",
+            "anchor",
+            "kelp",
+            "icebridge"
+          ],
+          "count": 6,
+          "scale": [
+            1,
+            1.2
+          ]
+        },
+        {
+          "gen": "pillars",
+          "act": "nave",
+          "mats": [
+            3,
+            4
+          ],
+          "count": 5,
+          "radius": [
+            1,
+            1.8
+          ],
+          "length": [
+            6,
+            16
+          ],
+          "anchor": "wall",
+          "shape": "column"
+        },
+        {
+          "gen": "movers",
+          "act": "nave",
+          "kinds": [
+            "pendulum",
+            "piston"
+          ],
+          "count": 4,
+          "mats": [
+            9,
+            3
+          ]
+        },
+        {
+          "gen": "fx",
+          "act": "nave",
+          "kinds": [
+            "beam"
+          ],
+          "count": 4,
+          "mats": [
+            9,
+            7
+          ],
+          "color": "#7fc7ff"
+        },
+        {
+          "gen": "props",
+          "act": "nave",
+          "kinds": [
+            "portcullis",
+            "spiralstair"
+          ],
+          "count": 3,
+          "mats": [
+            9,
+            3,
+            1
+          ]
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#c9a24a"
+        },
+        {
+          "index": 3,
+          "hex": "#d9d6c4"
+        },
+        {
+          "index": 4,
+          "hex": "#1f5b66"
+        },
+        {
+          "index": 6,
+          "hex": "#b3263f"
+        },
+        {
+          "index": 7,
+          "hex": "#3f7dff",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 9,
+          "hex": "#5d6468"
+        },
+        {
+          "index": 10,
+          "hex": "#a98b5c"
+        }
+      ],
+      "see": "Stone arches bridging the shaft, a ship's anchor on its chain caught in the columns, the first kelp",
+      "tags": [
+        "cathedral",
+        "glass",
+        "plant",
+        "reef",
+        "ship",
+        "stained-light",
+        "stone",
+        "water"
+      ],
+      "source": "levels/sunken-clockwork-cathedral.json"
+    },
+    {
+      "id": "sunken-clockwork-cathedral:crypt",
+      "kind": "act",
+      "level": "sunken-clockwork-cathedral",
+      "levelName": "Sunken Clockwork Cathedral",
+      "act": "crypt",
+      "name": "Drowned Crypt",
+      "y": [
+        0.04,
+        0.27
+      ],
+      "span": 0.23,
+      "difficulty": 5,
+      "gens": [
+        "relief",
+        "props",
+        "movers",
+        "fx",
+        "plates"
+      ],
+      "props": [
+        "jellyfish",
+        "clam",
+        "coraltree",
+        "kelp"
+      ],
+      "movers": [
+        "gear",
+        "bob"
+      ],
+      "fx": [
+        "beam",
+        "glow"
+      ],
+      "layers": [
+        {
+          "gen": "relief",
+          "act": "crypt",
+          "mats": [
+            2,
+            5,
+            7
+          ],
+          "style": "coral",
+          "depth": [
+            1,
+            3
+          ],
+          "coverage": 0.4
+        },
+        {
+          "gen": "props",
+          "act": "crypt",
+          "mats": [
+            5,
+            6,
+            9,
+            7,
+            10
+          ],
+          "kinds": [
+            "jellyfish",
+            "clam",
+            "coraltree",
+            "kelp"
+          ],
+          "count": 6,
+          "scale": [
+            1,
+            1.2
+          ]
+        },
+        {
+          "gen": "movers",
+          "act": "crypt",
+          "kinds": [
+            "gear",
+            "bob"
+          ],
+          "count": 4,
+          "mats": [
+            1,
+            4
+          ]
+        },
+        {
+          "gen": "fx",
+          "act": "crypt",
+          "kinds": [
+            "beam",
+            "glow"
+          ],
+          "count": 4,
+          "mats": [
+            9,
+            7
+          ],
+          "color": "#7fc7ff"
+        },
+        {
+          "gen": "plates",
+          "act": "crypt",
+          "mats": [
+            3,
+            4
+          ],
+          "count": 1,
+          "hole": [
+            0.3,
+            0.7
+          ],
+          "rim": 7
+        }
+      ],
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#c9a24a"
+        },
+        {
+          "index": 2,
+          "hex": "#4fa58c"
+        },
+        {
+          "index": 3,
+          "hex": "#d9d6c4"
+        },
+        {
+          "index": 4,
+          "hex": "#1f5b66"
+        },
+        {
+          "index": 5,
+          "hex": "#7fc7b2"
+        },
+        {
+          "index": 6,
+          "hex": "#b3263f"
+        },
+        {
+          "index": 7,
+          "hex": "#3f7dff",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 9,
+          "hex": "#5d6468"
+        },
+        {
+          "index": 10,
+          "hex": "#a98b5c"
+        }
+      ],
+      "see": "The sea has won: jellyfish drifting between coral trees, giant clams with pearls, kelp columns rising from the silt",
+      "tags": [
+        "cathedral",
+        "coral",
+        "earth",
+        "forest",
+        "plant",
+        "reef",
+        "underwater"
+      ],
+      "source": "levels/sunken-clockwork-cathedral.json"
+    }
+  ],
+  "overlays": [
+    {
+      "id": "chroma-vortex:layer-13",
+      "kind": "overlay",
+      "level": "chroma-vortex",
+      "gen": "debris",
+      "y": [
+        0.05,
+        0.93
+      ],
+      "layer": {
+        "gen": "debris",
+        "y": [
+          0.05,
+          0.93
+        ],
+        "mats": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "density": 0.0008,
+        "cluster": [
+          1,
+          2
+        ]
+      },
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff3b3b"
+        },
+        {
+          "index": 2,
+          "hex": "#ff8c1a"
+        },
+        {
+          "index": 3,
+          "hex": "#ffd60a"
+        },
+        {
+          "index": 4,
+          "hex": "#6fdc2f"
+        },
+        {
+          "index": 5,
+          "hex": "#1ecbe1"
+        },
+        {
+          "index": 6,
+          "hex": "#3a6bff"
+        },
+        {
+          "index": 7,
+          "hex": "#8f4bff"
+        },
+        {
+          "index": 8,
+          "hex": "#ff3fb4"
+        }
+      ],
+      "source": "levels/chroma-vortex.json"
+    },
+    {
+      "id": "deep-mine:layer-18",
+      "kind": "overlay",
+      "level": "deep-mine",
+      "gen": "debris",
+      "y": [
+        0.05,
+        0.93
+      ],
+      "layer": {
+        "gen": "debris",
+        "y": [
+          0.05,
+          0.93
+        ],
+        "mats": [
+          3,
+          4,
+          6
+        ],
+        "density": 0.0008,
+        "cluster": [
+          1,
+          3
+        ]
+      },
+      "colours": [
+        {
+          "index": 3,
+          "hex": "#6e6a64"
+        },
+        {
+          "index": 4,
+          "hex": "#4b4843"
+        },
+        {
+          "index": 6,
+          "hex": "#ffa040",
+          "material": {
+            "emissive": 1,
+            "tex": "none",
+            "anim": "flicker"
+          }
+        }
+      ],
+      "source": "levels/deep-mine.json"
+    },
+    {
+      "id": "neon-reef:layer-15",
+      "kind": "overlay",
+      "level": "neon-reef",
+      "gen": "debris",
+      "y": [
+        0.05,
+        0.93
+      ],
+      "layer": {
+        "gen": "debris",
+        "y": [
+          0.05,
+          0.93
+        ],
+        "mats": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "density": 0.0015,
+        "cluster": [
+          1,
+          2
+        ]
+      },
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff2bd6",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 2,
+          "hex": "#19f3ff",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 3,
+          "hex": "#9dff1f",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 7,
+          "hex": "#ff7a1a",
+          "material": {
+            "emissive": 0.9
+          }
+        }
+      ],
+      "source": "levels/neon-reef.json"
+    },
+    {
+      "id": "sunken-clockwork-cathedral:layer-9",
+      "kind": "overlay",
+      "level": "sunken-clockwork-cathedral",
+      "gen": "debris",
+      "y": [
+        0.05,
+        0.93
+      ],
+      "layer": {
+        "gen": "debris",
+        "y": [
+          0.05,
+          0.93
+        ],
+        "mats": [
+          3,
+          7
+        ],
+        "density": 0.0009,
+        "cluster": [
+          1,
+          3
+        ]
+      },
+      "colours": [
+        {
+          "index": 3,
+          "hex": "#d9d6c4"
+        },
+        {
+          "index": 7,
+          "hex": "#3f7dff",
+          "material": {
+            "emissive": 0.9
+          }
+        }
+      ],
+      "source": "levels/sunken-clockwork-cathedral.json"
+    }
+  ],
+  "floors": [
+    {
+      "id": "balloon-sky:floor",
+      "kind": "floor",
+      "level": "balloon-sky",
+      "floorMat": 10,
+      "floor": {
+        "mats": [
+          10,
+          4,
+          13
+        ],
+        "rim": "basin",
+        "props": [
+          "windmill"
+        ],
+        "propCount": 2,
+        "propMats": {
+          "windmill": [
+            7,
+            8,
+            1,
+            9
+          ]
+        }
+      },
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff4d4d"
+        },
+        {
+          "index": 4,
+          "hex": "#3ccf6e"
+        },
+        {
+          "index": 7,
+          "hex": "#ffffff"
+        },
+        {
+          "index": 8,
+          "hex": "#cfe0f2"
+        },
+        {
+          "index": 9,
+          "hex": "#8b5a2b"
+        },
+        {
+          "index": 10,
+          "hex": "#6fbf4a"
+        },
+        {
+          "index": 13,
+          "hex": "#2f8f3a"
+        }
+      ],
+      "source": "levels/balloon-sky.json"
+    },
+    {
+      "id": "chroma-vortex:floor",
+      "kind": "floor",
+      "level": "chroma-vortex",
+      "floorMat": 9,
+      "floor": {
+        "mats": [
+          9,
+          11,
+          10
+        ],
+        "rim": "ring",
+        "props": [
+          "checker",
+          "spiralstair"
+        ],
+        "propMats": {
+          "checker": [
+            10,
+            11,
+            12
+          ],
+          "spiralstair": [
+            3,
+            11,
+            10
+          ]
+        },
+        "glow": "#ffe680"
+      },
+      "colours": [
+        {
+          "index": 3,
+          "hex": "#ffd60a"
+        },
+        {
+          "index": 9,
+          "hex": "#2a2350",
+          "material": {
+            "tex": "blocks"
+          }
+        },
+        {
+          "index": 10,
+          "hex": "#f4f4ff"
+        },
+        {
+          "index": 11,
+          "hex": "#1a1530"
+        },
+        {
+          "index": 12,
+          "hex": "#ffe680",
+          "material": {
+            "emissive": 0.6
+          }
+        }
+      ],
+      "source": "levels/chroma-vortex.json"
+    },
+    {
+      "id": "deep-mine:floor",
+      "kind": "floor",
+      "level": "deep-mine",
+      "floorMat": 8,
+      "floor": {
+        "mats": [
+          8,
+          4,
+          3
+        ],
+        "props": [
+          "barrels",
+          "crystals"
+        ],
+        "propMats": {
+          "barrels": [
+            5,
+            7,
+            2,
+            1
+          ],
+          "crystals": [
+            10,
+            12,
+            4
+          ]
+        },
+        "fire": 2,
+        "fireMats": [
+          7,
+          6,
+          4
+        ],
+        "glow": "#5fe3ff"
+      },
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#6b4a2b"
+        },
+        {
+          "index": 2,
+          "hex": "#4a3220"
+        },
+        {
+          "index": 3,
+          "hex": "#6e6a64"
+        },
+        {
+          "index": 4,
+          "hex": "#4b4843"
+        },
+        {
+          "index": 5,
+          "hex": "#8a5a3c"
+        },
+        {
+          "index": 6,
+          "hex": "#ffa040",
+          "material": {
+            "emissive": 1,
+            "tex": "none",
+            "anim": "flicker"
+          }
+        },
+        {
+          "index": 7,
+          "hex": "#3a3a3e"
+        },
+        {
+          "index": 8,
+          "hex": "#3b2f25"
+        },
+        {
+          "index": 10,
+          "hex": "#5fe3ff",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 12,
+          "hex": "#e8c040",
+          "material": {
+            "emissive": 0.35
+          }
+        }
+      ],
+      "source": "levels/deep-mine.json"
+    },
+    {
+      "id": "frost-watchers:floor",
+      "kind": "floor",
+      "level": "frost-watchers",
+      "floorMat": 8,
+      "floor": {
+        "mats": [
+          8,
+          5,
+          4
+        ],
+        "props": [
+          "crystals"
+        ],
+        "propMats": {
+          "crystals": [
+            7,
+            1,
+            6
+          ]
+        },
+        "glow": "#3ff0ff"
+      },
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#f4fbff"
+        },
+        {
+          "index": 4,
+          "hex": "#a8d8f0"
+        },
+        {
+          "index": 5,
+          "hex": "#d6f0ff"
+        },
+        {
+          "index": 6,
+          "hex": "#142850"
+        },
+        {
+          "index": 7,
+          "hex": "#3ff0ff",
+          "material": {
+            "emissive": 0.9
+          }
+        },
+        {
+          "index": 8,
+          "hex": "#e8f4fb"
+        }
+      ],
+      "source": "levels/frost-watchers.json"
+    },
+    {
+      "id": "neon-reef:floor",
+      "kind": "floor",
+      "level": "neon-reef",
+      "floorMat": 8,
+      "floor": {
+        "mats": [
+          8,
+          6,
+          5
+        ],
+        "props": [
+          "coraltree",
+          "clam"
+        ],
+        "propMats": {
+          "coraltree": [
+            4,
+            3,
+            6
+          ],
+          "clam": [
+            4,
+            6,
+            9,
+            1
+          ]
+        },
+        "glow": "#19f3ff"
+      },
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#ff2bd6",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 3,
+          "hex": "#9dff1f",
+          "material": {
+            "emissive": 1
+          }
+        },
+        {
+          "index": 4,
+          "hex": "#7a2cff",
+          "material": {
+            "emissive": 0.8
+          }
+        },
+        {
+          "index": 5,
+          "hex": "#14101c"
+        },
+        {
+          "index": 6,
+          "hex": "#2a1740"
+        },
+        {
+          "index": 8,
+          "hex": "#0a0a12"
+        },
+        {
+          "index": 9,
+          "hex": "#f4f0ff",
+          "material": {
+            "emissive": 0.8
+          }
+        }
+      ],
+      "source": "levels/neon-reef.json"
+    },
+    {
+      "id": "sunken-clockwork-cathedral:floor",
+      "kind": "floor",
+      "level": "sunken-clockwork-cathedral",
+      "floorMat": 8,
+      "floor": {
+        "mats": [
+          8,
+          4,
+          1
+        ],
+        "props": [
+          "spiralstair",
+          "portcullis"
+        ],
+        "propMats": {
+          "spiralstair": [
+            3,
+            9,
+            1
+          ],
+          "portcullis": [
+            9,
+            3
+          ]
+        },
+        "glow": "#3f7dff"
+      },
+      "colours": [
+        {
+          "index": 1,
+          "hex": "#c9a24a"
+        },
+        {
+          "index": 3,
+          "hex": "#d9d6c4"
+        },
+        {
+          "index": 4,
+          "hex": "#1f5b66"
+        },
+        {
+          "index": 8,
+          "hex": "#2a3a40"
+        },
+        {
+          "index": 9,
+          "hex": "#5d6468"
+        }
+      ],
+      "source": "levels/sunken-clockwork-cathedral.json"
+    }
+  ]
+}

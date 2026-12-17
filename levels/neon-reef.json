@@ -1,0 +1,251 @@
+{
+  "id": "neon-reef",
+  "name": "Neon Reef",
+  "blurb": "Dive through a black-light coral reef of glowing lattices and plankton.",
+  "difficulty": 4,
+  "size": [28, 360, 28],
+  "palette": [
+    "#ff2bd6",
+    "#19f3ff",
+    "#9dff1f",
+    "#7a2cff",
+    "#14101c",
+    "#2a1740",
+    "#ff7a1a",
+    "#0a0a12",
+    "#f4f0ff",
+    "#6a4a3a",
+    "#1f9e5a",
+    "#ff8ad8"
+  ],
+  "materials": [
+    {"emissive": 1},
+    {"emissive": 1},
+    {"emissive": 1},
+    {"emissive": 0.8},
+    {},
+    {},
+    {"emissive": 0.9},
+    {},
+    {"emissive": 0.8},
+    {},
+    {"emissive": 0.35},
+    {"emissive": 0.7, "anim": "pulse"}
+  ],
+  "floorMat": 8,
+  "edgeGlow": {"mat": 2, "chance": 0.3, "band": 1},
+  "floor": {
+    "mats": [8, 6, 5],
+    "props": ["coraltree", "clam"],
+    "propMats": {"coraltree": [4, 3, 6], "clam": [4, 6, 9, 1]},
+    "glow": "#19f3ff"
+  },
+  "theme": {
+    "sky": "#030208",
+    "fog": "#06040f",
+    "fogNear": 22,
+    "fogFar": 120,
+    "ambient": "#4a3a7a",
+    "sun": "#b080ff",
+    "wallTint": "#6a5a9a",
+    "waterColor": "#19f3ff",
+    "texScale": 9,
+    "textures": {
+      "wall": "assets/levels/neon-reef/wall.jpg",
+      "blocks": "assets/levels/neon-reef/blocks.jpg",
+      "floor": "assets/levels/neon-reef/floor.jpg"
+    },
+    "prompts": {
+      "wall": "seamless tileable texture, dark underwater reef rock wall under black light, glowing magenta cyan and lime fluorescent coral polyps and sea anemones on near-black stone, flat orthographic view, no text",
+      "blocks": "seamless tileable texture, porous brain-coral surface with tiny polyp holes, neutral light grey so it can be tinted, flat even lighting, orthographic, no text",
+      "floor": "seamless top-down texture of dark volcanic sea-floor sand with scattered fluorescent shells and glowing plankton specks, near-black, no text"
+    },
+    "visibility": {"range": 15, "pulseEvery": 3.2, "pulseLen": 0.45, "glow": true},
+    "wallAnim": {"mode": "caustics", "speed": [0.3, 0.2], "strength": 0.4, "color": "#19f3ff"}
+  },
+  "acts": [
+    {"id": "canopy", "name": "Kelp Canopy", "y": [0.74, 0.93]},
+    {"id": "gardens", "name": "Coral Gardens", "y": [0.52, 0.74]},
+    {"id": "trench", "name": "Anchor Trench", "y": [0.3, 0.52]},
+    {"id": "abyss", "name": "Glowing Abyss", "y": [0.04, 0.3]}
+  ],
+  "layers": [
+    {"gen": "relief", "act": "canopy", "mats": [6, 5, 4, 1], "style": "coral", "depth": [1, 3], "coverage": 0.35},
+    {
+      "gen": "props",
+      "act": "canopy",
+      "mats": [11, 3, 7, 6],
+      "kinds": ["kelp", "jellyfish", "kelp"],
+      "count": 10,
+      "scale": [1, 1.2],
+      "kindMats": {"jellyfish": [12, 1, 2]}
+    },
+    {"gen": "movers", "act": "canopy", "kinds": ["bob"], "style": "jelly", "count": 4, "mats": [12, 6]},
+    {"gen": "relief", "act": "gardens", "mats": [6, 5, 4, 2], "style": "coral", "depth": [1, 3], "coverage": 0.4},
+    {
+      "gen": "props",
+      "act": "gardens",
+      "mats": [4, 1, 6],
+      "kinds": ["coraltree", "clam", "coraltree"],
+      "count": 10,
+      "scale": [1, 1.25],
+      "kindMats": {"clam": [4, 6, 9, 1]}
+    },
+    {"gen": "grid", "act": "gardens", "mats": [5, 6, 2], "count": 1, "cell": 5, "fill": 0.3},
+    {"gen": "movers", "act": "gardens", "kinds": ["piston"], "count": 3, "mats": [9, 4]},
+    {
+      "gen": "relief",
+      "act": "trench",
+      "mats": [5, 6],
+      "style": "rock",
+      "depth": [2, 4],
+      "coverage": 0.6,
+      "vein": 3,
+      "veinChance": 0.05
+    },
+    {
+      "gen": "props",
+      "act": "trench",
+      "mats": [10, 7, 10],
+      "kinds": ["anchor", "jellyfish", "clam"],
+      "count": 7,
+      "scale": [1, 1.25],
+      "kindMats": {"jellyfish": [12, 1, 2], "clam": [4, 6, 9, 1]}
+    },
+    {"gen": "movers", "act": "trench", "kinds": ["blade", "bob"], "style": "eel", "count": 4, "mats": [7, 4]},
+    {"gen": "relief", "act": "abyss", "mats": [6, 5, 4, 3], "style": "coral", "depth": [1, 3], "coverage": 0.35},
+    {
+      "gen": "props",
+      "act": "abyss",
+      "mats": [12, 1, 2],
+      "kinds": ["jellyfish", "coraltree", "kelp"],
+      "count": 8,
+      "scale": [0.95, 1.2],
+      "kindMats": {"coraltree": [4, 3, 6], "kelp": [11, 3, 7, 6]}
+    },
+    {"gen": "plates", "act": "abyss", "mats": [5, 6], "count": 2, "hole": [0.3, 0.8], "rim": 3},
+    {"gen": "movers", "act": "abyss", "kinds": ["bob", "gear"], "style": "jelly", "count": 4, "mats": [1, 4]},
+    {"gen": "fx", "act": "abyss", "kinds": ["glow"], "count": 5, "color": "#19f3ff"},
+    {"gen": "debris", "y": [0.05, 0.93], "mats": [1, 2, 3, 7], "density": 0.0015, "cluster": [1, 2]},
+    {
+      "gen": "wallart",
+      "act": "gardens",
+      "mats": [1, 2, 3],
+      "clean": {"passes": 1, "minRegion": 3},
+      "classes": [{"name": "coral", "when": {"s": [0.5, 1], "v": [0.6, 1]}, "depth": [1, 2], "mat": 6}]
+    },
+    {
+      "gen": "wallart",
+      "act": "abyss",
+      "mats": [1, 2, 3],
+      "clean": {"passes": 1, "minRegion": 4},
+      "classes": [{"name": "coral", "when": {"s": [0.5, 1], "v": [0.6, 1]}, "depth": [1, 1], "mat": 6}]
+    },
+    {
+      "gen": "veil",
+      "act": "trench",
+      "style": "ink",
+      "color": "#140a24",
+      "density": 0.7,
+      "count": 1,
+      "thickness": [8, 12],
+      "drift": [0.2, 0.1]
+    },
+    {
+      "gen": "veil",
+      "act": "canopy",
+      "style": "mist",
+      "color": "#2a5a70",
+      "density": 0.4,
+      "count": 1,
+      "thickness": [8, 12],
+      "drift": [-0.3, 0.2]
+    },
+    {"gen": "dressing", "act": "canopy", "models": ["barnacles", "vines"], "count": 6},
+    {"gen": "dressing", "act": "gardens", "models": ["barnacles"], "count": 6},
+    {"gen": "dressing", "act": "trench", "models": ["barnacles"], "count": 6},
+    {"gen": "dressing", "act": "abyss", "models": ["barnacles"], "count": 5},
+    {"gen": "movers", "act": "trench", "timed": true, "kinds": ["sweeper"], "count": 1, "mats": [1, 4], "style": "eel"},
+    {
+      "gen": "wind",
+      "y": [0.1, 0.9],
+      "count": 1,
+      "strength": [2.6, 3.2],
+      "thickness": [16, 22],
+      "style": "current",
+      "color": "#7fe0ff"
+    },
+    {
+      "gen": "wind",
+      "act": "trench",
+      "count": 1,
+      "strength": [2.4, 3],
+      "thickness": [16, 20],
+      "style": "current",
+      "color": "#7fe0ff"
+    }
+  ],
+  "scene": {
+    "pool": {"at": [0.5, 0.5]},
+    "maxHeight": 3,
+    "clean": {"passes": 1, "minRegion": 2},
+    "classes": [
+      {
+        "name": "vortex",
+        "color": "#19f3ff",
+        "force": {"pool": [0, 5.2]},
+        "height": 0,
+        "as": "water",
+        "walk": true,
+        "walkHeight": 0
+      },
+      {
+        "name": "anemone",
+        "color": "#ff2bd6",
+        "when": [{"h": [270, 335], "s": [0.4, 1], "v": [0.42, 1]}, {"h": [165, 200], "s": [0.45, 1], "v": [0.45, 1]}],
+        "where": {"pool": [5.2, 99]},
+        "minRegion": 2,
+        "height": 1,
+        "mat": 4,
+        "feature": {"models": ["anemone", "coral_branch"], "colors": {"body": "paint", "coral": "paint"}, "max": 6},
+        "scatter": [
+          {
+            "what": "model",
+            "models": ["coral_fan", "anemone"],
+            "count": 6,
+            "spacing": 2,
+            "walkGap": 0,
+            "colors": {"coral": "paint", "tentacle": "paint"}
+          },
+          {"what": "glow", "perRegion": 1, "spacing": 3, "color": "#ff2bd6", "glowSize": 3}
+        ]
+      },
+      {
+        "name": "shell",
+        "color": "#9a6aff",
+        "when": [{"h": [245, 300], "s": [0.4, 1], "v": [0.3, 0.6]}, {"h": [10, 40], "s": [0.4, 1], "v": [0.3, 0.7]}],
+        "where": {"pool": [5.2, 99]},
+        "minRegion": 1,
+        "height": 1,
+        "mat": 6,
+        "feature": {"models": ["clam"], "max": 2}
+      },
+      {
+        "name": "seabed",
+        "color": "#1a2a40",
+        "height": 1,
+        "jitter": 1,
+        "walk": true,
+        "walkHeight": 1,
+        "mat": 8,
+        "scatter": [
+          {"what": "model", "models": ["starfish", "shell"], "count": 8, "spacing": 3, "walkGap": 0},
+          {"what": "model", "model": "urchin", "count": 4, "spacing": 4},
+          {"what": "model", "models": ["tube_sponge", "coral_branch"], "count": 5, "spacing": 4},
+          {"what": "model", "model": "kelp", "count": 5, "spacing": 4, "where": {"wall": [0, 3]}},
+          {"what": "model", "model": "clam", "count": 2, "spacing": 6}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "id": "chroma-vortex",
+  "name": "Chroma Vortex",
+  "blurb": "Corkscrew down a rainbow spiral staircase into the indigo dark.",
+  "difficulty": 1,
+  "size": [28, 360, 28],
+  "palette": [
+    "#ff3b3b",
+    "#ff8c1a",
+    "#ffd60a",
+    "#6fdc2f",
+    "#1ecbe1",
+    "#3a6bff",
+    "#8f4bff",
+    "#ff3fb4",
+    "#2a2350",
+    "#f4f4ff",
+    "#1a1530",
+    "#ffe680"
+  ],
+  "materials": [{}, {}, {}, {}, {}, {}, {}, {}, {"tex": "blocks"}, {}, {}, {"emissive": 0.6}],
+  "floorMat": 9,
+  "floor": {
+    "mats": [9, 11, 10],
+    "rim": "ring",
+    "props": ["checker", "spiralstair"],
+    "propMats": {"checker": [10, 11, 12], "spiralstair": [3, 11, 10]},
+    "glow": "#ffe680"
+  },
+  "theme": {
+    "sky": "#0d0b26",
+    "fog": "#0d0b26",
+    "fogNear": 40,
+    "fogFar": 190,
+    "ambient": "#9a90d0",
+    "sun": "#ffffff",
+    "wallTint": "#8c84c8",
+    "waterColor": "#3fa9ff",
+    "texScale": 12,
+    "textures": {
+      "wall": "assets/levels/chroma-vortex/wall.jpg",
+      "blocks": "assets/levels/chroma-vortex/blocks.jpg",
+      "floor": "assets/levels/chroma-vortex/floor.jpg"
+    },
+    "prompts": {
+      "wall": "seamless tileable texture, deep indigo night-sky wall of soft knitted wool blocks with faint glowing star stitches, flat even lighting, top-down orthographic, no perspective, no text",
+      "blocks": "seamless tileable texture, close-up of soft felted wool fabric with visible knit stitches and fibres, pure white-to-light-grey neutral colour so it can be tinted, flat even lighting, orthographic, no text",
+      "floor": "seamless top-down texture of dark indigo woolen carpet with a subtle concentric rainbow swirl pattern, chunky pixel-art feel, flat lighting, no text"
+    },
+    "wallAnim": {"mode": "hue", "speed": [0.05, 0], "strength": 0.4}
+  },
+  "acts": [
+    {"id": "stair", "name": "Rainbow Stair", "y": [0.7, 0.93]},
+    {"id": "portals", "name": "Portal Rings", "y": [0.46, 0.7]},
+    {"id": "pinwheels", "name": "Pinwheel Gallery", "y": [0.22, 0.46]},
+    {"id": "checker", "name": "Checker Drop", "y": [0.04, 0.22]}
+  ],
+  "layers": [
+    {
+      "gen": "relief",
+      "act": "stair",
+      "mats": [1, 2, 3, 4, 5, 6, 7, 8],
+      "style": "bands",
+      "depth": [1, 2],
+      "coverage": 0.48,
+      "band": 3
+    },
+    {
+      "gen": "spiral",
+      "act": "stair",
+      "mats": [1, 2, 3, 4, 5, 6, 7, 8],
+      "arms": 1,
+      "pitch": 34,
+      "width": 6,
+      "thickness": 1,
+      "inner": 6,
+      "steps": 16,
+      "gaps": 0.35
+    },
+    {
+      "gen": "props",
+      "act": "stair",
+      "mats": [3, 11, 5, 10],
+      "kinds": ["stairs", "pinwheel"],
+      "count": 7,
+      "scale": [1.15, 1.4],
+      "kindMats": {"pinwheel": [1, 3, 5, 7, 12, 10]}
+    },
+    {"gen": "props", "act": "stair", "mats": [5, 11, 10], "kinds": ["spiralstair"], "count": 2, "scale": [1.1, 1.3]},
+    {"gen": "relief", "act": "portals", "mats": [7, 6, 8], "style": "bands", "depth": [1, 2], "coverage": 0.43, "band": 4},
+    {"gen": "props", "act": "portals", "mats": [1, 2, 3, 4, 5, 6, 7, 8], "kinds": ["portal"], "count": 6, "scale": [1, 1.15]},
+    {
+      "gen": "props",
+      "act": "portals",
+      "mats": [10, 11, 12],
+      "kinds": ["checker", "stairs"],
+      "count": 4,
+      "scale": [1, 1.2],
+      "kindMats": {"stairs": [8, 11, 2, 10]}
+    },
+    {"gen": "relief", "act": "pinwheels", "mats": [5, 4, 3], "style": "bands", "depth": [1, 2], "coverage": 0.43, "band": 3},
+    {
+      "gen": "props",
+      "act": "pinwheels",
+      "mats": [1, 3, 5, 7, 12, 10],
+      "kinds": ["pinwheel", "stairs", "pinwheel"],
+      "count": 8,
+      "scale": [1.15, 1.4],
+      "kindMats": {"stairs": [6, 11, 4, 10]}
+    },
+    {"gen": "steps", "act": "pinwheels", "mats": [4, 9], "count": 1, "depth": 2, "run": 2, "gaps": 0.2},
+    {"gen": "relief", "act": "checker", "mats": [10, 11], "style": "bands", "depth": [1, 2], "coverage": 0.53, "band": 2},
+    {
+      "gen": "props",
+      "act": "checker",
+      "mats": [10, 11, 12],
+      "kinds": ["checker", "portal", "checker"],
+      "count": 7,
+      "scale": [1.15, 1.4],
+      "kindMats": {"portal": [1, 2, 3, 4, 5, 6, 7, 8]}
+    },
+    {"gen": "fx", "act": "checker", "kinds": ["glow"], "count": 4, "color": "#ffe680"},
+    {"gen": "debris", "y": [0.05, 0.93], "mats": [1, 2, 3, 4, 5, 6, 7, 8], "density": 0.0008, "cluster": [1, 2]},
+    {
+      "gen": "veil",
+      "act": "portals",
+      "style": "mist",
+      "color": "#ff3fb4",
+      "density": 0.4,
+      "count": 1,
+      "thickness": [8, 12],
+      "drift": [0.3, 0.2]
+    },
+    {
+      "gen": "veil",
+      "act": "stair",
+      "style": "mist",
+      "color": "#1ecbe1",
+      "density": 0.4,
+      "count": 1,
+      "thickness": [8, 12],
+      "drift": [-0.3, 0.2]
+    },
+    {"gen": "dressing", "act": "stair", "models": ["sign_arrow"], "count": 4},
+    {"gen": "dressing", "act": "pinwheels", "models": ["sign_arrow", "vines"], "count": 5}
+  ],
+  "scene": {
+    "pool": {"at": [0.5, 0.5]},
+    "maxHeight": 4,
+    "clean": {"passes": 1, "minRegion": 3},
+    "classes": [
+      {"name": "eye", "color": "#ffffff", "force": {"pool": [0, 4.2]}, "height": 0, "walk": true, "walkHeight": 0},
+      {
+        "name": "red",
+        "color": "#ff3b3b",
+        "when": [{"h": [330, 12], "s": [0.6, 1], "v": [0.4, 1]}],
+        "height": 1,
+        "walk": true,
+        "walkHeight": 8,
+        "mat": 1
+      },
+      {
+        "name": "orange",
+        "color": "#ff8c1a",
+        "when": {"h": [12, 38], "s": [0.6, 1], "v": [0.45, 1]},
+        "height": 2,
+        "walk": true,
+        "walkHeight": 8,
+        "mat": 2
+      },
+      {
+        "name": "yellow",
+        "color": "#ffd60a",
+        "when": {"h": [38, 70], "s": [0.6, 1], "v": [0.45, 1]},
+        "keep": true,
+        "minRegion": 2,
+        "height": 3,
+        "walk": true,
+        "walkHeight": 8,
+        "mat": 3
+      },
+      {
+        "name": "green",
+        "color": "#6fdc2f",
+        "when": {"h": [70, 155], "s": [0.6, 1], "v": [0.35, 1]},
+        "height": 4,
+        "walk": true,
+        "walkHeight": 8,
+        "mat": 4,
+        "scatter": [{"what": "model", "model": "orb_stand", "count": 3, "spacing": 6, "walkGap": 0, "colors": {"orb": "paint"}}]
+      },
+      {
+        "name": "cyan",
+        "color": "#1ecbe1",
+        "when": {"h": [155, 200], "s": [0.6, 1], "v": [0.35, 1]},
+        "height": 5,
+        "walk": true,
+        "walkHeight": 8,
+        "mat": 5,
+        "scatter": [{"what": "model", "model": "prism", "count": 3, "spacing": 5, "walkGap": 0, "colors": {"a": "paint"}}]
+      },
+      {
+        "name": "blue",
+        "color": "#3a6bff",
+        "when": {"h": [200, 250], "s": [0.55, 1], "v": [0.4, 1]},
+        "height": 6,
+        "walk": true,
+        "walkHeight": 8,
+        "mat": 6,
+        "scatter": [{"what": "model", "model": "prism", "count": 4, "spacing": 5, "walkGap": 0, "colors": {"a": "paint"}}]
+      },
+      {
+        "name": "brick",
+        "color": "#2a2350",
+        "height": 8,
+        "edge": "bevel",
+        "walk": true,
+        "walkHeight": 8,
+        "mat": 9,
+        "scatter": [
+          {"what": "model", "model": "orb_stand", "count": 4, "spacing": 8, "where": {"wall": [0, 2]}},
+          {"what": "model", "model": "spire", "count": 4, "spacing": 7, "where": {"wall": [0, 1]}},
+          {"what": "model", "model": "cube_stack", "count": 3, "spacing": 7, "where": {"wall": [2, 6]}},
+          {"what": "glow", "count": 4, "spacing": 8, "color": "#ffe680", "glowSize": 2.5, "where": {"wall": [0, 2]}}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,540 @@
+{
+  "version": 1,
+  "about": "Cache for `node tools/library.mjs scan`: model instances per level (see tools/library/models.mjs). Safe to delete.",
+  "levels": {
+    "balloon-sky": {
+      "key": "533f17f4d5a1a6e40869c86cb064fb22c1926fb6c3a6b409af8d636591318941",
+      "reliefFrom": null,
+      "bySeed": {
+        "1": {
+          "barn": 3,
+          "bush": 13,
+          "cabin": 2,
+          "farmhouse": 1,
+          "fence": 10,
+          "flowers": 6,
+          "haybale": 3,
+          "lilypad": 4,
+          "nest": 9,
+          "reeds": 6,
+          "scarecrow": 1,
+          "sign_arrow": 5,
+          "tree_pine": 1,
+          "tree_round": 7,
+          "tree_small": 4,
+          "vines": 4,
+          "well": 1,
+          "wheat": 8
+        },
+        "1337": {
+          "barn": 3,
+          "bush": 10,
+          "cabin": 2,
+          "farmhouse": 1,
+          "fence": 10,
+          "flowers": 6,
+          "haybale": 3,
+          "lilypad": 4,
+          "nest": 9,
+          "reeds": 6,
+          "scarecrow": 1,
+          "sign_arrow": 5,
+          "signpost": 1,
+          "tree_pine": 1,
+          "tree_round": 6,
+          "tree_small": 5,
+          "vines": 4,
+          "well": 1,
+          "wheat": 8
+        },
+        "987654321": {
+          "barn": 3,
+          "bush": 12,
+          "cabin": 2,
+          "farmhouse": 1,
+          "fence": 10,
+          "flowers": 6,
+          "haybale": 3,
+          "lilypad": 4,
+          "nest": 7,
+          "reeds": 6,
+          "scarecrow": 1,
+          "sign_arrow": 5,
+          "signpost": 1,
+          "tree_pine": 3,
+          "tree_round": 5,
+          "tree_small": 3,
+          "vines": 6,
+          "well": 1,
+          "wheat": 8
+        }
+      }
+    },
+    "blast-shift": {
+      "key": "8b657bf8c3dcac341bfae7fc8241440000e35cf3c1392b0c1732583a8c43bcd5",
+      "reliefFrom": null,
+      "bySeed": {
+        "1": {
+          "barrel": 8,
+          "boulder": 14,
+          "crate": 7,
+          "lantern_hang": 12,
+          "lantern_post": 6,
+          "minecart": 1,
+          "ore_cluster": 4,
+          "pickaxe_rock": 2,
+          "sign_arrow": 8,
+          "timber_frame": 2,
+          "valve": 3
+        },
+        "1337": {
+          "barrel": 4,
+          "boulder": 14,
+          "crate": 11,
+          "lantern_hang": 13,
+          "lantern_post": 6,
+          "minecart": 1,
+          "ore_cluster": 4,
+          "pickaxe_rock": 2,
+          "sign_arrow": 7,
+          "timber_frame": 2,
+          "valve": 3
+        },
+        "987654321": {
+          "barrel": 7,
+          "boulder": 14,
+          "crate": 8,
+          "lantern_hang": 13,
+          "lantern_post": 6,
+          "minecart": 1,
+          "ore_cluster": 4,
+          "pickaxe_rock": 2,
+          "sign_arrow": 7,
+          "timber_frame": 2,
+          "valve": 3
+        }
+      }
+    },
+    "chroma-vortex": {
+      "key": "81c797ece51144e39ffbc3bf4d09936cdf90e4f8336f901130334ed7a026390d",
+      "reliefFrom": null,
+      "bySeed": {
+        "1": {
+          "cube_stack": 3,
+          "orb_stand": 7,
+          "prism": 7,
+          "sign_arrow": 6,
+          "spire": 4,
+          "vines": 3
+        },
+        "1337": {
+          "cube_stack": 3,
+          "orb_stand": 7,
+          "prism": 7,
+          "sign_arrow": 8,
+          "spire": 4,
+          "vines": 1
+        },
+        "987654321": {
+          "cube_stack": 3,
+          "orb_stand": 7,
+          "prism": 7,
+          "sign_arrow": 7,
+          "spire": 4,
+          "vines": 2
+        }
+      }
+    },
+    "deep-mine": {
+      "key": "668c2dc597fc9c14e2e6d99b7e02ed1a39389062ae98fd2dfe82556adefc5f96",
+      "reliefFrom": null,
+      "bySeed": {
+        "1": {
+          "barrel": 4,
+          "boulder": 3,
+          "crate": 12,
+          "lantern_hang": 13,
+          "lantern_post": 4,
+          "minecart": 1,
+          "ore_cluster": 5,
+          "pickaxe_rock": 1,
+          "sign_arrow": 6,
+          "stalagmite": 3,
+          "timber_frame": 1,
+          "vines": 4
+        },
+        "1337": {
+          "barrel": 3,
+          "boulder": 3,
+          "crate": 14,
+          "lantern_hang": 17,
+          "lantern_post": 4,
+          "minecart": 1,
+          "ore_cluster": 5,
+          "pickaxe_rock": 1,
+          "sign_arrow": 5,
+          "stalagmite": 3,
+          "timber_frame": 1,
+          "vines": 1
+        },
+        "987654321": {
+          "barrel": 4,
+          "boulder": 3,
+          "crate": 13,
+          "lantern_hang": 16,
+          "lantern_post": 4,
+          "minecart": 1,
+          "ore_cluster": 5,
+          "pickaxe_rock": 1,
+          "sign_arrow": 4,
+          "stalagmite": 3,
+          "timber_frame": 1,
+          "vines": 3
+        }
+      }
+    },
+    "frost-watchers": {
+      "key": "560162caf1a483bb26d68027a1df0038eb6ca075622c966a072c72cac0a1332f",
+      "reliefFrom": null,
+      "bySeed": {
+        "1": {
+          "cairn": 3,
+          "frozen_pine": 3,
+          "ice_cluster": 4,
+          "ice_crystal": 6,
+          "icicles": 22,
+          "lantern_hang": 2,
+          "nest": 4,
+          "snow_pile": 7,
+          "watcher_totem": 2
+        },
+        "1337": {
+          "cairn": 3,
+          "frozen_pine": 5,
+          "ice_cluster": 4,
+          "ice_crystal": 6,
+          "icicles": 20,
+          "lantern_hang": 6,
+          "nest": 2,
+          "snow_pile": 8,
+          "watcher_totem": 2
+        },
+        "987654321": {
+          "cairn": 3,
+          "frozen_pine": 5,
+          "ice_cluster": 4,
+          "ice_crystal": 6,
+          "icicles": 22,
+          "lantern_hang": 2,
+          "nest": 4,
+          "snow_pile": 7,
+          "watcher_totem": 2
+        }
+      }
+    },
+    "midnight-cathedral": {
+      "key": "c17f147cdf0f2f3c63747c65e4736154da61f64a6b0ddb4e987fae5b1dcbcda2",
+      "reliefFrom": null,
+      "bySeed": {
+        "1": {
+          "barnacles": 6,
+          "boulder": 2,
+          "broken_column": 6,
+          "candelabra": 7,
+          "lantern_hang": 2,
+          "pew": 16,
+          "statue": 2,
+          "valve": 13,
+          "vines": 2
+        },
+        "1337": {
+          "barnacles": 5,
+          "boulder": 4,
+          "broken_column": 4,
+          "candelabra": 7,
+          "lantern_hang": 2,
+          "pew": 16,
+          "statue": 2,
+          "valve": 12,
+          "vines": 4
+        },
+        "987654321": {
+          "barnacles": 4,
+          "boulder": 2,
+          "broken_column": 6,
+          "candelabra": 7,
+          "lantern_hang": 2,
+          "pew": 16,
+          "statue": 2,
+          "valve": 12,
+          "vines": 5
+        }
+      }
+    },
+    "neon-reef": {
+      "key": "7f7adb1dcb6cf8745c38536aefa93be7cb65f7c9191c0875f399b1feef8fa600",
+      "reliefFrom": null,
+      "bySeed": {
+        "1": {
+          "anemone": 6,
+          "barnacles": 20,
+          "clam": 3,
+          "coral_branch": 9,
+          "coral_fan": 2,
+          "kelp": 5,
+          "shell": 5,
+          "starfish": 3,
+          "urchin": 4,
+          "vines": 3
+        },
+        "1337": {
+          "anemone": 5,
+          "barnacles": 20,
+          "clam": 3,
+          "coral_branch": 7,
+          "coral_fan": 2,
+          "kelp": 5,
+          "shell": 1,
+          "starfish": 7,
+          "tube_sponge": 3,
+          "urchin": 4,
+          "vines": 3
+        },
+        "987654321": {
+          "anemone": 4,
+          "barnacles": 21,
+          "clam": 3,
+          "coral_branch": 7,
+          "coral_fan": 4,
+          "kelp": 5,
+          "shell": 3,
+          "starfish": 5,
+          "tube_sponge": 2,
+          "urchin": 4,
+          "vines": 2
+        }
+      }
+    },
+    "storm-front": {
+      "key": "1652d5118ffb2fa51c30f34e895b849254c5fc6bb44284de4c460e40daf028d3",
+      "reliefFrom": null,
+      "bySeed": {
+        "1": {
+          "bush": 3,
+          "cabin": 2,
+          "farmhouse": 2,
+          "haybale": 7,
+          "lilypad": 2,
+          "nest": 9,
+          "reeds": 10,
+          "scarecrow": 2,
+          "sign_arrow": 5,
+          "tree_round": 9,
+          "tree_small": 6,
+          "vines": 4,
+          "well": 2,
+          "wheat": 8
+        },
+        "1337": {
+          "cabin": 2,
+          "farmhouse": 2,
+          "haybale": 7,
+          "lilypad": 2,
+          "nest": 7,
+          "reeds": 12,
+          "scarecrow": 2,
+          "sign_arrow": 7,
+          "tree_round": 9,
+          "tree_small": 6,
+          "vines": 4,
+          "well": 2,
+          "wheat": 8
+        },
+        "987654321": {
+          "bush": 3,
+          "cabin": 2,
+          "farmhouse": 2,
+          "haybale": 7,
+          "lilypad": 2,
+          "nest": 7,
+          "reeds": 10,
+          "scarecrow": 2,
+          "sign_arrow": 7,
+          "tree_round": 9,
+          "tree_small": 6,
+          "vines": 4,
+          "well": 2,
+          "wheat": 8
+        }
+      }
+    },
+    "sunken-clockwork-cathedral": {
+      "key": "fce746bff29e6739ceb094eea739a057565662b1d0fa79a3a6512199f87c8ab6",
+      "reliefFrom": null,
+      "bySeed": {
+        "1": {
+          "barnacles": 4,
+          "bell": 1,
+          "brazier": 3,
+          "broken_column": 1,
+          "candelabra": 2,
+          "crystal_pedestal": 3,
+          "gear_ornament": 2,
+          "lantern_hang": 2,
+          "pew": 6,
+          "statue": 3,
+          "valve": 14,
+          "vines": 3
+        },
+        "1337": {
+          "barnacles": 7,
+          "bell": 1,
+          "brazier": 3,
+          "broken_column": 3,
+          "candelabra": 4,
+          "crystal_pedestal": 1,
+          "gear_ornament": 2,
+          "lantern_hang": 3,
+          "pew": 6,
+          "statue": 1,
+          "valve": 10,
+          "vines": 3
+        },
+        "987654321": {
+          "barnacles": 3,
+          "bell": 1,
+          "brazier": 1,
+          "broken_column": 3,
+          "candelabra": 3,
+          "crystal_pedestal": 4,
+          "gear_ornament": 2,
+          "lantern_hang": 4,
+          "pew": 6,
+          "statue": 1,
+          "valve": 11,
+          "vines": 5
+        }
+      }
+    },
+    "rimeglass-rift": {
+      "key": "cb00058ecb44b9d5c16c506bca158c1bcf0ff24b75c28d1a3c2fdfbfc5f2fdc4",
+      "reliefFrom": "frost-watchers",
+      "bySeed": {
+        "1": {
+          "cairn": 6,
+          "crystal_pedestal": 2,
+          "frozen_pine": 10,
+          "ice_cluster": 6,
+          "ice_crystal": 12,
+          "icicles": 80,
+          "lantern_hang": 8,
+          "nest": 15,
+          "snow_pile": 12,
+          "watcher_totem": 4
+        },
+        "1337": {
+          "cairn": 6,
+          "crystal_pedestal": 2,
+          "frozen_pine": 10,
+          "ice_cluster": 6,
+          "ice_crystal": 12,
+          "icicles": 84,
+          "lantern_hang": 10,
+          "nest": 9,
+          "snow_pile": 13,
+          "watcher_totem": 4
+        },
+        "987654321": {
+          "cairn": 6,
+          "crystal_pedestal": 2,
+          "frozen_pine": 8,
+          "ice_cluster": 6,
+          "ice_crystal": 12,
+          "icicles": 87,
+          "lantern_hang": 11,
+          "nest": 5,
+          "snow_pile": 16,
+          "watcher_totem": 4
+        }
+      }
+    },
+    "riptide-bloom": {
+      "key": "97cf3c82f76208cd9e583ac1f7e81137ef94f488666c379bb4d21690ce8c2092",
+      "reliefFrom": "neon-reef",
+      "bySeed": {
+        "1": {
+          "anemone": 5,
+          "barnacles": 40,
+          "clam": 5,
+          "coral_branch": 6,
+          "coral_fan": 5,
+          "kelp": 8,
+          "shell": 4,
+          "starfish": 9,
+          "tube_sponge": 6,
+          "urchin": 7,
+          "vines": 6
+        },
+        "1337": {
+          "anemone": 7,
+          "barnacles": 41,
+          "clam": 5,
+          "coral_branch": 7,
+          "coral_fan": 3,
+          "kelp": 8,
+          "shell": 7,
+          "starfish": 6,
+          "tube_sponge": 5,
+          "urchin": 7,
+          "vines": 5
+        },
+        "987654321": {
+          "anemone": 5,
+          "barnacles": 39,
+          "clam": 5,
+          "coral_branch": 8,
+          "coral_fan": 5,
+          "kelp": 8,
+          "shell": 7,
+          "starfish": 6,
+          "tube_sponge": 4,
+          "urchin": 7,
+          "vines": 7
+        }
+      }
+    },
+    "unravelling-loom": {
+      "key": "6c995f59c87233618eb64ef0e0efd091bb92c71e3b4f97f40a50eff7e115df6a",
+      "reliefFrom": "chroma-vortex",
+      "bySeed": {
+        "1": {
+          "broken_column": 4,
+          "cube_stack": 6,
+          "orb_stand": 11,
+          "prism": 14,
+          "sign_arrow": 23,
+          "spire": 8,
+          "vines": 9
+        },
+        "1337": {
+          "broken_column": 4,
+          "cube_stack": 6,
+          "orb_stand": 12,
+          "prism": 14,
+          "sign_arrow": 24,
+          "spire": 8,
+          "vines": 8
+        },
+        "987654321": {
+          "broken_column": 2,
+          "cube_stack": 6,
+          "orb_stand": 11,
+          "prism": 14,
+          "sign_arrow": 26,
+          "spire": 6,
+          "vines": 6
+        }
+      }
+    }
+  }
+}
