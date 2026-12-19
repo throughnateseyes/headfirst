@@ -435,6 +435,7 @@ export class UI {
     el.innerHTML = `
       <div class="hud-tl">
         <div class="hud-timer">0:00.00</div>
+        <div class="hud-total hidden"><span class="k">total</span> <span class="n"></span></div>
         <div class="hud-deaths"><span class="k">splats</span> <span class="n">0</span></div>
         <div class="hud-keys hidden" role="status"><span class="k">keys</span> <span class="n"></span><span class="pips"></span><span class="st"></span></div>
         <div class="hud-stream hidden">slipstream</div>
@@ -463,7 +464,7 @@ export class UI {
       <div class="hud-near" aria-hidden="true"></div>`;
     const $ = (q) => el.querySelector(q);
     this.hud = {
-      stage: $('.hud-stage'), timer: $('.hud-timer'), deaths: $('.hud-deaths .n'), deathsBox: $('.hud-deaths'),
+      stage: $('.hud-stage'), timer: $('.hud-timer'), total: $('.hud-total .n'), totalBox: $('.hud-total'), deaths: $('.hud-deaths .n'), deathsBox: $('.hud-deaths'),
       track: $('.track'), ticks: [...el.querySelectorAll('.track > i')], me: $('.mk.me'), depth: $('.depth'),
       scores: $('.scores'), stream: $('.hud-stream'), auto: $('.hud-auto'), pauseBtn: $('.hud-pause'),
       markers: new Map(), cache: {},
@@ -479,6 +480,7 @@ export class UI {
     if (this.hud.cache[key] === val) return;
     this.hud.cache[key] = val; el[prop] = val;
   }
+  // timeMs: this stage, splats and all. totalMs: the run so far with it, or null on the first stage (nothing to add up yet).
   // stage (optional): { n, N, difficulty } for "03/12 deep mine" and its meter, shown only on the deck (onDeck).
   // Round 6 (docs/DEPTH.md 28 to 32), all optional:
   //   keys: { have, need } | null   shown only when need > 0; locked until have >= need
@@ -489,7 +491,7 @@ export class UI {
   //   speedMode: 'stream' is said under the clock (brake and dive do nothing there)
   //   trail (DEPTH.md 39): { following: { name, color } | null, next: 'follow sam' | 'trail off' | '', cue: { go, wait } | null,
   //          show } | null. following stays under the clock; next and cue are a quiet line over the prompt while show.
-  updateHud({ levelName, timeMs, deaths, progress, markers = [], scores = [], hint = '', stage = null, onDeck = false,
+  updateHud({ levelName, timeMs, totalMs = null, deaths, progress, markers = [], scores = [], hint = '', stage = null, onDeck = false,
     keys = null, flip = null, wind = null, brief = null, ceiling = null, speedMode = '', trail = null }) {
     const H = this.hud;
     this._hudRound6(keys, flip, ceiling, speedMode);
@@ -506,6 +508,9 @@ export class UI {
     this._placeTrail(!!brief);
     this._set('stage', H.stage, !onDeck || !levelName ? '' : `<span>${stage && stage.n ? `${two(stage.n)}/${two(stage.N)} ` : ''}${esc(calm(levelName))}</span>${stage && stage.difficulty ? diffMeter(stage.difficulty) : ''}`, 'innerHTML');
     this._set('timer', H.timer, fmtTime(timeMs));
+    const tot = totalMs != null;
+    if (H.cache.tot !== tot) { H.cache.tot = tot; H.totalBox.classList.toggle('hidden', !tot); document.body.classList.toggle('has-total', tot); }
+    if (tot) this._set('total', H.total, fmtTime(totalMs));
     this._set('deaths', H.deaths, String(deaths | 0));
     if (H.cache.dz !== (deaths > 0)) { H.cache.dz = deaths > 0; H.deathsBox.classList.toggle('hidden', !(deaths > 0)); }
     const p = Math.max(0, Math.min(1, progress || 0));
@@ -622,11 +627,12 @@ export class UI {
   // Non-blocking result over the live HUD. It takes the place of the HUD's top-left block, so the
   // time stays in one spot on screen and is shown once. Re-rendered by main every ~0.5s: only the
   // live parts change, so hover and keyboard focus on the buttons survive.
+  // myTime: the whole stage with its splats. myTotal: the run so far, null on its first stage. myFall: the fall that landed.
   // best (optional): { prevMs, isNew } personal best for this level, from main.js.
   // canAdvance: this player may move on (opens the intermission). canLobby: may send the room to the lobby.
   // nextLabel: 'next stage', or 'finish' on the last one.
   // followed (optional): the name of the trail this landing followed (DEPTH.md 39), said quietly beside the splats.
-  renderResults({ levelName, rows, myTime, myDeaths, canAdvance, canLobby = canAdvance, nextLabel = 'next stage', onNext, onLobby, onRetry, solo, best, followed = '', medalNow = '', medalNext = null, near = 0, next = null }) {
+  renderResults({ levelName, rows, myTime, myTotal = null, myFall = null, myDeaths, canAdvance, canLobby = canAdvance, nextLabel = 'next stage', onNext, onLobby, onRetry, solo, best, followed = '', medalNow = '', medalNext = null, near = 0, next = null }) {
     const el = this.screens.results;
     const multi = !solo && rows.length > 1;
     // One primary: Next level when this player may advance, otherwise Retry (solo only).
@@ -641,6 +647,7 @@ export class UI {
         <section class="result" aria-label="result">
           <p class="res-lvl">${esc(levelName)}</p>
           <div class="res-time" role="status"></div>
+          <p class="res-total"></p>
           <p class="res-meta"><span class="res-deaths"></span><span class="res-best"></span><span class="res-follow"></span></p>
           <p class="res-medal"></p>
           ${multi ? '<ol class="res-rank" aria-label="standings"></ol>' : ''}
@@ -654,6 +661,7 @@ export class UI {
         </section>`;
     }
     el.querySelector('.res-time').textContent = fmtTime(myTime);
+    el.querySelector('.res-total').textContent = myTotal != null ? `total ${fmtTime(myTotal)}` : '';
     const d = myDeaths | 0;
     const dl = el.querySelector('.res-deaths');
     dl.textContent = plural(d, 'splat');
@@ -663,7 +671,9 @@ export class UI {
     b.textContent = bt;
     b.classList.toggle('new', !!(best && best.isNew));
     el.querySelector('.res-follow').textContent = followed ? calm(`following ${followed}`) : '';
-    const md = !medalNow ? '' : `${medal(medalNow, true)}${medalNext ? `<span class="low">${medalNext.medal} at ${(medalNext.ms / 1000).toFixed(1)} s</span>` : ''}${near > 0 ? `<span class="low">${plural(near, 'close call')}</span>` : ''}`;
+    // the medal goes by the fall that landed: say how long it was when the clock says something else
+    const fall = myFall != null && myTime != null && myTime - myFall >= 100 ? `<span class="low">this fall ${(myFall / 1000).toFixed(1)} s</span>` : '';
+    const md = !medalNow ? '' : `${medal(medalNow, true)}${fall}${medalNext ? `<span class="low">${medalNext.medal} at ${(medalNext.ms / 1000).toFixed(1)} s</span>` : ''}${near > 0 ? `<span class="low">${plural(near, 'close call')}</span>` : ''}`;
     const mel = el.querySelector('.res-medal'); if (mel.dataset.html !== md) { mel.dataset.html = md; mel.innerHTML = md; }
     const list = el.querySelector('.res-rank');
     if (list) {
@@ -686,7 +696,7 @@ export class UI {
   // what you just did, where you are on the ladder, what is next and what is new, then the action.
   // Re-rendered whenever something changes; focus is carried across by data-act.
   //   m.kind: 'inter' | 'end'
-  //   m.stage: { n, N }  m.me: { timeMs, deaths, landed }  m.best: { prevMs, isNew } | null
+  //   m.stage: { n, N }  m.me: { timeMs, totalMs, deaths, landed }  m.best: { prevMs, isNew } | null
   //   m.ladder: [{ n, name, difficulty, state: 'done'|'current'|'todo', timeMs, deaths, landed, played }]
   //   m.next: { n, name, difficulty, introduces: [{ label, blurb }] } | null
   //   m.party: [{ name, color, status: 'falling'|'landed'|'ready', self }] (multiplayer)
@@ -716,6 +726,7 @@ export class UI {
       head = `
         <p class="int-kicker" id="int-title">${two(m.stage.n)}/${two(m.stage.N)} ${me.landed ? 'landed' : 'passed'}</p>
         <div class="int-time">${me.landed ? t(me.timeMs) : '-:--.--'}</div>
+        ${me.totalMs != null ? `<p>total ${t(me.totalMs)}</p>` : ''}
         <p class="res-meta">${deathsSpan(me.deaths)}${bt}</p>`;
       const nx = m.next;
       const brief = nx && nx.brief && nx.brief.length ? nx.brief : null;

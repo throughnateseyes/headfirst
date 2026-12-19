@@ -37,7 +37,7 @@ const S = {
   reliefs: new Map(),   // id -> height maps made from the level's art (or null)
   selected: null,
   current: null,        // {levelId, seed, name}
-  scores: new Map(),    // id -> {name,color,deaths,timeMs,y}
+  scores: new Map(),    // id -> {name,color,deaths,timeMs,fallMs,y}
   prevPlayers: new Map(),
   previewTimer: 0, previewToken: 0,
   loadToken: 0,
@@ -45,7 +45,7 @@ const S = {
   zoneSeen: false,
   exitAt: 0,
   camp: [],             // progression.campaign(levels): stage number, difficulty, introduces
-  run: null,            // { startIndex, stages: { [index]: { id, name, n, players: { [id]: {name,color,timeMs,deaths,landed} } } } }
+  run: null,            // { startIndex, stages: { [index]: { id, name, n, players: { [id]: {name,color,timeMs,fallMs,deaths,landed} } } } }
   inter: { ready: new Set(), deadline: null },   // intermission ready-up (host is the authority)
   skin: '',             // own skin id (localStorage 'dropgen.skin')
   skins: new Map(),     // player id -> skin id
@@ -107,7 +107,7 @@ function sc(id) {
   let s = S.scores.get(id);
   if (!s) {
     const p = players().find((q) => q.id === id) || {};
-    s = { id, name: p.name || 'player', color: p.color || '#aaa', deaths: 0, timeMs: null, y: null };
+    s = { id, name: p.name || 'player', color: p.color || '#aaa', deaths: 0, timeMs: null, fallMs: null, y: null };
     S.scores.set(id, s);
   }
   return s;
@@ -322,7 +322,7 @@ function snapshotStage() {
   const rec = { id: S.current.levelId, name: S.current.name, n: i + 1, players: {} };
   for (const p of players()) {
     const s = sc(p.id);
-    rec.players[p.id] = { name: p.name, color: p.color, timeMs: s.timeMs, deaths: (p.isSelf ? game.deaths : s.deaths) | 0, landed: s.timeMs != null };
+    rec.players[p.id] = { name: p.name, color: p.color, timeMs: s.timeMs, fallMs: s.fallMs, deaths: (p.isSelf ? game.deaths : s.deaths) | 0, landed: s.timeMs != null };
   }
   // keep players who left mid-run in the record
   const old = S.run.stages[i];
@@ -364,6 +364,18 @@ function runTotals() {
   }
   return { stages, per };
 }
+// My landed stages of this run before the one being played: the HUD adds the running clock to it. null on the first stage,
+// where the total would only repeat the clock.
+function totalBefore() {
+  const at = stageIndex(), me = myId();
+  let ms = null;
+  for (const [i, st] of Object.entries(S.run ? S.run.stages : {})) {
+    const r = st.players[me];
+    if (+i !== at && r && r.landed) ms = (ms || 0) + r.timeMs;
+  }
+  return ms;
+}
+const totalWith = (ms) => { const b = totalBefore(); return b == null || ms == null ? null : b + ms; };
 function renderInter() {
   if (S.screen !== 'inter') return;
   snapshotStage();
@@ -376,7 +388,7 @@ function renderInter() {
   const ladder = S.levels.map((l, k) => {
     const st = stageOf(k), r = mine(k);
     return { n: k + 1, name: st.name, difficulty: st.difficulty, state: k < i ? 'done' : k === i ? 'current' : 'todo',
-      played: !!r, landed: !!(r && r.landed), timeMs: r ? r.timeMs : null, deaths: r ? r.deaths : 0, medal: r && r.landed ? medalOf(r.timeMs, depthOf(l.id)) : '' };
+      played: !!r, landed: !!(r && r.landed), timeMs: r ? r.timeMs : null, deaths: r ? r.deaths : 0, medal: r && r.landed ? medalOf(r.fallMs, depthOf(l.id)) : '' };
   });
   const lead = !S.net || S.net.isHost;
   const on = {
@@ -405,7 +417,7 @@ function renderInter() {
   ui.renderIntermission({
     kind: 'inter', solo: !S.net, isHost: lead, on, ladder,
     stage: { n: i + 1, N },
-    me: { timeMs: cur.timeMs, deaths: cur.deaths | 0, landed: !!cur.landed },
+    me: { timeMs: cur.timeMs, totalMs: totalWith(cur.timeMs), deaths: cur.deaths | 0, landed: !!cur.landed },
     best: S.best,
     next: { n: ni + 1, name: nx.name, difficulty: nx.difficulty, introduces: nx.introduces || [], brief: nx.brief || [] },
     party, ready: S.inter.ready.has(me), readyCount: party.filter((p) => p.status === 'ready').length, total: party.length,
@@ -467,7 +479,8 @@ function saveName(n) {
   try { localStorage.setItem('dropgen.name', S.name); } catch { /* */ }
   renderTitle();
 }
-const bestOf = (id) => { try { const v = parseFloat(localStorage.getItem(`dropgen.best.${id}`)); return Number.isFinite(v) ? v : null; } catch { return null; } };
+// Two records per stage: the quickest single fall (best: what the medal goes by) and the quickest stage, splats and all (stage).
+const bestOf = (id, kind = 'stage') => { try { const v = parseFloat(localStorage.getItem(`dropgen.${kind}.${id}`)); return Number.isFinite(v) ? v : null; } catch { return null; } };
 // read from the address as it is now: leaving a room clears it
 const inviteCode = () => (new URLSearchParams(location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
 function pickStage(id) {
@@ -484,7 +497,7 @@ function renderTitle() {
     name: S.name,
     canPick: host, canStart: host && S.levels.length > 0,
     selected: S.selected,
-    stages: S.levels.map((l, i) => { const st = stageOf(i); return { id: l.id, n: i + 1, name: st.name, difficulty: st.difficulty, bestMs: bestOf(l.id), medal: medalOf(bestOf(l.id), depthOf(l.id)) }; }),
+    stages: S.levels.map((l, i) => { const st = stageOf(i); return { id: l.id, n: i + 1, name: st.name, difficulty: st.difficulty, bestMs: bestOf(l.id), medal: medalOf(bestOf(l.id, 'best'), depthOf(l.id)) }; }),
     invite: S.net ? '' : inviteCode(),
     room: S.net ? { code: S.net.roomCode, link: `${location.origin}${location.pathname}?room=${S.net.roomCode}`, players: all, isHost: host, hostName: lead ? lead.name : '' } : null,
     on: {
@@ -524,7 +537,8 @@ function renderResults() {
   ui.renderResults({
     levelName: S.current ? S.current.name : '',
     rows: resultRows(),
-    myTime: me.timeMs, myDeaths: me.deaths,
+    myTime: me.timeMs, myDeaths: me.deaths, myTotal: totalWith(me.timeMs),
+    myFall: me.fallMs,
     solo: !S.net,
     best: S.best,
     canAdvance: true,              // everyone may open the intermission; the host still leads the room
@@ -534,7 +548,7 @@ function renderResults() {
     onLobby: () => leaveToLobby(),
     onRetry: () => { game.restart(); if (!game.retryOnDeck) game.dropIn(); lockPointer(); },      // landed: the same shaft, straight back in
     followed: S.followed,
-    medalNow: medalOf(me.timeMs, H), medalNext: nextMedal(me.timeMs, H), near: S.near || 0,
+    medalNow: medalOf(me.fallMs, H), medalNext: nextMedal(me.fallMs, H), near: S.near || 0,
     next: nx ? { n: ni + 1, name: nx.name, difficulty: nx.difficulty } : null,
   });
 }
@@ -544,15 +558,17 @@ function moveOn() {
   if (S.net || game.autopilot || !nextLevelId()) openIntermission();
   else if (inGame() && S.screen !== 'inter') { snapshotStage(); goNext(); }
 }
-// Personal best per level id (any seed), kept in localStorage. Autopilot runs never set one.
-function recordBest(timeMs) {
+// Personal bests per level id (any seed), kept in localStorage. Autopilot runs never set one. What is shown is the stage's.
+function recordBest(timeMs, fallMs) {
   if (!S.current || !Number.isFinite(timeMs)) return null;
-  const key = `dropgen.best.${S.current.levelId}`;
-  let prevMs = null;
-  try { const v = parseFloat(localStorage.getItem(key)); if (Number.isFinite(v)) prevMs = v; } catch { /* */ }
-  const better = prevMs == null || timeMs < prevMs;
-  if (better && !game.autopilot) { try { localStorage.setItem(key, String(Math.round(timeMs))); } catch { /* */ } }
-  return { prevMs, isNew: better && prevMs != null };
+  const id = S.current.levelId;
+  const put = (kind, ms) => {
+    const prevMs = bestOf(id, kind), better = Number.isFinite(ms) && (prevMs == null || ms < prevMs);
+    if (better && !game.autopilot) { try { localStorage.setItem(`dropgen.${kind}.${id}`, String(Math.round(ms))); } catch { /* */ } }
+    return { prevMs, isNew: better && prevMs != null };
+  };
+  put('best', fallMs);
+  return put('stage', timeMs);
 }
 function retrySolo() {
   if (S.net || !S.current) return;
@@ -589,9 +605,8 @@ function showPause() {
     solo: !S.net,
     onResume: () => { ui.setPause(false); game.setPaused(false); lockPointer(); },
     onRestart: () => {
-      ui.setPause(false); game.setPaused(false);
-      if (!S.net) retrySolo();
-      else { game.restart(); lockPointer(); }
+      // like R: the same stage from the top, and the clock runs on
+      ui.setPause(false); game.setPaused(false); game.restart(); lockPointer();
     },
     onLeave: () => {
       ui.setPause(false); game.setPaused(false);
@@ -696,12 +711,12 @@ game.on('death', ({ deaths, manual, cause, keys } = {}) => {
   if (S.net) S.net.broadcast('died', { deaths });
 });
 game.on('respawn', () => { setDead(false); S.mirror = false; S.mirrorBackUntil = 0; });
-game.on('finish', ({ timeMs, deaths }) => {
+game.on('finish', ({ timeMs, deaths, fallMs }) => {
   const on = S.trailOn && S.trails.get(S.trailOn);
   S.followed = on ? on.name : '';       // a landing made with a trail counts like any other, and says so
   const me = sc(myId());
-  me.timeMs = timeMs; me.deaths = deaths;
-  S.best = recordBest(timeMs);
+  me.timeMs = timeMs; me.deaths = deaths; me.fallMs = fallMs;
+  S.best = recordBest(timeMs, fallMs);
   ui.flash('finish');
   ui.bigText('landed', 'finish');   // the time itself stays in the top-left block, shown once
   if (S.net) S.net.broadcast('finished', { timeMs, deaths });
@@ -724,9 +739,9 @@ game.on('portal', onExit);
 game.on('restartRequest', (e) => {
   if (e && e.handled) {
     // R after landing (solo) is a fresh attempt on the deck: put the result away with it.
+    if (!S.net) { const me = sc(myId()); me.timeMs = null; me.fallMs = null; me.deaths = 0; S.best = null; }
     if (!S.net && (S.screen === 'results' || S.screen === 'inter')) {
       const wasInter = S.screen === 'inter';
-      const me = sc(myId()); me.timeMs = null; me.deaths = 0; S.best = null;
       clearTimeout(S.autoTimer);
       setScreen('hud');
       if (wasInter) lockPointer();
@@ -905,7 +920,7 @@ game.on('frame', (dt) => {
   ui.updateHud({
     stage: st ? { n: si + 1, N: S.levels.length, difficulty: st.difficulty } : null,
     levelName: S.current ? S.current.name : '',
-    timeMs: game.timeMs, deaths: game.deaths, progress: game.progress(),
+    timeMs: game.timeMs, totalMs: totalWith(game.timeMs), deaths: game.deaths, progress: game.progress(),
     onDeck: game.mode === 'deck' || Date.now() < (S.nameUntil || 0),
     markers, scores, hint,
     keys: keysNow(), flip: flipNow(), wind: windNow(), brief: briefNow(), ceiling: ceilingNow(), speedMode: S.speedMode, trail: tn,

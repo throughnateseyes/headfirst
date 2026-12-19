@@ -167,6 +167,8 @@ body.touch .keys.k-touch { display: grid; }
 /* ---------- in play: corners and edges only ---------- */
 .hud-tl { position: absolute; left: var(--ml); top: var(--mt); }
 .hud-timer, .res-time, .int-time { --k: calc(1.5 * var(--u)); font-size: calc(1.5 * var(--t)); line-height: calc(1.3 * 1.5 * var(--t)); }
+.hud-total .k { color: var(--low); }
+.res-total:empty { display: none; }
 .hud-deaths .n, .hud-deaths .k { color: var(--splat); }
 .hud-keys { display: flex; align-items: center; flex-wrap: wrap; gap: calc(4 * var(--u)); }
 .hud-keys .pips { display: inline-flex; gap: calc(2 * var(--u)); }
@@ -247,7 +249,7 @@ body.in-game .toasts { bottom: auto; top: calc(var(--mt) + 64 * var(--u)); }
 .res-rank li.self { color: var(--hi); }
 .r-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 var(--u); }
 .r-t.dim, .r-n { color: var(--low); }
-.res-medal { display: flex; flex-wrap: wrap; gap: 0 calc(10 * var(--u)); }
+.res-medal { display: flex; flex-wrap: wrap; gap: 0 calc(10 * var(--u)); max-width: calc(152 * var(--u)); }   /* clear of the big word in the middle */
 .res-medal:empty { display: none; }
 .res-next { display: flex; flex-wrap: wrap; align-items: center; gap: calc(3 * var(--u)) calc(8 * var(--u)); margin-bottom: calc(5 * var(--u)); }
 .res-quiet { margin-top: calc(3 * var(--u)); }
@@ -348,9 +350,14 @@ body.touch .hud-brief { bottom: calc(var(--mb) + 96px); }
   body.touch .hud-flip { top: calc(var(--mt) + 90px); }
   body.touch .hud-wind { top: 46%; }
   body.touch .hud-brief { bottom: calc(var(--mb) + 176px); }   /* clear of the jump button */
+  /* the running total is one more line at the top left */
+  body.touch.has-total .prompt { top: calc(var(--mt) + 112px + var(--lh)); }
+  body.touch.has-total .toasts { top: calc(var(--mt) + 180px + var(--lh)); }
+  body.touch.has-total .hud-flip { top: calc(var(--mt) + 90px + var(--lh)); }
   /* landed: time at the top, choices by the thumb, the way out between them */
   .result { bottom: var(--mb); pointer-events: none; }
   .res-actions { margin-top: auto; pointer-events: auto; }
+  body.touch .res-next { max-width: calc(100vw - 2 * var(--m) - 92px); }   /* clear of the jump button */
 }
 @media (max-width: 350px) { .t-nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 calc(12 * var(--u)); } }   /* five words do not fit on one line */
 @media (max-width: 640px) {

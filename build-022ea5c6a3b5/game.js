@@ -9,7 +9,7 @@
 //             from the deck unchanged; only the pitch tips down once at the drop.
 //   'landed'  after the splashdown: FPS walk/swim at the bottom, exit tunnel in the wall farthest from the pool.
 // Events: load, countdown(n), go (gate opened), drop (timer started), death({deaths,manual}),
-//         finish({timeMs,deaths}), exit, zone(string|null), lock(bool), frame(dt), restartRequest({handled,mode}),
+//         finish({timeMs,deaths,fallMs}), exit, zone(string|null), lock(bool), frame(dt), restartRequest({handled,mode}),
 //         trail({ bytes, drop, fallMs, timeMs }) after every landing: the fall as recorded (src/trail.js, DEPTH.md 39).
 import * as THREE from 'three';
 import { shapeBoxes } from './shapes.js';
@@ -816,8 +816,6 @@ export class Game extends Emitter {
     this._userLooked = false;
     this._stepCam = 0;
     this._hop = false;
-    // alone, every fall is its own run: the clock starts again with it. In a race it never stops.
-    if (!this.gated && !this._finished) { this.timeMs = 0; this.timing = false; this._timerStarted = false; }
     this.trailRec.cancel();
     this._resetMech();
   }
@@ -867,7 +865,7 @@ export class Game extends Emitter {
     if (this.mode === 'playing') this._die(true);
     else if (this.mode === 'landed') {
       if (!this.gated) {
-        // solo: a fresh attempt (timer restarts when you drop again)
+        // solo, already landed: a fresh attempt at the stage (the clock restarts when you drop again). Splats never reset it.
         this.deaths = 0; this.timeMs = 0; this.timing = false;
         this._timerStarted = false; this._finished = false;
       }
@@ -929,6 +927,7 @@ export class Game extends Emitter {
   _beginFall() {
     this.mode = 'playing';
     this._hop = false; this.falls = (this.falls || 0) + 1;
+    this.fallMs = 0;              // this fall alone (medals); timeMs is the whole stage, splats and all
     this.nearN = 0; this._nearWas = true; this._nearT = 0; this._nearY = this.pos.y;
     this._tiltT = 0.6;            // tip the view down once; the heading is kept, never snapped
     this._camBlend = 0;
@@ -947,7 +946,6 @@ export class Game extends Emitter {
     this.deaths++;
     this.deadUntil = performance.now() + 350;
     this.shake = manual ? 0.15 : 0.5;
-    if (!this.gated) this.timing = false;       // alone the clock stops with the fall
     this.sfx.death();
     // DEPTH.md section 18: a real death plays a short third-person ragdoll shot first; manual restarts stay instant
     const cam = !manual && this.deathCamMs > 0;
@@ -1032,7 +1030,7 @@ export class Game extends Emitter {
     if (!this._finished) {
       this._finished = true;
       this.timing = false;
-      this.emit('finish', { timeMs: Math.round(this.timeMs), deaths: this.deaths });
+      this.emit('finish', { timeMs: Math.round(this.timeMs), deaths: this.deaths, fallMs: Math.round(this.fallMs) });
     }
     if (trail) this.emit('trail', { bytes: trail, drop: this._dropClock, fallMs, timeMs: Math.round(this.timeMs) });
   }
@@ -1193,6 +1191,7 @@ export class Game extends Emitter {
     else if (this.mode === 'playing') this._stepFall(dt);
     else return;
     if (this.timing) this.timeMs += dt * 1000;
+    if (this.mode === 'playing' && !this._deathCam) this.fallMs += dt * 1000;
     if (this.mode !== 'playing' && this.speedMode !== 'base') { this.speedMode = 'base'; this.emit('speedMode', 'base'); }
     if (this.mode !== 'playing' && this._mirror) this._setMirror(false);
     this._updateZone();
