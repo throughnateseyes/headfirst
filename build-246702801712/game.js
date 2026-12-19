@@ -80,16 +80,36 @@ class Emitter {
 }
 
 // ---------------------------------------------------------------- audio
+const MASTER = 0.55, MUSIC = 0.32;   // effects and music with the slider at the top
+// iPhones ignore the volume set on an audio element and always play it at full: there the music goes through the mixer
+const FIXED_VOLUME = (() => { try { const a = new Audio(); a.volume = 0.5; return a.volume !== 0.5; } catch { return false; } })();
 class Sfx {
-  constructor() { this.ctx = null; }
+  constructor() { this.ctx = null; this.level = 1; this._musicVol = 1; }
+  // the player's volume, 0..1 as the slider stands; squared, because ears hear it that way
+  setVolume(v) {
+    v = clamp(+v || 0, 0, 1);
+    this.level = v * v;
+    if (this.ctx) this.master.gain.setTargetAtTime(MASTER * this.level, this.ctx.currentTime, 0.02);
+    this._tuneMusic();
+  }
+  _tuneMusic() {
+    const a = this._music;
+    if (!a) return;
+    const v = MUSIC * this._musicVol * this.level;
+    if (FIXED_VOLUME && this.ctx && !a._gain) {
+      try { a._gain = this.ctx.createGain(); this.ctx.createMediaElementSource(a).connect(a._gain).connect(this.ctx.destination); } catch (e) { console.warn('[dropgen] music keeps its own volume', e); }
+    }
+    if (a._gain) a._gain.gain.value = v; else a.volume = v;
+    a.muted = v === 0;
+  }
   init() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; }
+    if (this.ctx) { if (this.ctx.state !== 'running' && this.ctx.state !== 'closed') this.ctx.resume().catch(() => {}); return; }
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       const ctx = new AC();
       this.ctx = ctx;
-      this.master = ctx.createGain(); this.master.gain.value = 0.55; this.master.connect(ctx.destination);
+      this.master = ctx.createGain(); this.master.gain.value = MASTER * this.level; this.master.connect(ctx.destination);
       const len = ctx.sampleRate * 2;
       const brown = ctx.createBuffer(1, len, ctx.sampleRate);
       const white = ctx.createBuffer(1, len, ctx.sampleRate);
@@ -113,6 +133,7 @@ class Sfx {
       rs.connect(this.rumbleF).connect(this.rumbleG).connect(this.master);
       rs.start();
       this._probeSplat();
+      this._tuneMusic();
     } catch (e) { console.warn('[dropgen] audio disabled', e); this.ctx = null; }
   }
   // speed 0..60: louder and higher with speed; gust 0..1 (wind zone): a lower, swelling howl
@@ -204,20 +225,20 @@ class Sfx {
   // Generated per-level music loop (assets/levels/<id>/music.mp3). Missing file = silence.
   // rate, vol (theme.musicRate, theme.musicVolume): a remix can slow a borrowed track down, pitch and all, or let it sit further away
   music(url, rate = 1, vol = 1) {
-    const tune = (a) => { a.preservesPitch = a.webkitPreservesPitch = false; a.playbackRate = a.defaultPlaybackRate = clamp(+rate || 1, 0.5, 1.5); a.volume = 0.32 * clamp(Number.isFinite(+vol) ? +vol : 1, 0, 1.5); };
+    const tune = (a) => { a.preservesPitch = a.webkitPreservesPitch = false; a.playbackRate = a.defaultPlaybackRate = clamp(+rate || 1, 0.5, 1.5); this._musicVol = clamp(Number.isFinite(+vol) ? +vol : 1, 0, 1.5); this._tuneMusic(); };
     if (this._musicUrl === url && this._music) { tune(this._music); this._music.play().catch(() => {}); return; }
     this.stopMusic();
     if (!url) return;
     try {
       const a = new Audio(url);
-      a.loop = true; tune(a);
+      a.loop = true;
       a.addEventListener('error', () => { if (this._music === a) this._music = null; });
-      this._music = a; this._musicUrl = url;
+      this._music = a; this._musicUrl = url; tune(a);
       a.play().catch(() => {});
     } catch { /* ignore */ }
   }
   stopMusic() {
-    if (this._music) { try { this._music.pause(); } catch { /* ignore */ } }
+    if (this._music) { try { this._music.pause(); if (this._music._gain) this._music._gain.disconnect(); } catch { /* ignore */ } }
     this._music = null; this._musicUrl = null;
   }
 }

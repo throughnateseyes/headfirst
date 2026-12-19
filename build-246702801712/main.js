@@ -1,6 +1,6 @@
 // DROPGEN wiring: title <-> game <-> net.
 import { Game } from './game.js';
-import { UI, fmtTime, FALL_HINT, FALL_HINT_TOUCH } from './ui.js';
+import { UI, VOL_MAX, fmtTime, FALL_HINT, FALL_HINT_TOUCH } from './ui.js';
 import { campaign } from './progression.js';
 import { stageColors, fontReady } from './brand.js';
 import { Lettering } from './brand3d.js';
@@ -558,6 +558,29 @@ function retrySolo() {
   if (S.net || !S.current) return;
   startLevel(S.current.levelId, S.current.seed, Date.now(), 'retry');
 }
+
+// ------------------------------------------------------------ volume
+// 0..10 blocks, kept between visits. It starts at 6: the top is as loud as the game used to be.
+const VOL_KEY = 'dropgen.volume', VOL_START = 6;
+function setVol(v, save = true) {
+  ui.setVol(v);
+  if (ui.vol) S.volOn = ui.vol;        // what "m" goes back to
+  game.sfx.setVolume(ui.vol / VOL_MAX);
+  if (save) { try { localStorage.setItem(VOL_KEY, String(ui.vol)); } catch { /* */ } }
+}
+{
+  let v = null;
+  try { v = localStorage.getItem(VOL_KEY); } catch { /* */ }
+  S.volOn = VOL_START;
+  setVol(v != null && v !== '' && Number.isFinite(+v) ? +v : VOL_START, false);
+}
+ui.onVol = (v) => { setVol(v); game.sfx.blip(); };   // the blip lets you hear the new level
+window.addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyM' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const a = document.activeElement; if (a && a.matches('input:not([type="range"]), textarea, select')) return;
+  setVol(ui.vol ? 0 : S.volOn);
+  if (!ui.pauseVisible && ui.sheet !== 'sound') ui.toast(ui.vol ? 'sound on' : 'sound off');
+});
 
 // ------------------------------------------------------------ pause
 function showPause() {

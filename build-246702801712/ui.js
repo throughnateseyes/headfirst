@@ -29,6 +29,7 @@ const CONTROLS = [
   ['shift', 'hold it falling to dive'],
   ['r', 'back to the top'],
   ['enter', 'next stage, once you land'],
+  ['m', 'sound off and on'],
   ['esc', 'pause'],
 ];
 // Touch mode (docs/DEPTH.md sections 23 and 26): the on-screen controls the engine draws.
@@ -58,6 +59,10 @@ export const diffMeter = (d, max = DIFF_MAX) => {
   for (let k = 1; k <= max; k++) sq += `<i class="${k <= d ? 'on' : ''}"></i>`;
   return `<span class="diff" role="img" aria-label="Difficulty ${d} of ${max}">${sq}</span>`;
 };
+// The volume (docs/BRAND.md): ten blocks like steps, lit up to where it stands, the last one in the highlight. The range
+// input underneath is the real control for keys and screen readers; fingers and the mouse work on the blocks.
+export const VOL_MAX = 10;
+const volRow = (label = true) => `<div class="vol">${label ? '<span class="vol-l" aria-hidden="true">sound</span>' : ''}<div class="vol-b"><input type="range" min="0" max="${VOL_MAX}" step="1" aria-label="sound">${'<i></i>'.repeat(VOL_MAX)}</div><span class="vol-n" aria-hidden="true"></span></div>`;
 const two = (n) => String(n).padStart(2, '0');
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
@@ -93,6 +98,7 @@ export class UI {
     this.touch = false; this.sheet = ''; this._title = null;
     this._prompt = null; this._hint = '';
     this._ldTimer = 0;
+    this.vol = VOL_MAX; this.onVol = null;   // the volume, 0..VOL_MAX; onVol(v) when the player moves it
     this._buildHud();
     this.current = null;
     // skins (docs/DEPTH.md section 17): filled in by setSkinKit once src/characters.js loads
@@ -156,6 +162,38 @@ export class UI {
   }
   _skinChip(skinId) {
     return this.skinKit && skinId ? `<canvas class="skin-chip" data-skin="${esc(skinId)}" width="48" height="72" aria-hidden="true"></canvas>` : '';
+  }
+
+  // ------------------------------------------------------------ volume
+  setVol(v) {
+    this.vol = Math.max(0, Math.min(VOL_MAX, Math.round(+v) || 0));
+    for (const el of this.root.querySelectorAll('.vol')) this._paintVol(el);
+  }
+  _paintVol(el) {
+    const v = this.vol, inp = el.querySelector('input');
+    if (+inp.value !== v) inp.value = v;
+    inp.setAttribute('aria-valuetext', v ? `${v} of ${VOL_MAX}` : 'off');
+    el.querySelectorAll('i').forEach((b, k) => { b.className = k < v - 1 ? 'on' : k === v - 1 ? 'on at' : ''; });
+    el.querySelector('.vol-n').textContent = v || 'off';
+  }
+  _hydrateVol(root) {
+    const el = root.querySelector('.vol');
+    if (!el) return;
+    const bar = el.querySelector('.vol-b'), inp = el.querySelector('input'), blocks = bar.querySelectorAll('i');
+    const take = (v) => { if (v !== this.vol) { this.setVol(v); if (this.onVol) this.onVol(this.vol); } };
+    // the block under the finger is the last one lit; left of the first one is off
+    const at = (e) => { let v = 0; blocks.forEach((b, k) => { if (e.clientX >= b.getBoundingClientRect().left) v = k + 1; }); take(v); };
+    this._paintVol(el);
+    inp.addEventListener('input', () => take(+inp.value));
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      e.preventDefault();
+      try { bar.setPointerCapture(e.pointerId); } catch { /* */ }
+      if (e.pointerType === 'mouse') inp.focus({ preventScroll: true });
+      at(e);
+    });
+    bar.addEventListener('mousedown', (e) => e.preventDefault());   // keeps the focus on the input
+    bar.addEventListener('pointermove', (e) => { if (bar.hasPointerCapture(e.pointerId)) at(e); });
   }
 
   show(name) {
@@ -273,7 +311,7 @@ export class UI {
           <div class="t-stage"></div>
           <div class="t-who"></div>
           <div class="t-go"></div>
-          <nav class="t-nav" aria-label="title">${['stage', 'diver', 'friends', 'help'].map((id) => `<button type="button" class="nav-b" data-sheet="${id}">${id}</button>`).join('')}</nav>
+          <nav class="t-nav" aria-label="title">${['stage', 'diver', 'friends', 'sound', 'help'].map((id) => `<button type="button" class="nav-b" data-sheet="${id}">${id}</button>`).join('')}</nav>
         </div>
         <div class="sheet hidden"></div>`;
       el.querySelectorAll('[data-sheet]').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); this.openSheet(b.dataset.sheet); }; });
@@ -343,6 +381,8 @@ export class UI {
         <div class="actions"><button type="button" class="btn primary create">open a room</button></div>
         <label class="field"><span class="lbl">or join one with a code</span><input class="inp code" maxlength="5" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
         <div class="actions"><button type="button" class="btn join">join</button></div>`;
+    } else if (id === 'sound') {
+      body = volRow(false);   // the sheet's own title says it
     } else {
       body = `<p class="note">steer past everything. touch a block and you start again from the top. the pool at the bottom is the way out.</p>
         ${keysList()}
@@ -381,10 +421,11 @@ export class UI {
     }
     if (m.canPick) el.querySelectorAll('.card').forEach((c) => { c.onclick = () => { if (c.dataset.id === m.selected) this.openSheet(''); else m.on.pick(c.dataset.id); }; });
     this._hydrateSkins(el);
+    this._hydrateVol(el);
     if (keep) {
       $('.sheet-body').scrollTop = keep.top;
       const f = foc && $(foc); if (f) f.focus({ preventScroll: true });
-    } else if (!this.touch) { const f = $('.card.sel, .inp, .primary, .back'); if (f) f.focus({ preventScroll: true }); }
+    } else if (!this.touch) { const f = $('.card.sel, .inp, .vol input, .primary, .back'); if (f) f.focus({ preventScroll: true }); }
   }
   menuError(msg) { const e = this.screens.title.querySelector('.err'); if (e) e.textContent = calm(msg || ''); }
 
@@ -760,9 +801,11 @@ export class UI {
             ${fsSupported() ? `<button type="button" class="btn fullscreen">${fsActive() ? 'leave full screen' : 'full screen'}</button>` : ''}
             <button type="button" class="btn leave">${solo ? 'title' : 'leave the room'}</button>
           </div>
+          ${volRow()}
         </div>
         <div class="int-b">${keysList()}</div>
       </div>`;
+    this._hydrateVol(el);
     el.querySelector('.resume').onclick = onResume;
     el.querySelector('.restart').onclick = onRestart;
     el.querySelector('.leave').onclick = onLeave;
