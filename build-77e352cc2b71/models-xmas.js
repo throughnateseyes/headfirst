@@ -40,7 +40,7 @@ def('sleigh_team', {
   boxes: [[0.3, 0.3, 0, 2.8, 2.8, 15]],
 }, (ctx) => {
   const { b, P } = ctx;
-  const red = (x, y, z) => P.c('sled', y > 8 ? 1 : ctx.h(x, y, z, 2) < 0.15 ? -1 : 0), gold = P.c('gold'), goldL = P.c('gold', 2);
+  const red = (x, y, z) => P.c('sled', y > 8 ? 1 : ctx.h(x, y, z, 2) < 0.15 ? -1 : 0), gold = P.c('gold', 0, 0.35), goldL = P.c('gold', 2);
   // runners, curling up at the front
   for (const x of [4, 15]) { b.box(x, 0, 2, x + 1, 1, 26, gold); b.line(x, 0, 26, x, 6, 31, 0, gold); b.set(x, 7, 30, goldL); for (const z of [6, 14, 22]) b.box(x, 1, z, x + 1, 4, z + 1, P.c('gold', -2)); }
   // the tub: high curved back, low front, gold rail
@@ -52,19 +52,19 @@ def('sleigh_team', {
   b.ellipsoid(10, 11, 8.5, 5, 6.5, 4, (x, y, z) => P.c('sack', ctx.h(x, y, z, 9) < 0.25 ? -1 : y > 12 ? 1 : 0));
   b.box(7, 16, 7, 10, 19, 10, P.hex('#2f7a4c')); b.box(8, 16, 7, 9, 19, 10, P.hex('#ffe9a8')); b.box(11, 16, 7, 14, 18, 9, P.hex('#4a74c8')); b.box(12, 16, 7, 13, 18, 9, P.hex('#eef4ff'));
   // Santa, sitting, one arm up
-  const suit = (x, y, z) => P.c('suit', ctx.h(x, y, z, 3) < 0.2 ? -1 : 0, 0.7), fur = P.c('fur', 0, 0.7), furD = P.c('fur', -1);
+  const suit = (x, y, z) => P.c('suit', ctx.h(x, y, z, 3) < 0.2 ? -1 : 0, 0.7), fur = P.c('fur', 0, 0.7), furD = P.c('fur', -1, 0.6);   // his face, beard and sleeves glow like the coat: unlit they were black holes against the night
   b.box(6, 6, 14, 14, 8, 21, suit);                                             // legs under the rug
   b.box(6, 6, 20, 14, 9, 22, P.c('wood', 0));
   b.ellipsoid(10, 11, 16, 4.6, 4.8, 3.8, suit);                                 // a big round coat
   b.box(6, 9, 13, 14, 10, 20, P.hex('#241a16')); b.box(9, 9, 19, 11, 10, 20, goldL);   // belt and buckle
   b.box(9, 7, 19, 11, 15, 20, fur);
-  b.box(7, 15, 14, 13, 20, 19, P.c('skin'));                                    // head
+  b.box(7, 15, 14, 13, 20, 19, P.c('skin', 0, 0.6));                                    // head
   b.box(7, 14, 17, 13, 18, 21, (x, y, z) => (ctx.h(x, y, z, 4) < 0.3 ? furD : fur)); b.box(8, 12, 18, 12, 14, 21, fur);   // beard
-  b.box(9, 17, 20, 11, 18, 22, P.c('skin', -1));                                // nose
+  b.box(9, 17, 20, 11, 18, 22, P.c('skin', -1, 0.6));                           // nose
   b.set(8, 18, 19, P.hex('#1a1210')); b.set(11, 18, 19, P.hex('#1a1210'));
   b.box(6, 19, 13, 14, 21, 20, fur); b.box(7, 21, 14, 13, 22, 18, suit); b.box(8, 22, 13, 12, 23, 16, suit); b.box(9, 21, 10, 11, 23, 13, suit); b.box(9, 19, 8, 11, 21, 10, fur);   // hat
-  b.line(14, 12, 16, 17, 18, 17, 1, P.c('suit')); b.box(16, 18, 16, 19, 20, 19, fur); b.box(16, 20, 16, 19, 22, 19, P.hex('#2a5a3c'));   // the wave
-  b.line(6, 12, 17, 5, 10, 22, 1, P.c('suit')); b.box(4, 9, 22, 7, 11, 24, P.hex('#2a5a3c'));   // the reins hand
+  b.line(14, 12, 16, 17, 18, 17, 1, suit); b.box(16, 18, 16, 19, 20, 19, fur); b.box(16, 20, 16, 19, 22, 19, P.hex('#2a5a3c'));   // the wave
+  b.line(6, 12, 17, 5, 10, 22, 1, suit); b.box(4, 9, 22, 7, 11, 24, P.hex('#2a5a3c'));   // the reins hand
   // the team: three pairs and the one with the nose out in front
   for (let k = 0; k < 3; k++) for (const [i, x] of [2, 13].entries()) reindeer(ctx, x, 1 + (k & 1), 33 + k * 15, (k + i) & 1 ? 1 : -1, false);
   reindeer(ctx, 8, 3, 79, 1, true);
