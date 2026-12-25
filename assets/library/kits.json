@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "DROPGEN kit library: generator vocabulary (read from src/levelgen.js exports at run time) and every act / level-wide layer of every recipe, reusable by id (\"<level>:<act>\"). Written by `node tools/library.mjs kits`; see docs/LIBRARY.md.",
+  "about": "HEADFIRST kit library: generator vocabulary (read from src/levelgen.js exports at run time) and every act / level-wide layer of every recipe, reusable by id (\"<level>:<act>\"). Written by `node tools/library.mjs kits`; see docs/LIBRARY.md.",
   "generator": {
     "source": [
       "src/levelgen.js"

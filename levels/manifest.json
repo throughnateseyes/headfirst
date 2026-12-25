@@ -15,5 +15,8 @@
     "geode-heart",
     "rimeglass-rift",
     "unravelling-loom"
+  ],
+  "bonus": [
+    { "id": "the-night-before", "from": "12-01", "to": "01-10", "tag": "xmas" }
   ]
 }

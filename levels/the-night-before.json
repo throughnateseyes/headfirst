@@ -1,0 +1,956 @@
+{
+ "id": "the-night-before",
+ "name": "The Night Before",
+ "blurb": "Christmas Eve, very late. Mind the chimneys, the lights, and whoever that is with the reindeer.",
+ "difficulty": 6,
+ "size": [
+  28,
+  480,
+  28
+ ],
+ "palette": [
+  "#a86c40",
+  "#eaf2ff",
+  "#ffc26a",
+  "#7a7688",
+  "#7a4a30",
+  "#2a7a4c",
+  "#3f9a64",
+  "#c23048",
+  "#d42a3c",
+  "#ff5a6a",
+  "#4fe08a",
+  "#5aa8ff",
+  "#ffae5a",
+  "#1d3a2c",
+  "#8fa4d8",
+  "#3a68b8",
+  "#f0dca0"
+ ],
+ "materials": [
+  {},
+  {},
+  {
+   "emissive": 1,
+   "tex": "none"
+  },
+  {},
+  {},
+  {},
+  {},
+  {
+   "emissive": 0.5
+  },
+  {},
+  {
+   "emissive": 1,
+   "tex": "none",
+   "bulb": true
+  },
+  {
+   "emissive": 1,
+   "tex": "none",
+   "bulb": true
+  },
+  {
+   "emissive": 1,
+   "tex": "none",
+   "bulb": true
+  },
+  {
+   "emissive": 1,
+   "tex": "none",
+   "bulb": true
+  },
+  {
+   "tex": "none"
+  },
+  {},
+  {},
+  {}
+ ],
+ "floorMat": 2,
+ "floor": {
+  "mats": [
+   2,
+   15,
+   15
+  ],
+  "rim": "basin",
+  "props": []
+ },
+ "theme": {
+  "sky": "#0a1536",
+  "fog": "#101f50",
+  "fogNear": 34,
+  "fogFar": 165,
+  "ambient": "#6a7abc",
+  "sun": "#a9bcec",
+  "wallTint": "#5f6ba4",
+  "accent": "#46b878",
+  "waterColor": "#7fc4ee",
+  "texScale": 10,
+  "textures": {
+   "wall": "assets/levels/the-night-before/wall.jpg",
+   "blocks": "assets/levels/the-night-before/blocks.jpg",
+   "floor": "assets/levels/the-night-before/floor.jpg"
+  },
+  "music": "assets/levels/the-night-before/music.mp3",
+  "wallAnim": {
+   "mode": "flicker",
+   "speed": [
+    0.2,
+    0.1
+   ],
+   "strength": 0.5
+  },
+  "depth": {
+   "air": "snow"
+  },
+  "xmas": {
+   "bells": "assets/levels/the-night-before/bells.mp3"
+  }
+ },
+ "acts": [
+  {
+   "id": "sleigh-lanes",
+   "name": "Sleigh Lanes",
+   "y": [
+    0.72,
+    0.95
+   ]
+  },
+  {
+   "id": "rooftop-row",
+   "name": "Rooftop Row",
+   "y": [
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "id": "tangled-lights",
+   "name": "Tangled Lights",
+   "y": [
+    0.24,
+    0.5
+   ]
+  },
+  {
+   "id": "village-square",
+   "name": "Village Square",
+   "y": [
+    0.04,
+    0.24
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "gen": "relief",
+   "act": "sleigh-lanes",
+   "mats": [
+    2
+   ],
+   "style": "cloud",
+   "depth": [
+    1,
+    3
+   ],
+   "coverage": 0.2,
+   "scale": 15
+  },
+  {
+   "gen": "blobs",
+   "act": "sleigh-lanes",
+   "mats": [
+    2,
+    15
+   ],
+   "count": 7,
+   "radius": [
+    2.5,
+    4.5
+   ],
+   "squash": 0.45,
+   "style": "cloud"
+  },
+  {
+   "gen": "props",
+   "act": "sleigh-lanes",
+   "mats": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kinds": [
+    "ornament",
+    "pineledge",
+    "snowhouse",
+    "pineledge"
+   ],
+   "count": 8,
+   "scale": [
+    0.9,
+    1.1
+   ],
+   "kindMats": {
+    "ornament": [
+     17,
+     9,
+     16,
+     8,
+     7
+    ],
+    "pineledge": [
+     6,
+     2,
+     5,
+     4,
+     13
+    ],
+    "snowhouse": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "gen": "relief",
+   "act": "rooftop-row",
+   "mats": [
+    2
+   ],
+   "style": "cloud",
+   "depth": [
+    1,
+    2
+   ],
+   "coverage": 0.2,
+   "scale": 15
+  },
+  {
+   "gen": "props",
+   "act": "rooftop-row",
+   "mats": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kinds": [
+    "snowhouse"
+   ],
+   "count": 15,
+   "scale": [
+    1,
+    1.25
+   ],
+   "kindMats": {
+    "snowhouse": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "anchor": "wall"
+  },
+  {
+   "gen": "props",
+   "act": "rooftop-row",
+   "mats": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kinds": [
+    "pineledge",
+    "giftledge"
+   ],
+   "count": 4,
+   "scale": [
+    0.9,
+    1.1
+   ],
+   "kindMats": {
+    "pineledge": [
+     6,
+     2,
+     5,
+     4,
+     13
+    ],
+    "giftledge": [
+     2,
+     4,
+     16,
+     7,
+     9,
+     17
+    ]
+   }
+  },
+  {
+   "gen": "beams",
+   "act": "rooftop-row",
+   "mats": [
+    14,
+    10,
+    11,
+    12,
+    13
+   ],
+   "count": 7,
+   "string": 3,
+   "style": "fairy"
+  },
+  {
+   "gen": "relief",
+   "act": "tangled-lights",
+   "mats": [
+    2
+   ],
+   "style": "cloud",
+   "depth": [
+    1,
+    2
+   ],
+   "coverage": 0.2,
+   "scale": 15
+  },
+  {
+   "gen": "beams",
+   "act": "tangled-lights",
+   "mats": [
+    14,
+    10,
+    11,
+    12,
+    13
+   ],
+   "count": 26,
+   "string": 3,
+   "style": "fairy",
+   "near": 6
+  },
+  {
+   "gen": "props",
+   "act": "tangled-lights",
+   "mats": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kinds": [
+    "wreath",
+    "candycane",
+    "ornament",
+    "candycane",
+    "ornament"
+   ],
+   "count": 13,
+   "scale": [
+    0.9,
+    1.15
+   ],
+   "kindMats": {
+    "wreath": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "candycane": [
+     9,
+     2
+    ],
+    "ornament": [
+     17,
+     9,
+     16,
+     8,
+     7
+    ]
+   }
+  },
+  {
+   "gen": "props",
+   "act": "tangled-lights",
+   "mats": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kinds": [
+    "snowhouse"
+   ],
+   "count": 6,
+   "scale": [
+    0.9,
+    1.1
+   ],
+   "kindMats": {
+    "snowhouse": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "anchor": "wall"
+  },
+  {
+   "gen": "relief",
+   "act": "village-square",
+   "mats": [
+    2
+   ],
+   "style": "cloud",
+   "depth": [
+    1,
+    3
+   ],
+   "coverage": 0.15,
+   "scale": 15
+  },
+  {
+   "gen": "props",
+   "act": "village-square",
+   "mats": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kinds": [
+    "snowhouse",
+    "pineledge",
+    "giftledge",
+    "candycane",
+    "snowhouse"
+   ],
+   "count": 12,
+   "scale": [
+    0.9,
+    1.1
+   ],
+   "kindMats": {
+    "snowhouse": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "pineledge": [
+     6,
+     2,
+     5,
+     4,
+     13
+    ],
+    "giftledge": [
+     2,
+     4,
+     16,
+     7,
+     9,
+     17
+    ],
+    "candycane": [
+     9,
+     2
+    ]
+   }
+  },
+  {
+   "gen": "beams",
+   "act": "village-square",
+   "mats": [
+    14,
+    10,
+    11,
+    12,
+    13
+   ],
+   "count": 7,
+   "string": 3,
+   "style": "fairy"
+  },
+  {
+   "gen": "movers",
+   "act": "sleigh-lanes",
+   "timed": true,
+   "kinds": [
+    "flyby"
+   ],
+   "count": 1,
+   "mats": [
+    8,
+    17
+   ],
+   "style": "sleigh",
+   "model": "sleigh_team"
+  },
+  {
+   "gen": "movers",
+   "act": "tangled-lights",
+   "timed": true,
+   "kinds": [
+    "sweeper"
+   ],
+   "count": 1,
+   "mats": [
+    9,
+    2
+   ],
+   "style": "candy",
+   "long": 5
+  },
+  {
+   "gen": "movers",
+   "act": "village-square",
+   "timed": true,
+   "kinds": [
+    "jaw"
+   ],
+   "count": 1,
+   "mats": [
+    9,
+    2
+   ]
+  },
+  {
+   "gen": "movers",
+   "act": "rooftop-row",
+   "kinds": [
+    "pendulum"
+   ],
+   "count": 3,
+   "mats": [
+    9,
+    5
+   ],
+   "style": "bauble",
+   "model": "bauble",
+   "rope": "#d8c8a0",
+   "size": 1.9
+  },
+  {
+   "gen": "movers",
+   "act": "tangled-lights",
+   "kinds": [
+    "pendulum"
+   ],
+   "count": 5,
+   "mats": [
+    9,
+    5
+   ],
+   "style": "bauble",
+   "model": "bauble",
+   "rope": "#d8c8a0",
+   "size": 1.9
+  },
+  {
+   "gen": "wind",
+   "y": [
+    0.05,
+    0.75
+   ],
+   "count": 3,
+   "strength": [
+    3,
+    3.8
+   ],
+   "thickness": [
+    18,
+    26
+   ],
+   "style": "blizzard",
+   "color": "#eef8ff",
+   "turn": 140
+  },
+  {
+   "gen": "veil",
+   "act": "sleigh-lanes",
+   "style": "snow",
+   "color": "#dfe8ff",
+   "density": 0.45,
+   "count": 1,
+   "thickness": [
+    8,
+    12
+   ],
+   "drift": [
+    0.6,
+    0.2
+   ]
+  },
+  {
+   "gen": "veil",
+   "act": "village-square",
+   "style": "snow",
+   "color": "#eef4ff",
+   "density": 0.4,
+   "count": 1,
+   "thickness": [
+    8,
+    12
+   ],
+   "drift": [
+    0.8,
+    -0.2
+   ]
+  },
+  {
+   "gen": "dressing",
+   "act": "sleigh-lanes",
+   "models": [
+    "icicles",
+    "garland"
+   ],
+   "count": 10
+  },
+  {
+   "gen": "dressing",
+   "act": "rooftop-row",
+   "models": [
+    "garland",
+    "wall_wreath",
+    "garland",
+    "icicles"
+   ],
+   "count": 16
+  },
+  {
+   "gen": "dressing",
+   "act": "tangled-lights",
+   "models": [
+    "garland",
+    "garland",
+    "wall_wreath"
+   ],
+   "count": 21
+  },
+  {
+   "gen": "dressing",
+   "act": "village-square",
+   "models": [
+    "garland",
+    "wall_wreath",
+    "icicles"
+   ],
+   "count": 14
+  }
+ ],
+ "scene": {
+  "pool": {
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "exit": {
+   "wall": "-x",
+   "at": 0.5
+  },
+  "maxHeight": 3,
+  "bottomRelief": false,
+  "clean": {
+   "passes": 1,
+   "minRegion": 3
+  },
+  "fixed": [
+   {
+    "model": "xmas_tree",
+    "at": [
+     0.86,
+     0.14
+    ],
+    "tall": true
+   },
+   {
+    "model": "snow_cottage",
+    "at": [
+     0.5,
+     0.1
+    ],
+    "rot": "face-pool"
+   },
+   {
+    "model": "snow_cottage",
+    "at": [
+     0.9,
+     0.5
+    ],
+    "rot": "face-pool"
+   },
+   {
+    "model": "snow_cottage",
+    "at": [
+     0.79,
+     0.79
+    ],
+    "rot": "face-pool"
+   },
+   {
+    "model": "snow_cottage",
+    "at": [
+     0.5,
+     0.9
+    ],
+    "rot": "face-pool"
+   },
+   {
+    "model": "snow_cottage",
+    "at": [
+     0.21,
+     0.79
+    ],
+    "rot": "face-pool"
+   },
+   {
+    "model": "snow_cottage",
+    "at": [
+     0.21,
+     0.21
+    ],
+    "rot": "face-pool"
+   }
+  ],
+  "classes": [
+   {
+    "name": "pond",
+    "color": "#7fc4ee",
+    "when": {
+     "h": [
+      190,
+      215
+     ],
+     "s": [
+      0.3,
+      1
+     ],
+     "v": [
+      0.6,
+      1
+     ]
+    },
+    "where": {
+     "pool": [
+      0,
+      5.4
+     ]
+    },
+    "force": {
+     "pool": [
+      0,
+      4
+     ]
+    },
+    "keep": true,
+    "height": 0,
+    "as": "ice",
+    "walk": true,
+    "walkHeight": 0
+   },
+   {
+    "name": "pines",
+    "color": "#1f6e3a",
+    "when": {
+     "h": [
+      90,
+      200
+     ],
+     "s": [
+      0.35,
+      1
+     ],
+     "v": [
+      0,
+      0.75
+     ]
+    },
+    "where": {
+     "pool": [
+      6,
+      99
+     ]
+    },
+    "height": 1,
+    "mat": 6,
+    "scatter": [
+     {
+      "what": "model",
+      "model": "frozen_pine",
+      "count": 14,
+      "spacing": 2.4,
+      "maxStep": 1
+     },
+     {
+      "what": "model",
+      "model": "tree_pine",
+      "count": 5,
+      "spacing": 3,
+      "maxStep": 1,
+      "colors": {
+       "leaf": "#1f5a3c"
+      }
+     }
+    ]
+   },
+   {
+    "name": "lamplight",
+    "color": "#ffb040",
+    "when": {
+     "h": [
+      15,
+      55
+     ],
+     "s": [
+      0.35,
+      1
+     ],
+     "v": [
+      0.75,
+      1
+     ]
+    },
+    "where": {
+     "pool": [
+      7.5,
+      99
+     ]
+    },
+    "height": 1,
+    "walk": true,
+    "walkHeight": 1,
+    "mat": 2,
+    "scatter": [
+     {
+      "what": "glow",
+      "count": 5,
+      "spacing": 4,
+      "color": "#ffc26a",
+      "glowSize": 3,
+      "walkGap": 0
+     }
+    ]
+   },
+   {
+    "name": "trodden path",
+    "color": "#a8683a",
+    "when": {
+     "h": [
+      10,
+      45
+     ],
+     "s": [
+      0.3,
+      1
+     ]
+    },
+    "where": {
+     "pool": [
+      5,
+      8.4
+     ]
+    },
+    "keep": true,
+    "height": 1,
+    "walk": true,
+    "walkHeight": 1,
+    "mat": 2
+   },
+   {
+    "name": "blue snow",
+    "color": "#7a8ac8",
+    "when": {
+     "h": [
+      205,
+      265
+     ],
+     "s": [
+      0.25,
+      1
+     ],
+     "v": [
+      0.2,
+      0.9
+     ]
+    },
+    "where": {
+     "pool": [
+      9,
+      99
+     ]
+    },
+    "height": 2,
+    "edge": "bevel",
+    "mat": 15,
+    "scatter": [
+     {
+      "what": "model",
+      "model": "snow_pile",
+      "count": 4,
+      "spacing": 3,
+      "maxStep": 1
+     }
+    ]
+   },
+   {
+    "name": "snow",
+    "color": "#f4f8ff",
+    "default": true,
+    "height": 1,
+    "walk": true,
+    "walkHeight": 1,
+    "mat": 2,
+    "scatter": [
+     {
+      "what": "model",
+      "model": "snowman",
+      "count": 4,
+      "spacing": 5,
+      "rot": "face-pool",
+      "walkGap": 0,
+      "minPool": 6
+     },
+     {
+      "what": "model",
+      "model": "present",
+      "count": 9,
+      "spacing": 1.4,
+      "walkGap": 0,
+      "minPool": 6.5
+     },
+     {
+      "what": "model",
+      "model": "lantern_post",
+      "count": 5,
+      "spacing": 5,
+      "walkGap": 0,
+      "minPool": 6
+     }
+    ]
+   }
+  ]
+ }
+}

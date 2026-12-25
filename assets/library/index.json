@@ -9,20 +9,20 @@
     "model",
     "panorama"
   ],
-  "about": "DROPGEN asset library. One entry per asset, referenced in place. Written by `node tools/library.mjs scan`; see docs/LIBRARY.md. Hand-edit only entry.human (tags, rating, notes, retired) or add your own keys; everything else is rewritten on every scan.",
-  "scannedAt": "2026-12-17T19:47:55.469Z",
+  "about": "HEADFIRST asset library. One entry per asset, referenced in place. Written by `node tools/library.mjs scan`; see docs/LIBRARY.md. Hand-edit only entry.human (tags, rating, notes, retired) or add your own keys; everything else is rewritten on every scan.",
+  "scannedAt": "2026-12-25T16:49:51.309Z",
   "totals": {
-    "assets": 112,
+    "assets": 127,
     "byKind": {
-      "model": 69,
-      "music": 8,
-      "relief": 10,
-      "sfx": 1,
-      "texture": 24
+      "model": 78,
+      "music": 9,
+      "relief": 11,
+      "sfx": 2,
+      "texture": 27
     },
     "credits": {
-      "spent": 128,
-      "spentLogged": 26,
+      "spent": 165,
+      "spentLogged": 63,
       "spentReported": 102,
       "unknownCost": 1,
       "loggedLowerBoundForUnknown": 8,
@@ -30,15 +30,15 @@
       "reuses": 31
     },
     "codeMade": {
-      "assets": 69,
+      "assets": 78,
       "byKind": {
-        "model": 69
+        "model": 78
       },
       "credits": 0,
       "note": "Written as code by Claude (src/models.js) and built locally: no paid generation. Not counted in credits spent or in provenance."
     },
     "provenance": {
-      "verified": 4,
+      "verified": 9,
       "reported": 28,
       "unrecorded": 1
     }
@@ -3807,7 +3807,7 @@
         }
       },
       "preview": {
-        "key": "d9a657f6a214bc19",
+        "key": "76a1290f01d85c51",
         "scale": 5,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -3966,7 +3966,7 @@
         }
       },
       "preview": {
-        "key": "c0fa342195de6e6b",
+        "key": "de4e7d8f6f1cb1ae",
         "scale": 5,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -4113,7 +4113,7 @@
         }
       },
       "preview": {
-        "key": "5074c55ee609d612",
+        "key": "1b6f5d730821099e",
         "scale": 5,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -4267,7 +4267,7 @@
         }
       },
       "preview": {
-        "key": "69e7462b26475c55",
+        "key": "9302cb49093cf19f",
         "scale": 7,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -4427,7 +4427,7 @@
         }
       },
       "preview": {
-        "key": "2e68fb1c7f91a018",
+        "key": "b2ea203f84bee844",
         "scale": 6,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -4534,6 +4534,144 @@
       }
     },
     {
+      "id": "model/bauble",
+      "kind": "model",
+      "slot": "model",
+      "path": "assets/library/models/bauble.png",
+      "bytes": 13574,
+      "sha256": "5f1f8b9e4fc0f0d372358d98ade54862ddcdbc458fb1c484cb84a325159f3c89",
+      "format": "png",
+      "width": 384,
+      "height": 288,
+      "level": null,
+      "model": {
+        "name": "bauble",
+        "source": "src/models-xmas.js",
+        "size": [
+          2,
+          2.25,
+          2
+        ],
+        "res": 16,
+        "anchor": "ceiling",
+        "solid": true,
+        "variants": 2,
+        "slots": {
+          "shell": "#c23048",
+          "band": "#f4f0ff",
+          "cap": "#d8b060"
+        },
+        "light": null,
+        "voxels": {
+          "grid": [
+            32,
+            36,
+            32
+          ],
+          "filled": 15376,
+          "faces": 4560,
+          "colours": 8,
+          "boxes": 1,
+          "of": "variant 0, seed 0"
+        }
+      },
+      "preview": {
+        "key": "d6991671e6c494f0",
+        "scale": 3,
+        "variantsShown": 2,
+        "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
+      },
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#c4364d",
+            "share": 0.39
+          },
+          {
+            "hex": "#f4f0fe",
+            "share": 0.39
+          },
+          {
+            "hex": "#c7cade",
+            "share": 0.09
+          },
+          {
+            "hex": "#9e2842",
+            "share": 0.09
+          },
+          {
+            "hex": "#d9b264",
+            "share": 0.04
+          }
+        ]
+      },
+      "provenance": {
+        "provider": "claude",
+        "via": "code",
+        "model": null,
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "sources": {
+          "provider": "derived",
+          "via": "derived",
+          "model": "not applicable",
+          "prompt": "not applicable",
+          "credits": "derived",
+          "date": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Authored as code in src/models-xmas.js and built locally by buildModel; nothing was generated by a paid service, no credits."
+      },
+      "meaning": {
+        "tags": [
+          "bauble",
+          "christmas",
+          "coral"
+        ],
+        "facets": {
+          "setting": [],
+          "material": [
+            "coral"
+          ],
+          "mood": [],
+          "light": []
+        },
+        "free": [],
+        "own": [
+          "bauble",
+          "christmas"
+        ],
+        "from": [
+          "modelInfo tags",
+          "model name",
+          "slot names",
+          "theme tag -> setting"
+        ]
+      },
+      "usage": {
+        "levels": [],
+        "instances": {},
+        "instanceRange": {},
+        "seeds": [
+          1,
+          1337,
+          987654321
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
       "id": "model/bell",
       "kind": "model",
       "slot": "model",
@@ -4575,7 +4713,7 @@
         }
       },
       "preview": {
-        "key": "279f60be76cafc92",
+        "key": "6e6f6314dfd81c25",
         "scale": 5,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -4724,7 +4862,7 @@
         }
       },
       "preview": {
-        "key": "ebfb503251dc908f",
+        "key": "0dc5aadb0c1e67e6",
         "scale": 10,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -4864,7 +5002,7 @@
         }
       },
       "preview": {
-        "key": "9193e82f61b494ed",
+        "key": "4bdfd1fcb3d8e9c7",
         "scale": 5,
         "variantsShown": 3,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -5031,7 +5169,7 @@
         }
       },
       "preview": {
-        "key": "710d41a464b61ac3",
+        "key": "fb875d2972401cd4",
         "scale": 9,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -5177,7 +5315,7 @@
         }
       },
       "preview": {
-        "key": "73c0c42653fca127",
+        "key": "0dd4c8ecb6391708",
         "scale": 7,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -5339,7 +5477,7 @@
         }
       },
       "preview": {
-        "key": "1ff9e1142aad0f21",
+        "key": "e2629b98a05fdaf8",
         "scale": 5,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -5499,7 +5637,7 @@
         }
       },
       "preview": {
-        "key": "4f0fb3f27c5fd67a",
+        "key": "47396afd407c7a66",
         "scale": 5,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -5664,7 +5802,7 @@
         }
       },
       "preview": {
-        "key": "013d3f44501064a5",
+        "key": "280d94ae490b22e9",
         "scale": 8,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -5828,7 +5966,7 @@
         }
       },
       "preview": {
-        "key": "59ea9c3a2c1b85ca",
+        "key": "4afa7843667f76d6",
         "scale": 7,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -5993,7 +6131,7 @@
         }
       },
       "preview": {
-        "key": "4a019aaed1e98ee2",
+        "key": "bad0b629f1c050fa",
         "scale": 16,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -6147,7 +6285,7 @@
         }
       },
       "preview": {
-        "key": "caf230c880f3f9bf",
+        "key": "9f47ae12bb8faf62",
         "scale": 3,
         "variantsShown": 3,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -6303,7 +6441,7 @@
         }
       },
       "preview": {
-        "key": "215d3fa61dc730dd",
+        "key": "e96ad332e46fd21e",
         "scale": 6,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -6453,7 +6591,7 @@
         }
       },
       "preview": {
-        "key": "ac422a49c564af06",
+        "key": "14800f0b064b5f1c",
         "scale": 3,
         "variantsShown": 3,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -6606,7 +6744,7 @@
         }
       },
       "preview": {
-        "key": "192ada8194e8859e",
+        "key": "e37c723f762c9fd0",
         "scale": 6,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -6771,7 +6909,7 @@
         }
       },
       "preview": {
-        "key": "e043e5ec2abd37a3",
+        "key": "5e7b0135801c1a32",
         "scale": 4,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -6919,7 +7057,7 @@
         }
       },
       "preview": {
-        "key": "096a0eb0a7efbf0b",
+        "key": "388cf92b517116ad",
         "scale": 16,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -7066,7 +7204,7 @@
         }
       },
       "preview": {
-        "key": "dfc8c558ad68ce94",
+        "key": "eb5278adc0804b8e",
         "scale": 5,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -7230,7 +7368,7 @@
         }
       },
       "preview": {
-        "key": "8dc4bd2f0c27bb53",
+        "key": "1c9c2e58884c002c",
         "scale": 14,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -7376,7 +7514,7 @@
         }
       },
       "preview": {
-        "key": "921e8bd240556036",
+        "key": "7a8ac3862a6d83b1",
         "scale": 4,
         "variantsShown": 3,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -7519,7 +7657,7 @@
         }
       },
       "preview": {
-        "key": "2d815ad4b6b38b0a",
+        "key": "e3723f2592ec7e8f",
         "scale": 6,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -7606,11 +7744,13 @@
       "usage": {
         "levels": [
           "frost-watchers",
-          "rimeglass-rift"
+          "rimeglass-rift",
+          "the-night-before"
         ],
         "instances": {
           "frost-watchers": 3,
-          "rimeglass-rift": 10
+          "rimeglass-rift": 10,
+          "the-night-before": 13
         },
         "instanceRange": {
           "frost-watchers": [
@@ -7620,6 +7760,174 @@
           "rimeglass-rift": [
             8,
             10
+          ],
+          "the-night-before": [
+            13,
+            14
+          ]
+        },
+        "seeds": [
+          1,
+          1337,
+          987654321
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "model/garland",
+      "kind": "model",
+      "slot": "model",
+      "path": "assets/library/models/garland.png",
+      "bytes": 7068,
+      "sha256": "c3144af76a4df585e3ed7010c2e26f88c5c4004c8c74c6d5a673fe1df3657b1e",
+      "format": "png",
+      "width": 384,
+      "height": 288,
+      "level": null,
+      "model": {
+        "name": "garland",
+        "source": "src/models-xmas.js",
+        "size": [
+          2,
+          1,
+          0.5
+        ],
+        "res": 16,
+        "anchor": "wall",
+        "solid": false,
+        "variants": 2,
+        "slots": {
+          "leaf": "#2a6a42",
+          "bulbA": "#ff4a5a",
+          "bulbB": "#4fe08a",
+          "bulbC": "#5aa8ff",
+          "bulbD": "#ffc861"
+        },
+        "light": {
+          "color": "#ffd9a0",
+          "intensity": 0.8,
+          "at": [
+            1,
+            0.35,
+            0.5
+          ]
+        },
+        "voxels": {
+          "grid": [
+            32,
+            16,
+            8
+          ],
+          "filled": 737,
+          "faces": 1040,
+          "colours": 7,
+          "boxes": 0,
+          "of": "variant 0, seed 0"
+        }
+      },
+      "preview": {
+        "key": "fc63f97b16cc5664",
+        "scale": 4,
+        "variantsShown": 2,
+        "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
+      },
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#316c47",
+            "share": 0.73
+          },
+          {
+            "hex": "#69e496",
+            "share": 0.09
+          },
+          {
+            "hex": "#ff646d",
+            "share": 0.09
+          },
+          {
+            "hex": "#73b4fb",
+            "share": 0.05
+          },
+          {
+            "hex": "#ffcf73",
+            "share": 0.04
+          }
+        ]
+      },
+      "provenance": {
+        "provider": "claude",
+        "via": "code",
+        "model": null,
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "sources": {
+          "provider": "derived",
+          "via": "derived",
+          "model": "not applicable",
+          "prompt": "not applicable",
+          "credits": "derived",
+          "date": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Authored as code in src/models-xmas.js and built locally by buildModel; nothing was generated by a paid service, no credits."
+      },
+      "meaning": {
+        "tags": [
+          "christmas",
+          "forest",
+          "garland",
+          "light",
+          "plant",
+          "shaft"
+        ],
+        "facets": {
+          "setting": [
+            "forest"
+          ],
+          "material": [
+            "plant"
+          ],
+          "mood": [],
+          "light": []
+        },
+        "free": [],
+        "own": [
+          "christmas",
+          "garland",
+          "light",
+          "shaft"
+        ],
+        "from": [
+          "modelInfo tags",
+          "model name",
+          "slot names",
+          "theme tag -> setting"
+        ]
+      },
+      "usage": {
+        "levels": [
+          "the-night-before"
+        ],
+        "instances": {
+          "the-night-before": 42
+        },
+        "instanceRange": {
+          "the-night-before": [
+            36,
+            48
           ]
         },
         "seeds": [
@@ -7678,7 +7986,7 @@
         }
       },
       "preview": {
-        "key": "18b01257f0d77c1b",
+        "key": "c0216ad3e64816cf",
         "scale": 4,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -7827,7 +8135,7 @@
         }
       },
       "preview": {
-        "key": "a07a7b90dae68233",
+        "key": "070640dc2fe527fd",
         "scale": 5,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -7985,7 +8293,7 @@
         }
       },
       "preview": {
-        "key": "b3b097d0b6390083",
+        "key": "37611c3d5798de0f",
         "scale": 4,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -8151,7 +8459,7 @@
         }
       },
       "preview": {
-        "key": "18434e0f20d71406",
+        "key": "c6cfd8d88474d008",
         "scale": 7,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -8297,7 +8605,7 @@
         }
       },
       "preview": {
-        "key": "ec2665497c5703d6",
+        "key": "128f1a0507aa6490",
         "scale": 7,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -8365,11 +8673,13 @@
       "usage": {
         "levels": [
           "frost-watchers",
-          "rimeglass-rift"
+          "rimeglass-rift",
+          "the-night-before"
         ],
         "instances": {
           "frost-watchers": 22,
-          "rimeglass-rift": 80
+          "rimeglass-rift": 80,
+          "the-night-before": 18
         },
         "instanceRange": {
           "frost-watchers": [
@@ -8379,6 +8689,10 @@
           "rimeglass-rift": [
             80,
             87
+          ],
+          "the-night-before": [
+            17,
+            20
           ]
         },
         "seeds": [
@@ -8437,7 +8751,7 @@
         }
       },
       "preview": {
-        "key": "138c0dc294837e73",
+        "key": "07a26898807b7bec",
         "scale": 4,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -8583,7 +8897,7 @@
         }
       },
       "preview": {
-        "key": "ea0a13414e6b2dec",
+        "key": "5c8a41fa9fae8272",
         "scale": 7,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -8732,7 +9046,7 @@
         }
       },
       "preview": {
-        "key": "b25d127b7fdf4f45",
+        "key": "ed0fe434fa90cd56",
         "scale": 12,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -8929,7 +9243,7 @@
         }
       },
       "preview": {
-        "key": "a485dbbd46850d76",
+        "key": "6d99867c299042c1",
         "scale": 5,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -9018,12 +9332,14 @@
         "levels": [
           "blast-shift",
           "deep-mine",
-          "lantern-dusk"
+          "lantern-dusk",
+          "the-night-before"
         ],
         "instances": {
           "blast-shift": 6,
           "deep-mine": 4,
-          "lantern-dusk": 7
+          "lantern-dusk": 7,
+          "the-night-before": 5
         },
         "instanceRange": {
           "blast-shift": [
@@ -9037,6 +9353,10 @@
           "lantern-dusk": [
             5,
             7
+          ],
+          "the-night-before": [
+            5,
+            5
           ]
         },
         "seeds": [
@@ -9095,7 +9415,7 @@
         }
       },
       "preview": {
-        "key": "8696b57eaf5f9380",
+        "key": "9ae8546eba1af877",
         "scale": 7,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -9255,7 +9575,7 @@
         }
       },
       "preview": {
-        "key": "0029ee0c737a4b89",
+        "key": "eb4631c4f18b20fe",
         "scale": 4,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -9409,7 +9729,7 @@
         }
       },
       "preview": {
-        "key": "57b9bad316e9ea38",
+        "key": "f8c25125ff8685ef",
         "scale": 10,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -9555,7 +9875,7 @@
         }
       },
       "preview": {
-        "key": "43de558371d959db",
+        "key": "4371606393786f27",
         "scale": 13,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -9675,6 +9995,157 @@
       }
     },
     {
+      "id": "model/nutcracker",
+      "kind": "model",
+      "slot": "model",
+      "path": "assets/library/models/nutcracker.png",
+      "bytes": 27319,
+      "sha256": "94cf8b6d8866857cd792583961af9509022fafcc9929c8cfbaef81a178261598",
+      "format": "png",
+      "width": 384,
+      "height": 288,
+      "level": null,
+      "model": {
+        "name": "nutcracker",
+        "source": "src/models-xmas.js",
+        "size": [
+          8,
+          15,
+          1.5
+        ],
+        "res": 8,
+        "anchor": "wall",
+        "solid": false,
+        "variants": 1,
+        "slots": {
+          "coat": "#7c2336",
+          "trim": "#d8a84a",
+          "skin": "#e8b48c",
+          "hair": "#eef0f4",
+          "hat": "#23386e",
+          "boot": "#1c1a22",
+          "leg": "#e6e2d8",
+          "eye": "#7fd0ff"
+        },
+        "light": null,
+        "voxels": {
+          "grid": [
+            64,
+            120,
+            12
+          ],
+          "filled": 48438,
+          "faces": 15602,
+          "colours": 24,
+          "boxes": 0,
+          "of": "variant 0, seed 0"
+        }
+      },
+      "preview": {
+        "key": "12ae91fc78111d9c",
+        "scale": 2,
+        "variantsShown": 1,
+        "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
+      },
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#1a151c",
+            "share": 0.19
+          },
+          {
+            "hex": "#722034",
+            "share": 0.17
+          },
+          {
+            "hex": "#daac51",
+            "share": 0.15
+          },
+          {
+            "hex": "#ededed",
+            "share": 0.13
+          },
+          {
+            "hex": "#22376c",
+            "share": 0.11
+          }
+        ]
+      },
+      "provenance": {
+        "provider": "claude",
+        "via": "code",
+        "model": null,
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "sources": {
+          "provider": "derived",
+          "via": "derived",
+          "model": "not applicable",
+          "prompt": "not applicable",
+          "credits": "derived",
+          "date": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Authored as code in src/models-xmas.js and built locally by buildModel; nothing was generated by a paid service, no credits."
+      },
+      "meaning": {
+        "tags": [
+          "christmas",
+          "figure",
+          "nutcracker"
+        ],
+        "facets": {
+          "setting": [],
+          "material": [],
+          "mood": [],
+          "light": []
+        },
+        "free": [],
+        "own": [
+          "christmas",
+          "figure",
+          "nutcracker"
+        ],
+        "from": [
+          "modelInfo tags",
+          "model name",
+          "slot names",
+          "theme tag -> setting"
+        ]
+      },
+      "usage": {
+        "levels": [
+          "the-night-before"
+        ],
+        "instances": {
+          "the-night-before": 1
+        },
+        "instanceRange": {
+          "the-night-before": [
+            1,
+            1
+          ]
+        },
+        "seeds": [
+          1,
+          1337,
+          987654321
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
       "id": "model/orb_stand",
       "kind": "model",
       "slot": "model",
@@ -9725,7 +10196,7 @@
         }
       },
       "preview": {
-        "key": "68eb6fa7d7f38a3e",
+        "key": "c7590a5ccad9329b",
         "scale": 7,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -9878,7 +10349,7 @@
         }
       },
       "preview": {
-        "key": "ca0c1006b8ecb71a",
+        "key": "4b69feff40e04146",
         "scale": 4,
         "variantsShown": 3,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -10037,7 +10508,7 @@
         }
       },
       "preview": {
-        "key": "5f4900b36c7cd690",
+        "key": "617cb1f1987760b0",
         "scale": 9,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -10186,7 +10657,7 @@
         }
       },
       "preview": {
-        "key": "d3a408a8697e4029",
+        "key": "fe1b16e3a9fa1f34",
         "scale": 8,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -10302,6 +10773,141 @@
       }
     },
     {
+      "id": "model/present",
+      "kind": "model",
+      "slot": "model",
+      "path": "assets/library/models/present.png",
+      "bytes": 12290,
+      "sha256": "e353d572fc8a2bce67740e72f59e19c0e490839e4f87f9c8f89d04ac61a3b1b6",
+      "format": "png",
+      "width": 384,
+      "height": 288,
+      "level": null,
+      "model": {
+        "name": "present",
+        "source": "src/models-xmas.js",
+        "size": [
+          1,
+          1.25,
+          1
+        ],
+        "res": 16,
+        "anchor": "floor",
+        "solid": true,
+        "variants": 3,
+        "slots": {
+          "paper": "#3a68b8",
+          "ribbon": "#f0dca0"
+        },
+        "light": null,
+        "voxels": {
+          "grid": [
+            16,
+            20,
+            16
+          ],
+          "filled": 2668,
+          "faces": 1284,
+          "colours": 6,
+          "boxes": 1,
+          "of": "variant 0, seed 0"
+        }
+      },
+      "preview": {
+        "key": "da8feebfc1aa8b35",
+        "scale": 4,
+        "variantsShown": 3,
+        "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
+      },
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#4570ba",
+            "share": 0.59
+          },
+          {
+            "hex": "#f1dda3",
+            "share": 0.28
+          },
+          {
+            "hex": "#718fc3",
+            "share": 0.12
+          }
+        ]
+      },
+      "provenance": {
+        "provider": "claude",
+        "via": "code",
+        "model": null,
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "sources": {
+          "provider": "derived",
+          "via": "derived",
+          "model": "not applicable",
+          "prompt": "not applicable",
+          "credits": "derived",
+          "date": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Authored as code in src/models-xmas.js and built locally by buildModel; nothing was generated by a paid service, no credits."
+      },
+      "meaning": {
+        "tags": [
+          "christmas",
+          "present"
+        ],
+        "facets": {
+          "setting": [],
+          "material": [],
+          "mood": [],
+          "light": []
+        },
+        "free": [],
+        "own": [
+          "christmas",
+          "present"
+        ],
+        "from": [
+          "modelInfo tags",
+          "model name",
+          "slot names",
+          "theme tag -> setting"
+        ]
+      },
+      "usage": {
+        "levels": [
+          "the-night-before"
+        ],
+        "instances": {
+          "the-night-before": 9
+        },
+        "instanceRange": {
+          "the-night-before": [
+            9,
+            9
+          ]
+        },
+        "seeds": [
+          1,
+          1337,
+          987654321
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
       "id": "model/prism",
       "kind": "model",
       "slot": "model",
@@ -10345,7 +10951,7 @@
         }
       },
       "preview": {
-        "key": "94d6ee36137e63be",
+        "key": "f8895603e7fb2815",
         "scale": 7,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -10501,7 +11107,7 @@
         }
       },
       "preview": {
-        "key": "91bc18f10bdd81fe",
+        "key": "5113846931134110",
         "scale": 12,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -10631,7 +11237,7 @@
         }
       },
       "preview": {
-        "key": "ce41daa20633732f",
+        "key": "08d53fd4a8b0699c",
         "scale": 8,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -10789,7 +11395,7 @@
         }
       },
       "preview": {
-        "key": "1e329603010ea956",
+        "key": "c685398fb005eb5d",
         "scale": 7,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -10931,7 +11537,7 @@
         }
       },
       "preview": {
-        "key": "654c01465f403a0a",
+        "key": "94eb724850f0f2a1",
         "scale": 9,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -11075,7 +11681,7 @@
         }
       },
       "preview": {
-        "key": "7b434d4c8beb355e",
+        "key": "c1ed5109f52f20b5",
         "scale": 7,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -11235,7 +11841,7 @@
         }
       },
       "preview": {
-        "key": "521eaaf9669424c6",
+        "key": "4fc78b03c80a9b20",
         "scale": 7,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -11393,7 +11999,7 @@
         }
       },
       "preview": {
-        "key": "bd77fd5b8a3793cc",
+        "key": "639b209630a867a1",
         "scale": 16,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -11565,7 +12171,7 @@
         }
       },
       "preview": {
-        "key": "0a9f57e26b009981",
+        "key": "f9e859ccf93bf456",
         "scale": 10,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -11671,6 +12277,332 @@
       }
     },
     {
+      "id": "model/sleigh_team",
+      "kind": "model",
+      "slot": "model",
+      "path": "assets/library/models/sleigh_team.png",
+      "bytes": 15801,
+      "sha256": "89bfa791961a0352c24bf85e4254281cb4d669aacf0f504220f8ab26df681e72",
+      "format": "png",
+      "width": 384,
+      "height": 288,
+      "level": null,
+      "model": {
+        "name": "sleigh_team",
+        "source": "src/models-xmas.js",
+        "size": [
+          3.125,
+          3.75,
+          15
+        ],
+        "res": 6.4,
+        "anchor": "ceiling",
+        "solid": true,
+        "variants": 1,
+        "slots": {
+          "sled": "#e23a50",
+          "gold": "#f0c060",
+          "coat": "#c0844e",
+          "horn": "#f4dcb0",
+          "strap": "#b8304a",
+          "bell": "#ffd98a",
+          "nose": "#ff3030",
+          "suit": "#e8303f",
+          "fur": "#f6f2ea",
+          "skin": "#f0b890",
+          "sack": "#8a6a44",
+          "wood": "#5e3a22"
+        },
+        "light": null,
+        "voxels": {
+          "grid": [
+            20,
+            24,
+            96
+          ],
+          "filled": 4376,
+          "faces": 6872,
+          "colours": 38,
+          "boxes": 1,
+          "of": "variant 0, seed 0"
+        }
+      },
+      "preview": {
+        "key": "11b4eb4d161f9707",
+        "scale": 3,
+        "variantsShown": 1,
+        "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
+      },
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#c89663",
+            "share": 0.22
+          },
+          {
+            "hex": "#e23c4e",
+            "share": 0.21
+          },
+          {
+            "hex": "#6d4e39",
+            "share": 0.11
+          },
+          {
+            "hex": "#f4dcb0",
+            "share": 0.11
+          },
+          {
+            "hex": "#b8304a",
+            "share": 0.1
+          }
+        ]
+      },
+      "provenance": {
+        "provider": "claude",
+        "via": "code",
+        "model": null,
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "sources": {
+          "provider": "derived",
+          "via": "derived",
+          "model": "not applicable",
+          "prompt": "not applicable",
+          "credits": "derived",
+          "date": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Authored as code in src/models-xmas.js and built locally by buildModel; nothing was generated by a paid service, no credits."
+      },
+      "meaning": {
+        "tags": [
+          "brass",
+          "cathedral",
+          "christmas",
+          "figure",
+          "flying",
+          "sleigh",
+          "team",
+          "timber"
+        ],
+        "facets": {
+          "setting": [
+            "cathedral"
+          ],
+          "material": [
+            "brass",
+            "timber"
+          ],
+          "mood": [],
+          "light": []
+        },
+        "free": [],
+        "own": [
+          "christmas",
+          "figure",
+          "flying",
+          "sleigh",
+          "team"
+        ],
+        "from": [
+          "modelInfo tags",
+          "model name",
+          "slot names",
+          "theme tag -> setting"
+        ]
+      },
+      "usage": {
+        "levels": [],
+        "instances": {},
+        "instanceRange": {},
+        "seeds": [
+          1,
+          1337,
+          987654321
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "model/snow_cottage",
+      "kind": "model",
+      "slot": "model",
+      "path": "assets/library/models/snow_cottage.png",
+      "bytes": 14294,
+      "sha256": "24457f444375f56991ce7a8c00663780e5878e0125d4955a7430c230942f0406",
+      "format": "png",
+      "width": 384,
+      "height": 288,
+      "level": null,
+      "model": {
+        "name": "snow_cottage",
+        "source": "src/models-xmas.js",
+        "size": [
+          3,
+          3.75,
+          3
+        ],
+        "res": 8,
+        "anchor": "floor",
+        "solid": true,
+        "variants": 1,
+        "slots": {
+          "wall": "#7a4e30",
+          "snow": "#eaf2ff",
+          "trim": "#d8c4a0",
+          "door": "#8a2434",
+          "glass": "#ffc26a",
+          "stone": "#6e6a78"
+        },
+        "light": {
+          "color": "#ffc26a",
+          "intensity": 1.1,
+          "at": [
+            1.5,
+            1.1,
+            2.9
+          ]
+        },
+        "voxels": {
+          "grid": [
+            24,
+            30,
+            24
+          ],
+          "filled": 6530,
+          "faces": 3124,
+          "colours": 20,
+          "boxes": 2,
+          "of": "variant 0, seed 0"
+        }
+      },
+      "preview": {
+        "key": "cffa4298ae72c618",
+        "scale": 5,
+        "variantsShown": 1,
+        "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
+      },
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#ebf2fe",
+            "share": 0.26
+          },
+          {
+            "hex": "#b1bdd1",
+            "share": 0.18
+          },
+          {
+            "hex": "#7b5235",
+            "share": 0.16
+          },
+          {
+            "hex": "#515062",
+            "share": 0.14
+          },
+          {
+            "hex": "#858086",
+            "share": 0.08
+          }
+        ]
+      },
+      "provenance": {
+        "provider": "claude",
+        "via": "code",
+        "model": null,
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "sources": {
+          "provider": "derived",
+          "via": "derived",
+          "model": "not applicable",
+          "prompt": "not applicable",
+          "credits": "derived",
+          "date": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Authored as code in src/models-xmas.js and built locally by buildModel; nothing was generated by a paid service, no credits."
+      },
+      "meaning": {
+        "tags": [
+          "building",
+          "christmas",
+          "cottage",
+          "glass",
+          "ice",
+          "light",
+          "snow",
+          "stone"
+        ],
+        "facets": {
+          "setting": [],
+          "material": [
+            "glass",
+            "ice",
+            "stone"
+          ],
+          "mood": [],
+          "light": []
+        },
+        "free": [],
+        "own": [
+          "building",
+          "christmas",
+          "cottage",
+          "light",
+          "snow"
+        ],
+        "from": [
+          "modelInfo tags",
+          "model name",
+          "slot names",
+          "theme tag -> setting"
+        ]
+      },
+      "usage": {
+        "levels": [
+          "the-night-before"
+        ],
+        "instances": {
+          "the-night-before": 6
+        },
+        "instanceRange": {
+          "the-night-before": [
+            6,
+            6
+          ]
+        },
+        "seeds": [
+          1,
+          1337,
+          987654321
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
       "id": "model/snow_pile",
       "kind": "model",
       "slot": "model",
@@ -11711,7 +12643,7 @@
         }
       },
       "preview": {
-        "key": "6d756e8e56f7131b",
+        "key": "cccec2f18d296460",
         "scale": 7,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -11783,11 +12715,13 @@
       "usage": {
         "levels": [
           "frost-watchers",
-          "rimeglass-rift"
+          "rimeglass-rift",
+          "the-night-before"
         ],
         "instances": {
           "frost-watchers": 7,
-          "rimeglass-rift": 12
+          "rimeglass-rift": 12,
+          "the-night-before": 4
         },
         "instanceRange": {
           "frost-watchers": [
@@ -11797,6 +12731,163 @@
           "rimeglass-rift": [
             12,
             16
+          ],
+          "the-night-before": [
+            4,
+            4
+          ]
+        },
+        "seeds": [
+          1,
+          1337,
+          987654321
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "model/snowman",
+      "kind": "model",
+      "slot": "model",
+      "path": "assets/library/models/snowman.png",
+      "bytes": 15279,
+      "sha256": "822142c5f6b2b599243882d5451a122562502727a4941b32c79b30f65a509ea0",
+      "format": "png",
+      "width": 384,
+      "height": 288,
+      "level": null,
+      "model": {
+        "name": "snowman",
+        "source": "src/models-xmas.js",
+        "size": [
+          1.5,
+          2.5,
+          1.5
+        ],
+        "res": 16,
+        "anchor": "floor",
+        "solid": true,
+        "variants": 2,
+        "slots": {
+          "snow": "#eaf2ff",
+          "scarf": "#2f7a5a",
+          "hat": "#23263a",
+          "nose": "#e8863a",
+          "wood": "#4e3626"
+        },
+        "light": null,
+        "voxels": {
+          "grid": [
+            24,
+            40,
+            24
+          ],
+          "filled": 7221,
+          "faces": 3576,
+          "colours": 9,
+          "boxes": 2,
+          "of": "variant 0, seed 0"
+        }
+      },
+      "preview": {
+        "key": "a3f06181f91b7493",
+        "scale": 5,
+        "variantsShown": 2,
+        "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
+      },
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#eaf2ff",
+            "share": 0.59
+          },
+          {
+            "hex": "#202334",
+            "share": 0.15
+          },
+          {
+            "hex": "#bfcbde",
+            "share": 0.11
+          },
+          {
+            "hex": "#388060",
+            "share": 0.08
+          },
+          {
+            "hex": "#444551",
+            "share": 0.03
+          }
+        ]
+      },
+      "provenance": {
+        "provider": "claude",
+        "via": "code",
+        "model": null,
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "sources": {
+          "provider": "derived",
+          "via": "derived",
+          "model": "not applicable",
+          "prompt": "not applicable",
+          "credits": "derived",
+          "date": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Authored as code in src/models-xmas.js and built locally by buildModel; nothing was generated by a paid service, no credits."
+      },
+      "meaning": {
+        "tags": [
+          "christmas",
+          "figure",
+          "ice",
+          "snowman",
+          "timber"
+        ],
+        "facets": {
+          "setting": [],
+          "material": [
+            "ice",
+            "timber"
+          ],
+          "mood": [],
+          "light": []
+        },
+        "free": [],
+        "own": [
+          "christmas",
+          "figure",
+          "snowman"
+        ],
+        "from": [
+          "modelInfo tags",
+          "model name",
+          "slot names",
+          "theme tag -> setting"
+        ]
+      },
+      "usage": {
+        "levels": [
+          "the-night-before"
+        ],
+        "instances": {
+          "the-night-before": 4
+        },
+        "instanceRange": {
+          "the-night-before": [
+            4,
+            4
           ]
         },
         "seeds": [
@@ -11856,7 +12947,7 @@
         }
       },
       "preview": {
-        "key": "97e11a05234dc4ca",
+        "key": "ae51f3a9d49f27d3",
         "scale": 4,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -12016,7 +13107,7 @@
         }
       },
       "preview": {
-        "key": "ac6c0ea5b22cc57f",
+        "key": "c07a572ba5acde65",
         "scale": 6,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -12149,7 +13240,7 @@
         }
       },
       "preview": {
-        "key": "65835588117959f1",
+        "key": "031501b50377e077",
         "scale": 7,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -12301,7 +13392,7 @@
         }
       },
       "preview": {
-        "key": "0a69cc2606462c93",
+        "key": "6c1dd1c14811ada8",
         "scale": 4,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -12458,7 +13549,7 @@
         }
       },
       "preview": {
-        "key": "ccda0d2ee9e9c19a",
+        "key": "1f8e08127df28f28",
         "scale": 6,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -12616,7 +13707,7 @@
         }
       },
       "preview": {
-        "key": "5ade49de48cdd05c",
+        "key": "3eb4e38c818f7a2c",
         "scale": 8,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -12765,7 +13856,7 @@
         }
       },
       "preview": {
-        "key": "f560a1b55ae7fdf7",
+        "key": "8cb627f658d10cd9",
         "scale": 4,
         "variantsShown": 3,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -12841,11 +13932,13 @@
       "usage": {
         "levels": [
           "balloon-sky",
-          "lantern-dusk"
+          "lantern-dusk",
+          "the-night-before"
         ],
         "instances": {
           "balloon-sky": 1,
-          "lantern-dusk": 1
+          "lantern-dusk": 1,
+          "the-night-before": 1
         },
         "instanceRange": {
           "balloon-sky": [
@@ -12854,6 +13947,10 @@
           ],
           "lantern-dusk": [
             1,
+            2
+          ],
+          "the-night-before": [
+            0,
             2
           ]
         },
@@ -12913,7 +14010,7 @@
         }
       },
       "preview": {
-        "key": "e553cdfd9792ab79",
+        "key": "f108875deed9e8f4",
         "scale": 3,
         "variantsShown": 3,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -13075,7 +14172,7 @@
         }
       },
       "preview": {
-        "key": "f6a2abfad4639144",
+        "key": "82fefdb48d9cc1ed",
         "scale": 11,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -13237,7 +14334,7 @@
         }
       },
       "preview": {
-        "key": "6f949e4dad484cda",
+        "key": "d1249de18b18b2f9",
         "scale": 8,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -13389,7 +14486,7 @@
         }
       },
       "preview": {
-        "key": "b54f7f1f343b84b3",
+        "key": "621fb2ff1820e547",
         "scale": 12,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -13539,7 +14636,7 @@
         }
       },
       "preview": {
-        "key": "fcfa19d7763e2e39",
+        "key": "25f4fbce71c49707",
         "scale": 14,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -13700,7 +14797,7 @@
         }
       },
       "preview": {
-        "key": "e2e4e1c0314073d5",
+        "key": "8cbcd131a215827c",
         "scale": 7,
         "variantsShown": 2,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -13853,6 +14950,152 @@
       }
     },
     {
+      "id": "model/wall_wreath",
+      "kind": "model",
+      "slot": "model",
+      "path": "assets/library/models/wall_wreath.png",
+      "bytes": 11010,
+      "sha256": "77fb3920786cf3a50438ee3d691e19e824d990ea2541d53dddd473bfb6193cb5",
+      "format": "png",
+      "width": 384,
+      "height": 288,
+      "level": null,
+      "model": {
+        "name": "wall_wreath",
+        "source": "src/models-xmas.js",
+        "size": [
+          1.5,
+          1.75,
+          0.5
+        ],
+        "res": 16,
+        "anchor": "wall",
+        "solid": false,
+        "variants": 1,
+        "slots": {
+          "leaf": "#2a6a42",
+          "berry": "#c23048",
+          "bow": "#a82038"
+        },
+        "light": null,
+        "voxels": {
+          "grid": [
+            24,
+            28,
+            8
+          ],
+          "filled": 1129,
+          "faces": 1370,
+          "colours": 6,
+          "boxes": 0,
+          "of": "variant 0, seed 0"
+        }
+      },
+      "preview": {
+        "key": "b4c68564ff3060c4",
+        "scale": 8,
+        "variantsShown": 1,
+        "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
+      },
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#336e48",
+            "share": 0.78
+          },
+          {
+            "hex": "#aa243b",
+            "share": 0.15
+          },
+          {
+            "hex": "#cb4d5d",
+            "share": 0.07
+          }
+        ]
+      },
+      "provenance": {
+        "provider": "claude",
+        "via": "code",
+        "model": null,
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "sources": {
+          "provider": "derived",
+          "via": "derived",
+          "model": "not applicable",
+          "prompt": "not applicable",
+          "credits": "derived",
+          "date": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Authored as code in src/models-xmas.js and built locally by buildModel; nothing was generated by a paid service, no credits."
+      },
+      "meaning": {
+        "tags": [
+          "christmas",
+          "forest",
+          "plant",
+          "shaft",
+          "wall",
+          "wreath"
+        ],
+        "facets": {
+          "setting": [
+            "forest"
+          ],
+          "material": [
+            "plant"
+          ],
+          "mood": [],
+          "light": []
+        },
+        "free": [],
+        "own": [
+          "christmas",
+          "shaft",
+          "wall",
+          "wreath"
+        ],
+        "from": [
+          "modelInfo tags",
+          "model name",
+          "slot names",
+          "theme tag -> setting"
+        ]
+      },
+      "usage": {
+        "levels": [
+          "the-night-before"
+        ],
+        "instances": {
+          "the-night-before": 19
+        },
+        "instanceRange": {
+          "the-night-before": [
+            11,
+            26
+          ]
+        },
+        "seeds": [
+          1,
+          1337,
+          987654321
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
       "id": "model/watcher_totem",
       "kind": "model",
       "slot": "model",
@@ -13903,7 +15146,7 @@
         }
       },
       "preview": {
-        "key": "947572dea756f64b",
+        "key": "c462f344905382df",
         "scale": 4,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -14059,7 +15302,7 @@
         }
       },
       "preview": {
-        "key": "1d8843fb65774aa7",
+        "key": "666cc746b426c18c",
         "scale": 5,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -14218,7 +15461,7 @@
         }
       },
       "preview": {
-        "key": "cabb4a061232ada3",
+        "key": "819a3e86296ac9b3",
         "scale": 8,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -14377,7 +15620,7 @@
         }
       },
       "preview": {
-        "key": "3e04901f37e63551",
+        "key": "f71dcccb0018f6ad",
         "scale": 6,
         "variantsShown": 1,
         "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
@@ -14458,6 +15701,166 @@
         "levels": [],
         "instances": {},
         "instanceRange": {},
+        "seeds": [
+          1,
+          1337,
+          987654321
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "model/xmas_tree",
+      "kind": "model",
+      "slot": "model",
+      "path": "assets/library/models/xmas_tree.png",
+      "bytes": 23860,
+      "sha256": "f736eb6f259cc19545fd9ac1aaa39433ad943d867d4772d23d414364e09703dd",
+      "format": "png",
+      "width": 384,
+      "height": 288,
+      "level": null,
+      "model": {
+        "name": "xmas_tree",
+        "source": "src/models-xmas.js",
+        "size": [
+          7.5,
+          12.5,
+          7.5
+        ],
+        "res": 8,
+        "anchor": "floor",
+        "solid": true,
+        "variants": 1,
+        "slots": {
+          "leaf": "#1f5a3c",
+          "snow": "#e6f0ff",
+          "trunk": "#4e3626",
+          "bulb": "#5a5468",
+          "star": "#c89a44",
+          "tub": "#7a5232"
+        },
+        "light": null,
+        "voxels": {
+          "grid": [
+            60,
+            100,
+            60
+          ],
+          "filled": 41285,
+          "faces": 22964,
+          "colours": 17,
+          "boxes": 4,
+          "of": "variant 0, seed 0"
+        }
+      },
+      "preview": {
+        "key": "61335e1c78ab1d71",
+        "scale": 2,
+        "variantsShown": 1,
+        "view": "isometric front-left, rot 0; variants side by side; tools/model-preview.mjs renderIso"
+      },
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#154033",
+            "share": 0.36
+          },
+          {
+            "hex": "#2c6345",
+            "share": 0.27
+          },
+          {
+            "hex": "#e6f0ff",
+            "share": 0.15
+          },
+          {
+            "hex": "#5c576a",
+            "share": 0.07
+          },
+          {
+            "hex": "#bbcade",
+            "share": 0.07
+          }
+        ]
+      },
+      "provenance": {
+        "provider": "claude",
+        "via": "code",
+        "model": null,
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "sources": {
+          "provider": "derived",
+          "via": "derived",
+          "model": "not applicable",
+          "prompt": "not applicable",
+          "credits": "derived",
+          "date": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Authored as code in src/models-xmas.js and built locally by buildModel; nothing was generated by a paid service, no credits."
+      },
+      "meaning": {
+        "tags": [
+          "christmas",
+          "forest",
+          "ice",
+          "plant",
+          "space",
+          "tree",
+          "xmas"
+        ],
+        "facets": {
+          "setting": [
+            "forest",
+            "space"
+          ],
+          "material": [
+            "ice",
+            "plant"
+          ],
+          "mood": [],
+          "light": []
+        },
+        "free": [],
+        "own": [
+          "christmas",
+          "plant",
+          "tree",
+          "xmas"
+        ],
+        "from": [
+          "modelInfo tags",
+          "model name",
+          "slot names",
+          "theme tag -> setting"
+        ]
+      },
+      "usage": {
+        "levels": [
+          "the-night-before"
+        ],
+        "instances": {
+          "the-night-before": 1
+        },
+        "instanceRange": {
+          "the-night-before": [
+            1,
+            1
+          ]
+        },
         "seeds": [
           1,
           1337,
@@ -16252,6 +17655,671 @@
             "basis": "estimate: a fresh gen4_image image at today's price (tools/harness/runner.mjs estimateCredits)"
           }
         ]
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "the-night-before/bells",
+      "kind": "sfx",
+      "slot": "bells",
+      "path": "assets/levels/the-night-before/bells.mp3",
+      "bytes": 48944,
+      "sha256": "124dc0fb16c9602160ddb016af44a4ac961965d96635dece037bbb2ee7d3f4a5",
+      "format": "mp3",
+      "level": "the-night-before",
+      "durationSec": 3.06,
+      "audio": {
+        "sampleRate": 44100,
+        "kbps": 128
+      },
+      "look": null,
+      "provenance": {
+        "provider": "runway",
+        "via": "runway-connector",
+        "model": "sound-effects",
+        "prompt": null,
+        "date": "2026-12-25",
+        "credits": 3,
+        "creditsLowerBound": null,
+        "taskId": "39141859-8c7d-4cc5-a1f7-7461578257f0",
+        "runLog": "tools/harness/runs/2026-12-25-the-night-before-connector.json",
+        "attempts": 1,
+        "qaAtGeneration": null,
+        "styleRef": null,
+        "humanNote": "3 s of sleigh bells, played as the sleigh comes. Not yet listened to by anyone.",
+        "sources": {
+          "provider": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "model": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "taskId": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "date": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "credits": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "prompt": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Prompt not recorded."
+      },
+      "meaning": {
+        "tags": [
+          "dark",
+          "glass",
+          "night",
+          "warm"
+        ],
+        "facets": {
+          "setting": [],
+          "material": [
+            "glass"
+          ],
+          "mood": [
+            "dark",
+            "warm"
+          ],
+          "light": [
+            "night"
+          ],
+          "tone": []
+        },
+        "free": [],
+        "from": [
+          "level name and blurb",
+          "scene bible (bells material, setting)"
+        ],
+        "bible": "tools/harness/bibles/the-night-before.json"
+      },
+      "usage": {
+        "levels": [],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "the-night-before/blocks",
+      "kind": "texture",
+      "slot": "blocks",
+      "path": "assets/levels/the-night-before/blocks.jpg",
+      "bytes": 201740,
+      "sha256": "93ff49189d82bf274706960084be0306f9e352cf661d796662817c803eef0ad9",
+      "format": "jpeg",
+      "level": "the-night-before",
+      "height": 1024,
+      "width": 1024,
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#e9e9e8",
+            "share": 0.73
+          },
+          {
+            "hex": "#c0c0bf",
+            "share": 0.26
+          }
+        ],
+        "meanLuma": 0.868,
+        "contrast": 0.079,
+        "chroma": 1.066,
+        "warmth": 0.392,
+        "seam": 0.039,
+        "seamSide": "top",
+        "tileable": true,
+        "lowFreq": 0.564,
+        "qa": {
+          "slot": "blocks",
+          "pass": true,
+          "fail": [],
+          "note": "tools/harness/qa.mjs scoreImage, palette check skipped (no bible)"
+        },
+        "relief": {
+          "exists": true,
+          "id": "the-night-before/relief",
+          "path": "assets/levels/the-night-before/relief.json"
+        }
+      },
+      "provenance": {
+        "provider": "runway",
+        "via": "runway-connector",
+        "model": "gen-4",
+        "prompt": null,
+        "date": "2026-12-25",
+        "credits": 8,
+        "creditsLowerBound": null,
+        "taskId": "091f9fa6-ecb0-40f8-ab90-eeebac4a6a54",
+        "runLog": "tools/harness/runs/2026-12-25-the-night-before-connector.json",
+        "attempts": 1,
+        "qaAtGeneration": null,
+        "styleRef": "assets/levels/chroma-vortex/blocks.jpg",
+        "humanNote": "Knitted wool pattern; desaturated to near white afterwards so the materials can tint it.",
+        "sources": {
+          "provider": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "model": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "taskId": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "date": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "credits": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "prompt": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Prompt not recorded."
+      },
+      "meaning": {
+        "tags": [
+          "fabric",
+          "high-key",
+          "ice",
+          "neutral",
+          "toy"
+        ],
+        "facets": {
+          "setting": [
+            "toy"
+          ],
+          "material": [
+            "fabric",
+            "ice"
+          ],
+          "mood": [],
+          "light": [],
+          "tone": [
+            "high-key",
+            "neutral"
+          ]
+        },
+        "free": [
+          "christma",
+          "jumper",
+          "plump",
+          "raised",
+          "snowflake",
+          "zigzag"
+        ],
+        "from": [
+          "scene bible (blocks material)"
+        ],
+        "bible": "tools/harness/bibles/the-night-before.json"
+      },
+      "usage": {
+        "levels": [
+          "the-night-before"
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "the-night-before/floor",
+      "kind": "texture",
+      "slot": "floor",
+      "path": "assets/levels/the-night-before/floor.jpg",
+      "bytes": 354490,
+      "sha256": "af1c209527a9dcdca14cfd48019757500eca07ae8d91372d81acffbacebd7e1a",
+      "format": "jpeg",
+      "level": "the-night-before",
+      "height": 1024,
+      "width": 1024,
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#051c34",
+            "share": 0.22
+          },
+          {
+            "hex": "#e9f1ef",
+            "share": 0.21
+          },
+          {
+            "hex": "#0c3a3e",
+            "share": 0.08
+          },
+          {
+            "hex": "#83c9ea",
+            "share": 0.08
+          },
+          {
+            "hex": "#3d588c",
+            "share": 0.07
+          }
+        ],
+        "meanLuma": 0.457,
+        "contrast": 0.316,
+        "chroma": 22.647,
+        "warmth": -15.233,
+        "seam": 0.031,
+        "seamSide": "left",
+        "tileable": true,
+        "lowFreq": 0.938,
+        "qa": {
+          "slot": "floor",
+          "pass": true,
+          "fail": [],
+          "note": "tools/harness/qa.mjs scoreImage, palette check skipped (no bible)"
+        },
+        "relief": {
+          "exists": true,
+          "id": "the-night-before/relief",
+          "path": "assets/levels/the-night-before/relief.json"
+        }
+      },
+      "provenance": {
+        "provider": "runway",
+        "via": "runway-connector",
+        "model": "gen-4",
+        "prompt": null,
+        "date": "2026-12-25",
+        "credits": 8,
+        "creditsLowerBound": null,
+        "taskId": "f198fefd-e2fb-49bc-a0a8-36558ea6fce7",
+        "runLog": "tools/harness/runs/2026-12-25-the-night-before-connector.json",
+        "attempts": 1,
+        "qaAtGeneration": null,
+        "styleRef": "assets/levels/balloon-sky/floor.jpg",
+        "humanNote": "Round pond in the centre, ring path, eight cottages and pines round it, as asked.",
+        "sources": {
+          "provider": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "model": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "taskId": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "date": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "credits": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "prompt": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Prompt not recorded."
+      },
+      "meaning": {
+        "tags": [
+          "cool-tone",
+          "dark",
+          "forest",
+          "ice",
+          "lantern",
+          "mid-key",
+          "muted",
+          "night"
+        ],
+        "facets": {
+          "setting": [
+            "forest"
+          ],
+          "material": [
+            "ice"
+          ],
+          "mood": [
+            "dark"
+          ],
+          "light": [
+            "lantern",
+            "night"
+          ],
+          "tone": [
+            "mid-key",
+            "muted",
+            "cool-tone"
+          ]
+        },
+        "free": [
+          "blue",
+          "blue-white",
+          "fresh",
+          "path",
+          "trodden"
+        ],
+        "from": [
+          "level name and blurb",
+          "scene bible (floor material, setting)"
+        ],
+        "bible": "tools/harness/bibles/the-night-before.json"
+      },
+      "usage": {
+        "levels": [
+          "the-night-before"
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "the-night-before/music",
+      "kind": "music",
+      "slot": "music",
+      "path": "assets/levels/the-night-before/music.mp3",
+      "bytes": 480697,
+      "sha256": "f6d7eb1e23d1757d78993c802c61fed94e32fa9bece71372077078fc727eb305",
+      "format": "mp3",
+      "level": "the-night-before",
+      "durationSec": 30.04,
+      "audio": {
+        "sampleRate": 44100,
+        "kbps": 128
+      },
+      "look": null,
+      "provenance": {
+        "provider": "runway",
+        "via": "runway-connector",
+        "model": "eleven-music-v2.5",
+        "prompt": null,
+        "date": "2026-12-25",
+        "credits": 10,
+        "creditsLowerBound": null,
+        "taskId": "4c212635-8fd5-4a5c-a5f3-6b0bd4e796a3",
+        "runLog": "tools/harness/runs/2026-12-25-the-night-before-connector.json",
+        "attempts": 1,
+        "qaAtGeneration": null,
+        "styleRef": null,
+        "humanNote": "30 s. Not yet listened to by anyone.",
+        "sources": {
+          "provider": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "model": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "taskId": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "date": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "credits": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "prompt": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Prompt not recorded."
+      },
+      "meaning": {
+        "tags": [
+          "brass",
+          "cathedral",
+          "dark",
+          "fast",
+          "glass",
+          "night",
+          "playful",
+          "tense",
+          "warm"
+        ],
+        "facets": {
+          "setting": [
+            "cathedral"
+          ],
+          "material": [
+            "brass",
+            "glass"
+          ],
+          "mood": [
+            "dark",
+            "playful",
+            "tense",
+            "warm"
+          ],
+          "light": [
+            "night"
+          ],
+          "tone": [],
+          "tempo": [
+            "fast"
+          ]
+        },
+        "free": [
+          "celesta",
+          "chase",
+          "christma",
+          "giddy",
+          "itself",
+          "melody",
+          "nearly",
+          "original"
+        ],
+        "bpm": 132,
+        "from": [
+          "level name and blurb",
+          "scene bible (music, mood, setting)"
+        ],
+        "bible": "tools/harness/bibles/the-night-before.json"
+      },
+      "usage": {
+        "levels": [
+          "the-night-before"
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "the-night-before/relief",
+      "kind": "relief",
+      "slot": "relief",
+      "path": "assets/levels/the-night-before/relief.json",
+      "bytes": 54795,
+      "sha256": "bc1274182fbc6787a4393a611b60ca3817e0bbf35eb8644a14c986b476370226",
+      "format": "unknown",
+      "level": "the-night-before",
+      "height": 64,
+      "width": 64,
+      "look": {
+        "version": 1,
+        "maps": [
+          "wall",
+          "blocks",
+          "floor"
+        ]
+      },
+      "provenance": {
+        "provider": "local",
+        "via": "tools/make-relief.mjs",
+        "model": "reliefMap (64x64 brightness, docs/DEPTH.md section 5)",
+        "prompt": null,
+        "date": null,
+        "credits": 0,
+        "creditsLowerBound": null,
+        "taskId": null,
+        "runLog": null,
+        "derivedFrom": [
+          "the-night-before/wall",
+          "the-night-before/blocks",
+          "the-night-before/floor"
+        ],
+        "sources": {
+          "provider": "derived",
+          "model": "derived",
+          "credits": "derived",
+          "prompt": "not applicable",
+          "date": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Computed locally from this level's textures by tools/make-relief.mjs; no generation, no cost."
+      },
+      "meaning": {
+        "tags": [
+          "dark",
+          "glass",
+          "night",
+          "warm"
+        ],
+        "facets": {
+          "setting": [],
+          "material": [
+            "glass"
+          ],
+          "mood": [
+            "dark",
+            "warm"
+          ],
+          "light": [
+            "night"
+          ],
+          "tone": []
+        },
+        "free": [],
+        "from": [
+          "level name and blurb",
+          "scene bible (relief material, setting)"
+        ],
+        "bible": "tools/harness/bibles/the-night-before.json"
+      },
+      "usage": {
+        "levels": [
+          "the-night-before"
+        ],
+        "reusedBy": []
+      },
+      "human": {
+        "tags": [],
+        "rating": null,
+        "notes": "",
+        "retired": false
+      }
+    },
+    {
+      "id": "the-night-before/wall",
+      "kind": "texture",
+      "slot": "wall",
+      "path": "assets/levels/the-night-before/wall.jpg",
+      "bytes": 306251,
+      "sha256": "30e07d7054e9491da6b33457cc43885b9b4e6f80c9f80f4656c1290c98802278",
+      "format": "jpeg",
+      "level": "the-night-before",
+      "height": 1024,
+      "width": 1024,
+      "look": {
+        "version": 1,
+        "palette": [
+          {
+            "hex": "#2f3b76",
+            "share": 0.33
+          },
+          {
+            "hex": "#e4eae7",
+            "share": 0.13
+          },
+          {
+            "hex": "#1b2728",
+            "share": 0.09
+          },
+          {
+            "hex": "#423127",
+            "share": 0.08
+          },
+          {
+            "hex": "#0e0d15",
+            "share": 0.07
+          }
+        ],
+        "meanLuma": 0.346,
+        "contrast": 0.258,
+        "chroma": 23.69,
+        "warmth": -14.125,
+        "seam": 0.069,
+        "seamSide": "right",
+        "tileable": true,
+        "lowFreq": 0.864,
+        "qa": {
+          "slot": "wall",
+          "pass": false,
+          "fail": [
+            "text_like"
+          ],
+          "note": "tools/harness/qa.mjs scoreImage, palette check skipped (no bible)"
+        },
+        "relief": {
+          "exists": true,
+          "id": "the-night-before/relief",
+          "path": "assets/levels/the-night-before/relief.json"
+        }
+      },
+      "provenance": {
+        "provider": "runway",
+        "via": "runway-connector",
+        "model": "gen-4",
+        "prompt": null,
+        "date": "2026-12-25",
+        "credits": 8,
+        "creditsLowerBound": null,
+        "taskId": "662ce41e-0d19-49a2-83af-6b35108be1a2",
+        "runLog": "tools/harness/runs/2026-12-25-the-night-before-connector.json",
+        "attempts": 1,
+        "qaAtGeneration": null,
+        "styleRef": "assets/levels/deep-mine/wall.jpg",
+        "humanNote": "Cropped to 1040 px from (14, 24) to remove a scrap of a Santa face at the edge. The text check flags the rows of windows; no text in the image (waiver in qa-waivers.json).",
+        "sources": {
+          "provider": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "model": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "taskId": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "date": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "credits": "run-log:tools/harness/runs/2026-12-25-the-night-before-connector.json",
+          "prompt": "unrecorded"
+        },
+        "verified": true,
+        "provenanceNote": "Prompt not recorded."
+      },
+      "meaning": {
+        "tags": [
+          "cool-tone",
+          "dark",
+          "glass",
+          "glow",
+          "mid-key",
+          "muted",
+          "night",
+          "playful",
+          "warm"
+        ],
+        "facets": {
+          "setting": [],
+          "material": [
+            "glass"
+          ],
+          "mood": [
+            "dark",
+            "playful",
+            "warm"
+          ],
+          "light": [
+            "glow",
+            "night"
+          ],
+          "tone": [
+            "mid-key",
+            "muted",
+            "cool-tone"
+          ]
+        },
+        "free": [
+          "amber",
+          "coloured",
+          "gorge",
+          "house",
+          "midnight",
+          "packed",
+          "pine",
+          "side"
+        ],
+        "from": [
+          "level name and blurb",
+          "scene bible (wall material, setting)"
+        ],
+        "bible": "tools/harness/bibles/the-night-before.json"
+      },
+      "usage": {
+        "levels": [
+          "the-night-before"
+        ],
+        "reusedBy": []
       },
       "human": {
         "tags": [],
