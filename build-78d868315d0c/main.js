@@ -1109,6 +1109,8 @@ async function loadSkins() {
     const seed = params.has('seed') ? (parseInt(params.get('seed'), 10) | 0) : rndSeed();
     if (id) { startLevel(id, seed, Date.now()); return; }
   }
+  const asked = params.get('level');                                                  // a shared link opens the title on its stage
+  if ([...S.levels, ...S.bonus].some((l) => l.id === asked)) S.selected = asked;
   setScreen('title');
   renderTitle();
   if (S.selected) await previewLevel(S.selected);
