@@ -23,6 +23,7 @@ import { accentColor, themedMat, buildDeck, buildExit } from './build-deck.js';
 import { Veils } from './fx-veil.js';
 import * as MOV from './movers.js';
 import { ModelLayer } from './engine-models.js';
+import { rotatedSize } from './models.js';
 import { TimedFx } from './fx-timed.js';
 import { WindFx } from './fx-wind.js';
 import { Air } from './fx-air.js';
@@ -1712,7 +1713,7 @@ export class Game extends Emitter {
       }
       let dy = r.yaw - o.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
       o.rotation.y += dy * Math.min(1, dt * 10);
-      o.visible = r.alive && !r.dead && now - r.last < 5000;
+      o.visible = r.alive && !r.dead && now - r.last < 5000 && (!this.postcard || r.id === 'postcard');
       const u = o.userData, kp = 1 - Math.exp(-dt * 8);
       if (u.body) {
         u.body.rotation.x += ((r.standing ? Math.PI / 2 : -0.5 * clamp(((r.fs || 42) - 48) / 9, 0, 1)) - u.body.rotation.x) * kp;
@@ -1808,8 +1809,66 @@ export class Game extends Emitter {
     this.renderer.render(this.scene, this.camera);
   }
 
+  // The picture a holiday stage ends on (levels/manifest.json `ending`): the camera stands off on the landing floor, with the
+  // player's own figure beside one of its models. p: { beside, toward, fov }: `beside` is the model to stand next to (it is in
+  // another place every run), `toward` one that is good to have behind it. null gives the player's eyes back.
+  setPostcard(p) {
+    if (!p && !this.postcard) return;
+    this.postcard = p || null; this._cardT = 0; this._cardAt = null;
+    this.removeRemote('postcard');
+    if (this.fx && this.fx.beam) this.fx.beam.visible = !p;      // the light over the pool would wash the picture out
+    if (!p) { this.camera.fov = this.baseFov; this.camera.updateProjectionMatrix(); }
+  }
+  // Tries every side of every such model: nothing in the way, its face to us, the pretty thing behind it.
+  _postcardSpot(p, tall) {
+    const L = this.level, r = tall ? 8.6 : 6.6, side = tall ? 1.9 : 2.7, floor = (x, z) => (this.ground ? this.ground.heightAt(x, z) : 1);
+    const mid = (m) => { const s = rotatedSize(m.model, m.rot | 0) || [3, 4, 3]; return { x: m.at[0] + s[0] / 2, z: m.at[2] + s[2] / 2, h: s[1], w: Math.max(s[0], s[2]) / 2 }; };
+    const all = (n) => (L.models || []).filter((m) => m.model === n && m.at[1] < 6), back = all(p.toward).map(mid)[0];
+    const clear = (a, b, skip) => { for (let k = 0.03; k < 1 - skip; k += 0.03) if (this._solidPt(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k)) return false; return true; };
+    let best = null;
+    for (const m of all(p.beside)) {
+      const c = mid(m), g = floor(c.x, c.z), f = [[0, 1], [-1, 0], [0, -1], [1, 0]][(m.rot | 0) & 3];
+      for (let k = 0; k < 36; k++) for (const s of [1, -1]) {
+        const a = k * Math.PI / 18, dx = Math.cos(a), dz = Math.sin(a), rx = dz * s, rz = -dx * s;      // from the model to the camera; the figure's side
+        const me = [c.x + rx * side + dx * 0.4, 0, c.z + rz * side + dz * 0.4], cam = [c.x + rx * side * 0.45 + dx * r, 0, c.z + rz * side * 0.45 + dz * r];
+        if (cam[0] < 1 || cam[2] < 1 || cam[0] > L.W - 1 || cam[2] > L.D - 1 || me[0] < 1 || me[2] < 1 || me[0] > L.W - 1 || me[2] > L.D - 1) continue;
+        me[1] = floor(me[0], me[2]) + PHYS.hy; cam[1] = Math.max(floor(cam[0], cam[2]), g) + 1.9;
+        const P = this.pool, wet = P && me[0] > P.x0 - 0.5 && me[0] < P.x1 + 0.5 && me[2] > P.z0 - 0.5 && me[2] < P.z1 + 0.5;
+        if (wet || Math.abs(me[1] - PHYS.hy - g) > 0.8) continue;
+        if ([[0, 0], [0.45, 0], [-0.45, 0], [0, 0.45], [0, -0.45]].some(([x, z]) => this._solidPt(cam[0] + x, cam[1], cam[2] + z) || this._solidPt(me[0] + x, me[1], me[2] + z) || this._solidPt(me[0] + x, me[1] + 0.7, me[2] + z))) continue;
+        const head = [c.x, g + c.h * 0.75, c.z], reach = c.w / r + 0.06;
+        if (!clear(cam, head, reach) || !clear(cam, [c.x, g + 1.2, c.z], reach) || !clear(cam, [me[0], me[1] + 0.6, me[2]], 0.06) || !clear(cam, [me[0], me[1] - 0.4, me[2]], 0.06)) continue;
+        let v = dx * f[0] + dz * f[1];
+        if (back) { const bx = back.x - cam[0], bz = back.z - cam[2], l = Math.hypot(bx, bz) || 1; v += 1.6 * Math.max(0, -(bx * dx + bz * dz) / l) + (l > r + 2 ? 0.3 : -1); }
+        // a lamp post or somebody else's back in front of the two of them, or right before the lens
+        const at = (q, o, y) => [q[0] + rx * o, q[1] + y, q[2] + rz * o], eye = [c.x + rx * side * 0.45, g + 1.6, c.z + rz * side * 0.45];
+        for (const o of [-1.1, -0.6, 0.6, 1.1]) if (!clear(cam, at([c.x, g, c.z], o, 1), reach)) v -= 0.5;
+        for (const o of [-0.5, 0.5]) for (const y of [-0.4, 0.5]) if (!clear(cam, at(me, o, y), 0.06)) v -= 0.5;
+        for (let o = -5; o <= 5; o += 0.5) if (Math.abs(o) > 2.4 && !clear(cam, at(eye, o, 0.6), 0.35)) v -= 0.25;
+        if (!best || v > best.v) best = { v, cam, me, yaw: Math.atan2(-dx, -dz), look: [c.x + rx * side * 0.45, g + (tall ? 1.7 : 1.9), c.z + rz * side * 0.45], right: [rx, rz] };
+      }
+    }
+    return best;
+  }
+  _postcardView(dt) {
+    const p = this.postcard, cam = this.camera, tall = cam.aspect < 1;
+    if (!this._cardAt || this._cardAt.tall !== tall) { this._cardAt = { tall, spot: this._postcardSpot(p, tall) }; this.removeRemote('postcard'); }
+    const S = this._cardAt.spot;
+    if (!S) return false;                 // nowhere to stand: the player's own eyes will do
+    this._cardT += dt;
+    this.updateRemote('postcard', { x: S.me[0], y: S.me[1], z: S.me[2], yaw: S.yaw, skin: this.skin, mode: 'landed' }, { name: ' ' });
+    const u = this.remotes.get('postcard').obj.userData;
+    for (const k of ['tag', 'glow', 'trail']) if (u[k]) u[k].visible = false;
+    const a = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : Math.sin(this._cardT * 0.25) * 0.3, fov = tall ? 62 : p.fov || 50;
+    cam.position.set(S.cam[0] + S.right[0] * a, S.cam[1], S.cam[2] + S.right[1] * a); cam.up.set(0, 1, 0); cam.lookAt(S.look[0], S.look[1], S.look[2]);
+    if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    this._setUnderwater(false);
+    return true;
+  }
+
   _updateCamera(dt) {
     if (this.lettering && this.lettering.view(dt)) return;   // brand hook: the title looks straight down through the name
+    if (this.postcard && this.mode === 'landed' && this._postcardView(dt)) return;
     const cam = this.camera, L = this.level;
     if (!L || this.mode === 'idle') {
       this.idleT += dt;

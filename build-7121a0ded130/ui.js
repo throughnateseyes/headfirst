@@ -168,6 +168,7 @@ export class UI {
   setVol(v) {
     this.vol = Math.max(0, Math.min(VOL_MAX, Math.round(+v) || 0));
     for (const el of this.root.querySelectorAll('.vol')) this._paintVol(el);
+    if (this.current === 'title') this.renderTitle();
   }
   _paintVol(el) {
     const v = this.vol, inp = el.querySelector('input');
@@ -294,47 +295,79 @@ export class UI {
   }
 
   // ------------------------------------------------------------ title
-  // The stage itself with the name hanging in it (src/brand3d.js). Alone or in a room it is the same screen:
-  // corners for words, the middle for the game, one action. Everything else opens as a sheet over the dimmed view.
-  // m: { name, canPick, canStart, selected, stages: [{ id, n, name, difficulty, bestMs }], invite (code from the link) | '',
-  //      room: null | { code, link, players: [{ name, color, skin, isSelf, isHost }], isHost, hostName },
-  //      on: { drop, pick, name, create, join(code), leave } }
+  // The stage itself with the name hanging in it (src/brand3d.js). Under the name: which stage, then the two things to do,
+  // play and invite. Along the bottom every stage is a window into its shaft. Your diver, sound and help are top right.
+  // m: { name, canPick, canStart, opening, selected, N, stages: [{ id, n, tag, note, until, name, difficulty, bestMs, medal }],
+  //      invite (code from the link) | '', room: null | { code, players: [{ name, color, skin, isSelf, isHost }], isHost, hostName },
+  //      on: { drop, pick, name, invite, join(code), alone, leave } }
   renderTitle(m) {
     if (m) this._title = m; else m = this._title;
     if (!m) return;
-    const el = this.screens.title, R = m.room;
-    const i = Math.max(0, m.stages.findIndex((s) => s.id === m.selected)), st = m.stages[i];
+    const el = this.screens.title, R = m.room, arriving = !!(m.invite && !R);
+    const st = m.stages[Math.max(0, m.stages.findIndex((s) => s.id === m.selected))];
     if (!el.querySelector('.title')) {
       el.innerHTML = `
         <h1 class="sr">headfirst</h1>
         <div class="title">
-          <div class="t-stage"></div>
-          <div class="t-who"></div>
-          <div class="t-go"></div>
-          <nav class="t-nav" aria-label="title">${['stage', 'diver', 'friends', 'sound', 'help'].map((id) => `<button type="button" class="nav-b" data-sheet="${id}">${id}</button>`).join('')}</nav>
+          <div class="t-note"></div>
+          <nav class="t-tools" aria-label="you"></nav>
+          <div class="t-mid"><div class="t-stage"></div><div class="t-acts"></div><p class="err" role="alert"></p><div class="t-under"></div></div>
+          <div class="t-strip" role="group" aria-label="stages"></div>
         </div>
         <div class="sheet hidden"></div>`;
-      el.querySelectorAll('[data-sheet]').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); this.openSheet(b.dataset.sheet); }; });
-      // anywhere that is not a control: the drop
-      el.querySelector('.title').addEventListener('click', (e) => { if (!e.target.closest('button, a, input')) this._go(); });
+      // anywhere that is not a control: the drop. Beside a window or a button is a near miss, not a yes.
+      el.querySelector('.title').addEventListener('click', (e) => { if (!e.target.closest('button, a, input, .t-strip, .t-acts, .t-under, .t-note, .t-tools')) this._go(); });
       el.querySelector('.sheet').addEventListener('click', (e) => { if (!e.target.closest('.sheet-in')) this.openSheet(''); });
+      el.querySelector('.t-strip').addEventListener('keydown', (e) => {
+        const w = e.target.closest('.win'); if (!w) return;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); this.stepStage(e.key === 'ArrowLeft' ? -1 : 1); const n = el.querySelector('.win.sel'); if (n) n.focus({ preventScroll: true }); }
+        else if ((e.key === 'Enter' || e.code === 'Space') && w.classList.contains('sel')) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) this._go(); }
+      });
     }
     const put = (q, html) => { const n = el.querySelector(q); if (n.dataset.html !== html) { n.dataset.html = html; n.innerHTML = html; return n; } return null; };
-    const gift = m.canPick && !(st && st.tag) ? m.stages.find((s) => s.tag) : null;   // a seasonal stage says it is there
-    const a = put('.t-stage', st ? `
-      <span class="t-name">${st.tag ? esc(st.tag) : `${two(st.n)}/${two(m.N || m.stages.length)}`} ${esc(calm(st.name))}</span>
-      <span class="t-row">${diffMeter(st.difficulty)}${m.canPick && m.stages.length > 1 ? '<button type="button" class="step" data-step="-1" aria-label="previous stage">&lt;</button><button type="button" class="step" data-step="1" aria-label="next stage">&gt;</button>' : ''}</span>${gift ? `<button type="button" class="step t-bonus" data-id="${esc(gift.id)}">${esc(gift.tag)} stage: ${esc(calm(gift.name))}</button>` : ''}` : '');
-    if (a) a.querySelectorAll('.step').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); if (b.dataset.id) m.on.pick(b.dataset.id); else this.stepStage(+b.dataset.step); }; });
-    el.querySelector('.t-who').classList.toggle('solo', !R);
-    put('.t-who', R ? `
+    const press = (n, q, f) => { const b = n && n.querySelector(q); if (b) b.onclick = (e) => { e.stopPropagation(); f(e); }; };
+
+    // top left: the room you are in, or what is special about this stage
+    let n = put('.t-note', R ? `
       <p class="t-room">room ${esc(R.code.toLowerCase())}</p>
-      <ul>${R.players.map((p) => `<li><span>${esc(p.name)}</span><i class="sq" style="background:${esc(p.color)}"></i></li>`).join('')}</ul>` : `<p>${esc(m.name)}</p>`);
-    const how = this.touch ? 'tap' : 'space';
-    const go = m.invite && !R ? `${how} to join room ${esc(m.invite.toLowerCase())}`
-      : R && !R.isHost ? `waiting for ${esc(R.hostName || 'the host')}`
-        : `${this.touch ? 'tap' : 'space'} to start`;
-    const b = put('.t-go', (m.canStart || (m.invite && !R) ? `<button type="button" class="btn primary block start">${go}</button>` : `<p class="waiting">${go}</p>`) + '<p class="err" role="alert"></p>');
-    if (b) { const s = b.querySelector('.start'); if (s) s.onclick = (e) => { e.stopPropagation(); this._go(); }; }
+      <ul>${R.players.map((p) => `<li><i class="sq" style="background:${esc(p.color)}"></i><span>${esc(p.name)}</span></li>`).join('')}</ul>
+      <button type="button" class="btn leave">leave</button>`
+      : st && st.note ? `<p class="t-room">${esc(calm(st.note))}</p>${st.until ? `<p>${esc(calm(st.until))}</p>` : ''}` : '');
+    press(n, '.leave', () => m.on.leave());
+
+    n = put('.t-tools', `
+      <button type="button" class="nav-b" data-sheet="diver" aria-label="diver: ${esc(m.name)}">${this._skinChip(this.skin)}<span class="t-me">${esc(m.name)}</span></button>
+      <button type="button" class="nav-b" data-sheet="sound" aria-label="sound"><span class="mini-vol" aria-hidden="true">${[1, 2, 3, 4, 5].map((k) => `<i class="${this.vol >= k * 2 - 1 ? 'on' : ''}"></i>`).join('')}</span></button>
+      <button type="button" class="nav-b" data-sheet="help">help</button>`);
+    if (n) { n.querySelectorAll('[data-sheet]').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); this.openSheet(b.dataset.sheet); }; }); this._hydrateSkins(n); }
+
+    put('.t-stage', st ? `<p class="t-name">${st.tag ? '' : `<span class="hi">${two(st.n)}</span> `}${esc(calm(st.name))}</p>
+      <p class="t-row">${diffMeter(st.difficulty)}${st.bestMs != null ? `<span class="t-best">${medal(st.medal)}${fmtTime(st.bestMs)}</span>` : ''}</p>` : '');
+
+    // the two things to do. Four places in the invite button: yours, and the ones your friends will stand in.
+    const all = R ? R.players : [{ skin: this.skin, color: 'var(--hi)' }], send = this.touch && !!navigator.share;
+    const places = `<span class="places" aria-hidden="true">${[0, 1, 2, 3].map((k) => (all[k] ? `<span class="place on" style="--c:${esc(all[k].color)}">${this._skinChip(all[k].skin || this.skin)}</span>` : '<span class="place">+</span>')).join('')}</span>`;
+    const go = (label) => `<button type="button" class="btn block start"${m.canStart || arriving ? '' : ' disabled'}>${label} <kbd>space</kbd></button>`;
+    n = put('.t-acts', arriving ? `${go('join your friends')}<button type="button" class="btn block second alone">play alone</button>`
+      : `${R && !R.isHost ? `<p class="waiting">waiting for ${esc(R.hostName || 'the host')} to start</p>` : go(R && all.length > 1 ? 'start together' : 'play')}
+        <button type="button" class="btn block second invite"${m.opening ? ' disabled' : ''}><span>${m.opening ? 'opening a room' : !R ? 'invite friends' : send ? 'send the link' : 'copy the link'}</span>${places}</button>`);
+    press(n, '.start', () => this._go()); press(n, '.invite', () => m.on.invite()); press(n, '.alone', () => m.on.alone());
+    if (n) this._hydrateSkins(n);
+    n = put('.t-under', R || arriving ? '' : '<button type="button" class="btn quiet code">have a code? join a room</button>');
+    press(n, '.code', () => this.openSheet('join'));
+
+    // the windows: their pictures stay, only the marks move, so the row keeps its place
+    n = put('.t-strip', m.stages.map((s) => `
+      <button type="button" class="win${s.tag ? ' tagged' : ''}" data-id="${esc(s.id)}" title="${esc(calm(s.name))}" aria-label="${s.tag ? esc(s.tag) : two(s.n)} ${esc(calm(s.name))}${s.medal ? `, ${esc(s.medal)}` : ''}">
+        ${s.tag ? `<span class="bulbs" aria-hidden="true">${'<i></i>'.repeat(7)}</span>` : ''}<span class="pane"><img src="assets/stages/${esc(s.id)}.jpg" alt="" decoding="async" fetchpriority="low" draggable="false" onerror="this.remove()">${s.medal ? `<i class="metal ${esc(s.medal)}"></i>` : ''}</span><span class="win-n">${s.tag ? esc(s.tag) : two(s.n)}</span>
+      </button>`).join(''));
+    if (n) n.querySelectorAll('.win').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); if (e.detail) b.blur(); if (this._title.canPick && b.dataset.id !== this._title.selected) this._title.on.pick(b.dataset.id); }; });
+    const strip = el.querySelector('.t-strip');
+    for (const b of strip.children) {
+      const on = b.dataset.id === m.selected, was = b.classList.contains('sel');
+      b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); b.disabled = !m.canPick || arriving;
+      if (on && (!was || n)) strip.scrollLeft = b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2;
+    }
     this._renderSheet();
   }
   _go() {
@@ -361,32 +394,20 @@ export class UI {
     if (!m || !el) return;
     el.classList.toggle('hidden', !this.sheet);
     if (!this.sheet) { el.dataset.html = ''; el.innerHTML = ''; return; }
-    const R = m.room, id = this.sheet;
+    const id = this.sheet;
     let body = '';
-    if (id === 'stage') {
-      body = `${m.canPick ? '' : '<p class="note">the host picks the stage</p>'}
-        <div class="cards">${m.stages.map((s) => `
-          <button type="button" class="card ${s.tag ? 'tagged ' : ''}${s.id === m.selected ? 'sel' : ''}" data-id="${esc(s.id)}" aria-pressed="${s.id === m.selected}" ${m.canPick ? '' : 'disabled'}>
-            <span class="card-n">${s.tag ? esc(s.tag) : two(s.n)}</span><span class="card-name">${esc(calm(s.name))}</span>${diffMeter(s.difficulty)}<span class="card-t">${s.bestMs != null ? `${medal(s.medal)}${fmtTime(s.bestMs)}` : ''}</span>
-          </button>`).join('') || '<p class="note">no stages found</p>'}</div>
-        <p class="note">land for ${medal('bronze', true)}, do not brake for ${medal('silver', true)}, dive for ${medal('gold', true)}</p>`;
-    } else if (id === 'diver') {
+    if (id === 'diver') {
       body = `<label class="field"><span class="lbl">name</span><input class="inp name" maxlength="16" spellcheck="false" autocomplete="nickname" autocapitalize="off"></label>${this._skinPicker()}`;
-    } else if (id === 'friends') {
-      body = R ? `
-        <p class="lbl">room</p><p class="room-code">${esc(R.code.toLowerCase())}</p>
-        <ul class="plist">${R.players.map((p) => `<li><i class="sq" style="background:${esc(p.color)}"></i>${this._skinChip(p.skin)}<span class="pname">${esc(p.name)}</span><span class="ptag">${[p.isSelf ? 'you' : '', p.isHost ? 'host' : ''].filter(Boolean).join(' · ')}</span></li>`).join('')}</ul>
-        <div class="actions"><button type="button" class="btn primary copy">copy the invite link</button><button type="button" class="btn leave">leave the room</button></div>`
-        : `
-        <p class="note">up to four of you, down the same shaft at the same time.</p>
-        <div class="actions"><button type="button" class="btn primary create">open a room</button></div>
-        <label class="field"><span class="lbl">or join one with a code</span><input class="inp code" maxlength="5" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
-        <div class="actions"><button type="button" class="btn join">join</button></div>`;
+    } else if (id === 'join') {
+      body = `<label class="field"><span class="lbl">the five letters your friend sees</span><input class="inp code" maxlength="5" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+        <div class="actions"><button type="button" class="btn primary join">join</button></div>`;
     } else if (id === 'sound') {
       body = volRow(false);   // the sheet's own title says it
     } else {
       body = `<p class="note">steer past everything. touch a block and you start again from the top. the pool at the bottom is the way out.</p>
         ${keysList()}
+        <p class="note">land for ${medal('bronze', true)}, do not brake for ${medal('silver', true)}, dive for ${medal('gold', true)}</p>
+        ${m.room || m.invite ? '' : '<p class="note"><button type="button" class="btn to-join">have a code? join a room</button></p>'}
         <p class="credit">art and music made with <a href="https://runwayml.com" target="_blank" rel="noopener">runway</a>. drawn with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>.</p>
         <p class="credit"><a href="https://github.com/gokayfem/shader-skills" target="_blank" rel="noopener">Shader techniques from Shader Skills by gokayfem</a></p>`;
     }
@@ -395,10 +416,11 @@ export class UI {
     // a re-render (someone joined, a stage was picked) keeps what was typed, the scroll and the focus
     const old = opened ? null : el.querySelector('.sheet-body'), act = document.activeElement;
     const keep = old && { top: old.scrollTop, name: (el.querySelector('.name') || {}).value, code: (el.querySelector('.code') || {}).value };
-    const foc = !keep || !act || !el.contains(act) ? '' : act.dataset.id ? `[data-id="${act.dataset.id}"]` : act.dataset.skin ? `.skin-btn[data-skin="${act.dataset.skin}"]` : act.tagName === 'INPUT' ? `.${act.className.split(' ').pop()}` : '';
+    const foc = !keep || !act || !el.contains(act) ? '' : act.dataset.skin ? `.skin-btn[data-skin="${act.dataset.skin}"]` : act.tagName === 'INPUT' ? `.${act.className.split(' ').pop()}` : '';
     el.dataset.html = html; el.innerHTML = html;
     const $ = (q) => el.querySelector(q), name = $('.name'), code = $('.code');
     $('.back').onclick = () => this.openSheet('');
+    if ($('.to-join')) $('.to-join').onclick = () => this.openSheet('join');
     if (name) {
       name.value = keep && keep.name != null ? keep.name : m.name;
       name.addEventListener('input', () => m.on.name(name.value.trim()));
@@ -410,23 +432,14 @@ export class UI {
       // codes have no i or 1 (src/net.js), and in lowercase an l is easily read as one
       code.addEventListener('input', () => { code.value = code.value.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/[1i]/g, 'l'); });
       code.addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); });
-      $('.join').onclick = join; $('.create').onclick = () => m.on.create();
+      $('.join').onclick = join;
     }
-    if ($('.copy')) {
-      $('.copy').onclick = async () => {
-        try { await navigator.clipboard.writeText(R.link); }
-        catch { const t = document.createElement('textarea'); t.value = R.link; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch { /* */ } t.remove(); }
-        this.toast('invite link copied');
-      };
-      $('.leave').onclick = () => { this.openSheet(''); m.on.leave(); };
-    }
-    if (m.canPick) el.querySelectorAll('.card').forEach((c) => { c.onclick = () => { if (c.dataset.id === m.selected) this.openSheet(''); else m.on.pick(c.dataset.id); }; });
     this._hydrateSkins(el);
     this._hydrateVol(el);
     if (keep) {
       $('.sheet-body').scrollTop = keep.top;
       const f = foc && $(foc); if (f) f.focus({ preventScroll: true });
-    } else if (!this.touch) { const f = $('.card.sel, .inp, .vol input, .primary, .back'); if (f) f.focus({ preventScroll: true }); }
+    } else if (!this.touch) { const f = $('.inp, .vol input, .primary, .back'); if (f) f.focus({ preventScroll: true }); }
   }
   menuError(msg) { const e = this.screens.title.querySelector('.err'); if (e) e.textContent = calm(msg || ''); }
 
@@ -709,6 +722,7 @@ export class UI {
     const on = m.on || {};
     const end = m.kind === 'end';
     const canLead = m.solo || m.isHost;
+    el.classList.toggle('holiday', !!(end && m.end && m.end.holiday));
     const t = (ms) => (ms != null && Number.isFinite(ms) ? fmtTime(ms) : '');
     const deathsSpan = (d) => `<span class="${d > 0 ? 'hit' : ''}">${plural(d | 0, 'splat')}</span>`;
 
@@ -762,10 +776,13 @@ export class UI {
       }
       if (canLead) quiet.push('<button type="button" class="btn" data-act="lobby">title</button>');
       actions += quiet.length ? `<div class="res-quiet">${quiet.join('')}</div>` : '';
+    } else if (m.end && m.end.holiday) {
+      this._renderHoliday(m, t, deathsSpan);
+      return;
     } else {
       const e = m.end || {};
       head = `
-        <h2 class="int-title" id="int-title">${e.bonus ? 'made it before midnight' : 'you fell all the way down'}</h2>
+        <h2 class="int-title" id="int-title">you fell all the way down</h2>
         <p class="int-covered">${esc(e.covered || '')}</p>
         <p class="int-total-lbl">total time</p>
         <div class="int-time">${t(e.totalMs) || '-:--.--'}</div>
@@ -774,7 +791,7 @@ export class UI {
         <ol class="res-rank int-rank" aria-label="ranking by total time">${e.ranking.map((r, i) => `<li class="${r.self ? 'self' : ''}"><span class="r-n">${i + 1}</span><i class="sq" style="background:${esc(r.color)}"></i><span class="r-name">${esc(r.name)}${r.landed < e.played ? ` <span class="r-d">${r.landed} of ${e.played} landed</span>` : ''}</span><span class="r-t">${t(r.totalMs)}</span></li>`).join('')}</ol>` : '';
       bodyB = `${rank}<ol class="ladder end" aria-label="stages played">${ladderRows((m.ladder || []).filter((r) => r.played))}</ol>`;
       actions = canLead
-        ? '<button type="button" class="btn primary block" data-primary data-act="playAgain">again <kbd>enter</kbd></button><div class="res-quiet"><button type="button" class="btn" data-act="lobby">title</button></div>'
+        ? '<button type="button" class="btn primary block" data-primary data-act="lobby">all stages <kbd>enter</kbd></button><div class="res-quiet"><button type="button" class="btn" data-act="playAgain">again from stage 1</button></div>'
         : '<p class="waiting">waiting for the host</p>';
     }
 
@@ -793,6 +810,27 @@ export class UI {
     if (hadCol) el.querySelector('.inter-col').style.animation = 'none';   // only the first render slides in
     el.querySelectorAll('[data-act]').forEach((b) => { const f = on[b.dataset.act]; if (f) b.onclick = f; });
     if (focusAct) { const f = el.querySelector(`[data-act="${focusAct}"]`); if (f) f.focus({ preventScroll: true }); }
+  }
+
+  // The end of a holiday stage: its word in blocks at the top (the engine draws it), the place itself in view, and the way on.
+  _renderHoliday(m, t, splats) {
+    const el = this.screens.inter, e = m.end, h = e.holiday, lead = m.solo || m.isHost, x = h.next;
+    const rank = (e.ranking || []).length > 1 ? `<ol class="hol-rank" aria-label="standings">${e.ranking.map((r, i) => `<li class="${r.self ? 'self' : ''}">${i + 1} <i class="sq" style="background:${esc(r.color)}"></i> <span>${esc(r.name)}</span> ${r.landed ? t(r.totalMs) : 'falling'}</li>`).join('')}</ol>` : '';
+    const html = `
+      <div class="hol" role="dialog" aria-labelledby="int-title">
+        <h2 class="sr" id="int-title">${esc(h.word)}</h2>
+        <p class="hol-line">${esc(h.line)}</p>
+        <div class="hol-foot">
+          <p class="hol-score">${medal(h.medal)}<span>${t(e.totalMs) || '-:--.--'}</span>${h.best && h.best.isNew ? '<span class="hi">new best</span>' : h.best && h.best.prevMs != null ? `<span class="low">best ${t(h.best.prevMs)}</span>` : ''}${splats(e.totalDeaths)}</p>
+          ${rank}
+          <div class="t-acts">${lead ? (x ? `<button type="button" class="btn block start" data-primary data-act="playOn">next: ${two(x.n)} ${esc(calm(x.name))} <kbd>enter</kbd></button>` : '') : '<p class="waiting">waiting for the host</p>'}
+            <button type="button" class="btn block second" data-act="share">send to a friend</button></div>
+          <div class="res-quiet">${lead ? '<button type="button" class="btn" data-act="playAgain">again</button>' : ''}<button type="button" class="btn" data-act="look">look around</button>${lead ? '<button type="button" class="btn" data-act="lobby">all stages</button>' : ''}</div>
+        </div>
+      </div>`;
+    if (el.dataset.html === html) return;
+    el.dataset.html = html; el.innerHTML = html;
+    el.querySelectorAll('[data-act]').forEach((b) => { const f = m.on[b.dataset.act]; if (f) b.onclick = f; });
   }
 
   // ------------------------------------------------------------ pause

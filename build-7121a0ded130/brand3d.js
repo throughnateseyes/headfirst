@@ -136,11 +136,11 @@ export class Lettering {
     const up = H > W * 1.15;
     let f, words;
     if (up) {                                  // a shaft is tall: "head" hangs near, "first" deeper and so smaller
-      const c1 = Math.min(W * 0.0331, H * 0.02), c2 = c1 * 0.78, sx = (W - 23 * c1) / 2, sy = H * 0.3 - 4.5 * c1;
+      const c1 = Math.min(W * 0.0331, H * 0.02), c2 = c1 * 0.78, sx = (W - 23 * c1) / 2, sy = H * 0.21 - 4.5 * c1;
       f = W * 0.78;
       words = [{ s: 'head', D: 10 * sh, sx, sy, c: c1, i0: 0 }, { s: 'first', D: 16 * sh, sx: sx + 3 * c1, sy: sy + 11.6 * c1, c: c2, i0: 4 }];
     } else {
-      const c = Math.min(W * 0.0132, H * 0.034), sx = (W - NAME_W * c) / 2, sy = H * 0.47 - 4.5 * c;
+      const c = Math.min(W * 0.0132, H * 0.034), sx = (W - NAME_W * c) / 2, sy = H * 0.34 - 4.5 * c;   // above the middle: the stage and the two buttons are under it
       f = c * 28.3;                            // the word spans the shaft wall to wall
       words = [{ s: NAME, D: 15.4 * sh, sx, sy, c, i0: 0 }];
     }
@@ -293,7 +293,7 @@ export class Lettering {
   }
 
   // ------------------------------------------------------------ calls
-  /** One word in blocks in front of the camera. kind: '' (a count), 'drop', 'splat', 'finish'. hold in ms. */
+  /** One word in blocks in front of the camera. kind: '' (a count), 'drop', 'splat', 'finish', 'holiday' (near the top, until hush()). hold in ms. */
   call(text, kind = '', hold = 900) {
     this._endCall();
     const g = this.game, s = String(text).toLowerCase(), lay = layout(s);
@@ -310,20 +310,21 @@ export class Lettering {
     // drawn over the scene but still solid against itself
     W.b.renderOrder = 1000.5; // (clearing does nothing while the last material has depth writing off, so switch it on first)
     W.b.onBeforeRender = (r) => { r.state.buffers.depth.setMask(true); r.clearDepth(); };
-    this.callW = { W, holder, t: 0, hold: hold / 1000, splat, w: lay.w, digits: /^[0-9]+$/.test(s), loose: [], broke: false };
+    this.callW = { W, holder, t: 0, hold: hold / 1000, splat, high: kind === 'holiday', w: lay.w, digits: /^[0-9]+$/.test(s), loose: [], broke: false };
     this._placeCall(0);
     return true;
   }
+  hush() { this._endCall(); }
   _endCall() { const c = this.callW; if (!c) return; this.callW = null; this._free(c.W); if (c.holder.parent) c.holder.parent.remove(c.holder); }
   _placeCall(dt) {
     const c = this.callW, cam = this.game.camera;
     c.t += dt;
     const D = 10, vh = 2 * D * Math.tan(cam.fov * Math.PI / 360), vw = vh * cam.aspect, up = cam.aspect < 1;
-    const cell = Math.min(vw * (up ? 0.8 : 0.46) / Math.max(c.w, 9), vh * (c.digits ? 0.026 : 0.022) * (up ? 1 : 1.25));
+    const cell = Math.min(vw * (up ? 0.8 : 0.46) / Math.max(c.w, 9), vh * (c.digits ? 0.026 : c.high ? 0.02 : 0.022) * (up ? 1 : 1.25));
     const calm = still(), k = calm ? 1 : Math.min(1, c.t / 0.12);
     const out = Math.max(0, (c.t - c.hold + 0.16) / 0.16);
     const s = cell * (0.82 + 0.18 * smooth(k)) * (calm ? 1 : Math.max(0.001, 1 - out));
-    c.holder.position.set(0, vh * 0.2, -D); c.holder.scale.setScalar(s);
+    c.holder.position.set(0, vh * (c.high ? 0.33 : 0.2), -D); c.holder.scale.setScalar(s);
     if (c.splat && !calm) this._stepSplat(c, dt);
     if (c.t >= c.hold) this._endCall();
   }

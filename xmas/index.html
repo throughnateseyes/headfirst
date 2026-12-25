@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="headfirst-stage" content="the-night-before">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>The Night Before: a Headfirst holiday stage</title>
+  <meta name="description" content="Fall past Santa, the sleigh and a whole snowy village. Touch nothing. Bet you do not land it first try.">
+  <meta name="theme-color" content="#0d0b26">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+  <meta property="og:title" content="The Night Before: a Headfirst holiday stage">
+  <meta property="og:description" content="Fall past Santa, the sleigh and a whole snowy village. Touch nothing. Bet you do not land it first try.">
+  <meta property="og:image" content="https://throughnateseyes.github.io/headfirst/assets/brand/share-xmas.jpg">
+  <meta property="og:url" content="https://throughnateseyes.github.io/headfirst/xmas">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/brand/shaft.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="build-7121a0ded130/style.css">
+  <link rel="stylesheet" href="build-7121a0ded130/touch.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three-0.160.0.module.min.js"
+    }
+  }
+  </script>
+  <!-- preload: written by tools/preloads.mjs, run it after adding a module or a level -->
+  <link rel="modulepreload" href="vendor/three-0.160.0.module.min.js">
+  <link rel="modulepreload" href="build-7121a0ded130/main.js">
+  <link rel="modulepreload" href="build-7121a0ded130/saves.js">
+  <link rel="modulepreload" href="build-7121a0ded130/game.js">
+  <link rel="modulepreload" href="build-7121a0ded130/shapes.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx.js">
+  <link rel="modulepreload" href="build-7121a0ded130/build-util.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-blocks.js">
+  <link rel="modulepreload" href="build-7121a0ded130/depthmap.js">
+  <link rel="modulepreload" href="build-7121a0ded130/depth-pack.js">
+  <link rel="modulepreload" href="build-7121a0ded130/depth-style.js">
+  <link rel="modulepreload" href="build-7121a0ded130/depth-glsl.js">
+  <link rel="modulepreload" href="build-7121a0ded130/skin-looks.js">
+  <link rel="modulepreload" href="build-7121a0ded130/quality.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-lean.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-react.js">
+  <link rel="modulepreload" href="build-7121a0ded130/react-table.js">
+  <link rel="modulepreload" href="build-7121a0ded130/react-sound.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-warn.js">
+  <link rel="modulepreload" href="build-7121a0ded130/movers.js">
+  <link rel="modulepreload" href="build-7121a0ded130/build-voxels.js">
+  <link rel="modulepreload" href="build-7121a0ded130/skin-mesh.js">
+  <link rel="modulepreload" href="build-7121a0ded130/skin-balloons.js">
+  <link rel="modulepreload" href="build-7121a0ded130/floor-terrain.js">
+  <link rel="modulepreload" href="build-7121a0ded130/models.js">
+  <link rel="modulepreload" href="build-7121a0ded130/models-core.js">
+  <link rel="modulepreload" href="build-7121a0ded130/models-farm.js">
+  <link rel="modulepreload" href="build-7121a0ded130/models-kit.js">
+  <link rel="modulepreload" href="build-7121a0ded130/models-mine.js">
+  <link rel="modulepreload" href="build-7121a0ded130/models-ice.js">
+  <link rel="modulepreload" href="build-7121a0ded130/models-reef.js">
+  <link rel="modulepreload" href="build-7121a0ded130/models-cathedral.js">
+  <link rel="modulepreload" href="build-7121a0ded130/models-abstract.js">
+  <link rel="modulepreload" href="build-7121a0ded130/models-xmas.js">
+  <link rel="modulepreload" href="build-7121a0ded130/floor-sculpt.js">
+  <link rel="modulepreload" href="build-7121a0ded130/build-walls.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-walls.js">
+  <link rel="modulepreload" href="build-7121a0ded130/wall-bake.js">
+  <link rel="modulepreload" href="build-7121a0ded130/build-floor.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-floor.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-floor-lean.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-pool.js">
+  <link rel="modulepreload" href="build-7121a0ded130/build-deck.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-veil.js">
+  <link rel="modulepreload" href="build-7121a0ded130/engine-models.js">
+  <link rel="modulepreload" href="build-7121a0ded130/model-mesh.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-timed.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-wind.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-air.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-air-glsl.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-life.js">
+  <link rel="modulepreload" href="build-7121a0ded130/life-mesh.js">
+  <link rel="modulepreload" href="build-7121a0ded130/life-table.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-xmas.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-eyes.js">
+  <link rel="modulepreload" href="build-7121a0ded130/characters.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-ragdoll.js">
+  <link rel="modulepreload" href="build-7121a0ded130/touch.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-mech.js">
+  <link rel="modulepreload" href="build-7121a0ded130/warmup.js">
+  <link rel="modulepreload" href="build-7121a0ded130/preload.js">
+  <link rel="modulepreload" href="build-7121a0ded130/levelgen.js">
+  <link rel="modulepreload" href="build-7121a0ded130/levelgen-util.js">
+  <link rel="modulepreload" href="build-7121a0ded130/levelgen-depth.js">
+  <link rel="modulepreload" href="build-7121a0ded130/levelgen-models.js">
+  <link rel="modulepreload" href="build-7121a0ded130/levelgen-trials.js">
+  <link rel="modulepreload" href="build-7121a0ded130/levelgen-scene.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fog-cull.js">
+  <link rel="modulepreload" href="build-7121a0ded130/brand.js">
+  <link rel="modulepreload" href="build-7121a0ded130/trail.js">
+  <link rel="modulepreload" href="build-7121a0ded130/fx-trail.js">
+  <link rel="modulepreload" href="build-7121a0ded130/ui.js">
+  <link rel="modulepreload" href="build-7121a0ded130/icons.js">
+  <link rel="modulepreload" href="build-7121a0ded130/medals.js">
+  <link rel="modulepreload" href="build-7121a0ded130/progression.js">
+  <link rel="modulepreload" href="build-7121a0ded130/brand3d.js">
+  <link rel="modulepreload" href="build-7121a0ded130/font-blocks.js">
+  <link rel="preload" as="fetch" crossorigin href="levels/manifest.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/chroma-vortex.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/balloon-sky.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/sunlit-shallows.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/lantern-dusk.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/deep-mine.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/frost-watchers.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/neon-reef.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/sunken-clockwork-cathedral.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/storm-front.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/blast-shift.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/midnight-cathedral.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/riptide-bloom.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/geode-heart.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/rimeglass-rift.json">
+  <link rel="preload" as="fetch" crossorigin href="levels/unravelling-loom.json">
+  <!-- /preload -->
+</head>
+<body>
+  <div id="view"></div>
+  <div id="ui"></div>
+  <noscript>Headfirst needs JavaScript.</noscript>
+  <script type="module" src="build-7121a0ded130/main.js"></script>
+</body>
+</html>

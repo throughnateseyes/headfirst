@@ -92,7 +92,7 @@ export function layout(str, track = 1) {
   for (const ch of str) {
     const g = glyph(ch);
     starts.push({ x, w: g[0].length, ch });
-    for (let r = 0; r < 9; r++) for (let c = 0; c < g[r].length; c++) if (g[r][c] === '#') cells.push({ x: x + c, y: r, i });
+    for (let r = 0; r < Math.min(9, g.length); r++) for (let c = 0; c < g[r].length; c++) if (g[r][c] === '#') cells.push({ x: x + c, y: r, i });
     x += g[0].length + track; i++;
   }
   return { cells, starts, w: Math.max(0, x - track), h: 9 };

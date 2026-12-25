@@ -13,6 +13,9 @@ import { medalOf, nextMedal } from './medals.js';
 const { loadManifest, loadRecipe, buildLevel } = LG;
 
 const params = new URLSearchParams(location.search);
+// the page itself, also from a stage's own address (/xmas, tools/stage-pages.mjs), and the stage a link asks for
+const HOME = new URL('.', document.baseURI).pathname;
+const ASKED = params.get('level') || (document.querySelector('meta[name="headfirst-stage"]') || {}).content || '';
 const ui = new UI(document.getElementById('ui'));
 const game = new Game(document.getElementById('view'));
 window.game = game;
@@ -123,6 +126,7 @@ function setScreen(name) {
   S.screen = name;
   ui.show(name);
   sign.setMode(name === 'title' ? 'title' : 'run');
+  if (name !== 'inter' && game.postcard) { game.setPostcard(null); sign.hush(); }
   if (name !== 'title') document.body.classList.remove('falling');
   if (name !== 'hud') ui.setPause(false);
   if (name !== 'hud' && name !== 'results') setPrompt(null);
@@ -176,8 +180,9 @@ async function loadLevels() {
     }).catch((e) => { console.warn('[headfirst] recipe failed', id, e); return null; })));
     S.levels = recs.filter(Boolean);
     // a seasonal stage stands outside the ladder: its own short run, no number, no share in the totals
-    S.bonus = (await Promise.all(LG.bonusStages(man, new Date(), params.get('level') || '').map((b) => getRecipe(b.id).then((r) => (r ? { r, tag: String(b.tag || 'bonus') } : null)).catch(() => null)))).filter(Boolean)
-      .map(({ r, tag }) => ({ ...(campaign([r], LG.MAX_TIER)[0] || { id: r.id, name: r.name, difficulty: r.difficulty }), size: r.size, tag }));
+    S.bonus = (await Promise.all(LG.bonusStages(man, new Date(), ASKED).map((b) => getRecipe(b.id).then((r) => (r ? { r, b } : null)).catch(() => null)))).filter(Boolean)
+      .map(({ r, b }) => ({ ...(campaign([r], LG.MAX_TIER)[0] || { id: r.id, name: r.name, difficulty: r.difficulty }), size: r.size, tag: String(b.tag || 'bonus'),
+        note: b.note || '', until: LG.inSeason(b) ? `until ${LG.dayName(b.to)}` : '', slug: b.slug || '', ending: b.ending || null }));
   } catch (e) {
     console.error('[headfirst] manifest failed', e);
     ui.toast('could not load the stages', 'bad');
@@ -346,6 +351,13 @@ function openIntermission() {
   snapshotStage();
   game.unlockPointer();
   setScreen('inter');
+  const end = !nextLevelId() && (bonusOf() || {}).ending;       // a holiday stage ends on a picture of its own
+  if (end) {
+    ui.bigText('');
+    game.setPostcard(end);
+    sign.call(end.word, 'holiday', Infinity);
+    for (const p of game.parts || []) if (p.jingle) p.jingle(game.sfx);
+  }
   renderInter();
   clearTimeout(S.autoTimer);
   // Autopilot chains stages without a human; never past the ending.
@@ -355,6 +367,45 @@ function openIntermission() {
       if (!S.net) goNext(); else setReady(true);
     }, 1500);
   }
+}
+// After a holiday stage: the first stage of the ladder you have not landed yet, or the first one again.
+function stageAhead() {
+  const i = Math.max(0, S.levels.findIndex((l) => bestOf(l.id) == null)), l = S.levels[i];
+  return l ? { id: l.id, n: i + 1, name: l.name } : null;
+}
+async function copyText(text) {
+  // Safari only copies inside the press, so it is handed the promise there and then
+  try {
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': Promise.resolve(text).then((t) => new Blob([t], { type: 'text/plain' })) })]);
+      return true;
+    }
+  } catch { /* the older ways below */ }
+  const t = await text;
+  try { await navigator.clipboard.writeText(t); return true; } catch { /* */ }
+  const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* */ }
+  a.remove(); return ok;
+}
+// The phone's own share sheet where there is one, the clipboard everywhere else.
+async function send(text, url, said) {
+  if (S.touch && navigator.share) { try { await navigator.share({ text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  ui.toast(await copyText(text ? `${text} ${url}` : url) ? said : `copy this: ${url}`, 'good');
+}
+function shareStage() {
+  const b = bonusOf(), me = sc(myId());
+  if (!b) return;
+  const url = location.origin + HOME + (b.slug || `?level=${b.id}`);
+  send(me.timeMs != null ? `i landed ${b.name.toLowerCase()} in ${fmtTime(me.timeMs)}. beat that:` : `try ${b.name.toLowerCase()}:`, url, 'copied. paste it to a friend');
+}
+const roomLink = () => (S.net && S.net.roomCode ? `${location.origin}${HOME}?room=${S.net.roomCode}` : '');
+// One press: opens the room and copies its link. In a room it is the link again.
+async function invite() {
+  if (S.net) { if (roomLink()) send('', roomLink(), 'link copied. send it to your friends'); return; }
+  const link = openNet('host').then(() => { const l = roomLink(); if (!l) throw new Error('no room'); return l; });
+  link.catch(() => {});
+  const ok = await copyText(link).catch(() => false);
+  if (roomLink()) ui.toast(ok ? 'link copied. send it to your friends' : 'the room is open. copy the link and send it', 'good');
 }
 function leaveToLobby() {
   if (S.net && S.net.isHost) S.net.broadcast('lobby', { levelId: S.selected });
@@ -408,6 +459,9 @@ function renderInter() {
     retry: () => retrySolo(),
     lobby: () => leaveToLobby(),
     playAgain: () => { if (lead && line.length) hostStart(line[0].id, 'new'); },
+    playOn: () => { const st = stageAhead(); if (lead && st) hostStart(st.id, 'new'); },
+    look: () => { setScreen('results'); renderResults(); lockPointer(); },
+    share: () => shareStage(),
   };
   if (!nextId) {
     const self = per.get(me) || { totalMs: 0, deaths: 0, landed: 0 };
@@ -416,7 +470,7 @@ function renderInter() {
       : first === last ? `stage ${first} of ${N}` : `stages ${first} to ${last} of ${N}`;
     const ranking = [...per.values()].sort((a, b) => b.landed - a.landed || a.totalMs - b.totalMs);
     ui.renderIntermission({ kind: 'end', solo: !S.net, isHost: lead, ladder, on,
-      end: { covered, bonus: !!bonus, totalMs: self.totalMs, totalDeaths: self.deaths, landed: self.landed, played: stages.length, ranking } });
+      end: { covered, holiday: bonus && bonus.ending ? { word: bonus.ending.word, line: bonus.ending.line, medal: medalOf(sc(me).fallMs, depthOf(bonus.id)), best: S.best, next: stageAhead() } : null, totalMs: self.totalMs, totalDeaths: self.deaths, landed: self.landed, played: stages.length, ranking } });
     return;
   }
   const cur = mine(i) || {};
@@ -504,17 +558,18 @@ function renderTitle() {
   const host = isHost(), all = players(), lead = all.find((p) => p.isHost);
   ui.renderTitle({
     name: S.name,
-    canPick: host, canStart: host && S.levels.length > 0,
+    canPick: host && !S.opening, canStart: host && !S.opening && S.levels.length > 0, opening: !!S.opening,
     selected: S.selected,
     N: S.levels.length,
-    stages: [...S.levels, ...S.bonus].map((l, i) => { const st = stageOf(i, l.id); return { id: l.id, n: i + 1, tag: st.tag || '', name: st.name, difficulty: st.difficulty, bestMs: bestOf(l.id), medal: medalOf(bestOf(l.id, 'best'), depthOf(l.id)) }; }),
+    stages: [...S.bonus, ...S.levels].map((l) => { const i = S.levels.indexOf(l), st = stageOf(i, l.id); return { id: l.id, n: i + 1, tag: st.tag || '', note: st.note || '', until: st.until || '', name: st.name, difficulty: st.difficulty, bestMs: bestOf(l.id), medal: medalOf(bestOf(l.id, 'best'), depthOf(l.id)) }; }),
     invite: S.net ? '' : inviteCode(),
-    room: S.net ? { code: S.net.roomCode, link: `${location.origin}${location.pathname}?room=${S.net.roomCode}`, players: all, isHost: host, hostName: lead ? lead.name : '' } : null,
+    room: S.net && S.net.roomCode && !S.opening ? { code: S.net.roomCode, players: all, isHost: host, hostName: lead ? lead.name : '' } : null,
     on: {
       drop: () => { if (S.screen === 'title' && !document.body.classList.contains('falling')) hostStart(S.selected); },
       pick: pickStage,
       name: (n) => saveName(n),
-      create: () => openNet('host'),
+      invite: () => invite(),
+      alone: () => { ui.menuError(''); try { history.replaceState(null, '', HOME); } catch { /* */ } renderTitle(); },
       join: (code) => openNet('join', code),
       leave: () => leaveRoom(),
     },
@@ -732,7 +787,11 @@ game.on('finish', ({ timeMs, deaths, fallMs }) => {
   if (S.net) S.net.broadcast('finished', { timeMs, deaths });
   S.near = game.nearN | 0;
   clearTimeout(S.resTimer);
-  S.resTimer = setTimeout(showResults, 900);   // after the splash settles; never unlocks the pointer
+  S.resTimer = setTimeout(() => {              // after the splash settles; never unlocks the pointer
+    showResults();
+    // alone on a holiday stage: a moment to see where you landed, then its ending. A room keeps its standings until someone moves on.
+    if (!S.net && !game.autopilot && (bonusOf() || {}).ending) S.resTimer = setTimeout(() => { if (S.screen === 'results' && isLanded()) openIntermission(); }, 2200);
+  }, 900);
 });
 // Walked into the exit tunnel ('exit' in the newer engine, 'portal' in the older one): the
 // intermission (or, after the last stage, the ending) opens instead of loading the next stage.
@@ -964,23 +1023,24 @@ async function openNet(kind, code) {
     showTitle();
   });
   net.on('error', (e) => { if (S.net === net) ui.toast(String((e && e.message) || e), 'bad'); });
-  ui.loading(true, kind === 'host' ? 'opening a room' : `joining ${code}`);
+  if (kind === 'host') { S.opening = true; renderTitle(); } else ui.loading(true, `joining ${code.toLowerCase()}`);
   try {
     if (kind === 'host') await net.host(S.name);
     else await net.join(code, S.name);
   } catch (e) {
-    ui.loading(false);
+    ui.loading(false); S.opening = false;
     if (S.net === net) S.net = null;
     try { net.leave(); } catch { /* */ }
     renderTitle();
-    ui.menuError((e && e.message) || String(e));
+    const gone = /not found/i.test((e && e.message) || '');
+    ui.menuError(gone ? 'that room is closed. ask your friend for a new link' : (e && e.message) || String(e));
     if (ui.sheet) ui.toast((e && e.message) || String(e), 'bad');
     return;
   }
-  ui.loading(false);
-  try { history.replaceState(null, '', `${location.pathname}?room=${net.roomCode}`); } catch { /* */ }
-  // the code is the next thing the host needs; a guest just sees the stage
-  if (S.screen === 'title') ui.openSheet(net.isHost ? 'friends' : '');
+  ui.loading(false); S.opening = false;
+  ui.menuError('');
+  try { history.replaceState(null, '', `${HOME}?room=${net.roomCode}`); } catch { /* */ }
+  if (S.screen === 'title') ui.openSheet('');
   showTitle();
   if (net.isHost && S.selected) net.broadcast('lobby', { levelId: S.selected });
 }
@@ -989,7 +1049,7 @@ function cleanupNet() {
   game.clearRemotes();
   S.trailIn.clear(); S.trails.clear(); S.myTrail = null; setTrailOn(null);
   S.scores.clear();
-  try { history.replaceState(null, '', location.pathname); } catch { /* */ }
+  try { history.replaceState(null, '', HOME); } catch { /* */ }
 }
 function leaveRoom() {
   const net = S.net;
@@ -1109,8 +1169,10 @@ async function loadSkins() {
     const seed = params.has('seed') ? (parseInt(params.get('seed'), 10) | 0) : rndSeed();
     if (id) { startLevel(id, seed, Date.now()); return; }
   }
-  const asked = params.get('level');                                                  // a shared link opens the title on its stage
-  if ([...S.levels, ...S.bonus].some((l) => l.id === asked)) S.selected = asked;
+  // a shared link opens the title on its stage; in its season a holiday stage is the front page
+  const front = S.bonus.find((b) => b.until);
+  if ([...S.levels, ...S.bonus].some((l) => l.id === ASKED)) S.selected = ASKED;
+  else if (front) S.selected = front.id;
   setScreen('title');
   renderTitle();
   if (S.selected) await previewLevel(S.selected);

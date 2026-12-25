@@ -47,6 +47,10 @@ export async function loadManifest(base = 'levels/') {
   return readJSON(joinBase(base, 'manifest.json'));
 }
 
+// '01-10' as 'january 10', and whether a seasonal stage is on right now
+export const dayName = (md) => { const [m, d] = String(md).split('-').map(Number); return `${['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'][m - 1]} ${d}`; };
+export const inSeason = (b, now = new Date()) => bonusStages({ bonus: [b] }, now).length > 0;
+
 /**
  * Seasonal stages outside the ladder (manifest.bonus: { id, from: 'MM-DD', to: 'MM-DD', tag }), those in season on `now`.
  * `to` may lie in the next year (12-01 to 01-10). `also`: an id to include whatever the date (a direct link).

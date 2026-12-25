@@ -17,6 +17,20 @@
     "unravelling-loom"
   ],
   "bonus": [
-    { "id": "the-night-before", "from": "12-01", "to": "01-10", "tag": "xmas" }
+    {
+      "id": "the-night-before", "from": "12-01", "to": "01-10", "tag": "xmas",
+      "note": "holiday special",
+      "slug": "xmas",
+      "share": {
+        "title": "The Night Before: a Headfirst holiday stage",
+        "description": "Fall past Santa, the sleigh and a whole snowy village. Touch nothing. Bet you do not land it first try.",
+        "image": "assets/brand/share-xmas.jpg"
+      },
+      "ending": {
+        "word": "ho ho ho",
+        "line": "you made it before midnight. happy holidays.",
+        "beside": "snowman", "toward": "xmas_tree", "fov": 50
+      }
+    }
   ]
 }

@@ -161,6 +161,12 @@ export class Xmas {
     this.since.value = this.landT == null ? -1 : Math.max(0, t - this.landT);
     this._ring(game);
   }
+  // the bells once more, for the ending
+  jingle(sfx) {
+    const ctx = sfx && sfx.ctx;
+    if (!ctx || !this.bells) return;
+    try { const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = this.bells; g.gain.value = 0.8; src.connect(g).connect(sfx.master); src.start(); } catch { /* silent */ }
+  }
   _ring(game) {
     const sfx = game.sfx, ctx = sfx && sfx.ctx;
     if (!ctx || !this.sleighs.length || !this.bellsUrl) return;
@@ -173,7 +179,7 @@ export class Xmas {
       if (over > 95) s.rung = false;
       else if (over > 0 && over < 85 && !s.rung && this.bells) {
         s.rung = true;
-        try { const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = this.bells; g.gain.value = 0.8; src.connect(g).connect(sfx.master); src.start(); } catch { /* silent */ }
+        this.jingle(sfx);
       }
     }
   }
